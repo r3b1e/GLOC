@@ -1,0 +1,107 @@
+% All Rights Reserved @Prof.Vishal Badgujar
+% Information Technology Department
+% A.P. Shah Institute of Technology, Thane
+
+\documentclass[12pt,oneside,a4paper]{report}
+
+% -------------------- Packages --------------------
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{fullpage}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{textcomp}
+\usepackage{pdfpages}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage{multicol}
+
+% -------------------- Page Dimensions --------------------
+\textwidth 6.5in
+\textheight 9.5in
+
+% -------------------- Bibliography --------------------
+\bibliographystyle{plain}
+
+% -------------------- Hyperlinks (Black, Clickable) --------------------
+% All links remain clickable without colored text or borders.
+\usepackage[
+    hidelinks,
+    bookmarks=true,
+    bookmarksnumbered=true,
+    linktoc=all
+]{hyperref}
+
+% -------------------- Image Borders --------------------
+% Every \includegraphics gets a thin border. The title-page logo uses
+% \plainincludegraphics so that it has no border.
+\let\plainincludegraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{%
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}\fbox{\plainincludegraphics[#1]{#2}}}}
+
+% -------------------- Document --------------------
+\begin{document}
+
+% -------------------- Preliminary Pages --------------------
+\input{title}
+\input{approvalCertificate}
+\input{Certificate}
+\input{Acknowledgement.tex}
+\input{Declaration}
+
+% Optional certificate/title pages
+%\input{certificate}
+%\input{certificatea}
+%\input{me_title.tex}
+
+\input{abstract}
+
+% -------------------- Roman Page Numbering --------------------
+\pagenumbering{roman}
+
+% -------------------- Table of Contents and Lists --------------------
+\tableofcontents
+\clearpage
+
+\listoffigures
+\clearpage
+
+\listoftables
+\clearpage
+
+% -------------------- Abbreviations --------------------
+\input{Abbreviations.tex}
+\clearpage
+
+% -------------------- Arabic Page Numbering --------------------
+\pagenumbering{arabic}
+
+% -------------------- Main Chapters --------------------
+\input{Introduction.tex}
+\input{Review.tex}
+\input{StudyArea.tex}
+\input{chapter3.tex}
+\input{Methodology.tex}
+\input{chapter4.tex}
+\input{chapter5.tex}
+\input{Result.tex}
+\input{Conclusion.tex}
+\input{FutureScope.tex}
+
+% -------------------- SDG Mapping (Optional) --------------------
+%\input{SDG Mapping and Contribution}
+
+% -------------------- Bibliography and Appendices --------------------
+\input{Bibliography.tex}
+\input{Appendices.tex}
+
+% -------------------- Optional PDF Inclusion --------------------
+%\includepdf[pages=-]{trm.pdf}
+
+\end{document}

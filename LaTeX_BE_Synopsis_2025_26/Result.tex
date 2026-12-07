@@ -1,0 +1,330 @@
+\chapter{Result and Discussions}
+
+This chapter presents the results of the automated glacier monitoring framework for Chhota Shigri Glacier. It covers the training behaviour of the models, their accuracy on the held-out benchmark, the calibration and pseudo-labels, the glacier outlines and area from 2017 to 2025, the terminus retreat, the spatial pattern of loss, and the agreement with inventory and published values.
+
+%==================================================
+\section{Training Behaviour}
+%==================================================
+
+Figure~\ref{fig:training} shows the training loss and the validation IoU of the models trained in this project. M1-local improved in the first six epochs; after that, it did not change much. M2 started with a high validation IoU from M1 and kept it during self-training. Thus, the site adaptation did not decrease the accuracy on the regional tiles. The optical-only model stayed much lower than all models with a DEM. The training loss of M2 is lower than that of the other models because one third of the site pixels have no loss, and the labelled pixels are the confident pixels.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_training.png}
+    \caption{Training curves. (a) Focal training loss on both heads. (b) Glacier IoU on the HMA validation tiles, calculated by the training loop on validation patches (not directly comparable with the pooled test IoU of Table~\ref{tab:benchmark}). The checkpoint with the highest validation IoU was kept.}
+    \label{fig:training}
+\end{figure}
+
+%==================================================
+\section{Benchmark Accuracy and Input Ablation}
+%==================================================
+
+Table~\ref{tab:benchmark} and Figure~\ref{fig:benchmark} show the accuracy on the 57 HMA test tiles. Regional fine-tuning increased the pooled IoU from 0.678 (M0) to 0.748 (M1), a gain of +0.070 [0.040, 0.107]. M1-local reached 0.758 with approximately 1.7\,\% of the official training steps; this value is not significantly different from M1 (+0.010 [$-$0.001, 0.024]). M2 was the most accurate model (0.779; +0.031 [0.019, 0.045] over M1). Thus, the site self-training did not make the model forget. Part of this gain can come from the HMA replay. M2 had the highest recall, F1 and boundary F1, and it increased the IoU in all five HMA subregions.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{5}{c|}{\textbf{Pooled metrics}} & \multicolumn{5}{c|}{\textbf{IoU by subregion}} \\
+\hline
+\textbf{Model} & \textbf{IoU} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{B-F1} & \textbf{HMA1} & \textbf{HMA2} & \textbf{HMA3} & \textbf{HMA4} & \textbf{HMA5} \\
+\hline
+M0 global        & 0.678 & 0.898 & 0.735 & 0.808 & 0.266 & 0.701 & 0.650 & 0.765 & 0.732 & 0.539 \\
+M1 HMA official  & 0.748 & 0.905 & 0.811 & 0.856 & 0.321 & 0.782 & 0.711 & 0.821 & 0.755 & 0.637 \\
+M1-local         & 0.758 & 0.886 & 0.841 & 0.863 & 0.335 & 0.809 & 0.731 & 0.823 & 0.741 & 0.643 \\
+M2 Chhota Shigri & \textbf{0.779} & 0.882 & \textbf{0.870} & \textbf{0.876} & \textbf{0.381} & \textbf{0.822} & \textbf{0.754} & \textbf{0.834} & \textbf{0.756} & \textbf{0.685} \\
+\hline
+\end{tabular}
+\caption{Accuracy on the 57 HMA test tiles. Pooled metrics add the true positives, false positives and false negatives of all tiles. B-F1: mean boundary F1 over tiles. HMA1--HMA5 are the subregions of the benchmark.}
+\label{tab:benchmark}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_benchmark.png}
+    \caption{(a) Pooled glacier IoU on the 57 HMA test tiles. (b) Gain over the global model M0, with 95\,\% confidence intervals from a paired bootstrap over tiles.}
+    \label{fig:benchmark}
+\end{figure}
+
+Table~\ref{tab:ablation} gives the results of the input ablation on the 22 test tiles that contain SAR data. The three networks had the same training budget. Adding the DEM to the optical channels increased the IoU from 0.676 to 0.824 (+0.149 [0.078, 0.241]); this was the strongest effect in the project. Adding Sentinel-1 slightly reduced the IoU to 0.808 ($-$0.016 [$-$0.029, $-$0.008]).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Inputs} & \textbf{Pooled IoU} & \textbf{Change [95\% CI]} \\
+\hline
+Optical only             & 0.676 & -- \\
+Optical + DEM            & 0.824 & +0.149 [0.078, 0.241] vs.\ optical only \\
+Optical + DEM + SAR (M3) & 0.808 & $-$0.016 [$-$0.029, $-$0.008] vs.\ optical + DEM \\
+\hline
+\end{tabular}
+\caption{Input ablation on the 22 HMA test tiles with SAR data (same training tiles and budget).}
+\label{tab:ablation}
+\end{table}
+
+%==================================================
+\section{Calibration and Pseudo-labels}
+%==================================================
+
+The raw prediction of M1 on the HMA validation tiles was only between 0.24 and 0.89, so it never reached a threshold of 0.95. Isotonic calibration reduced the ECE of M1 from 0.239 to 0.011 (Figure~\ref{fig:calibration}). For M0, M1-local, M2 and M3, it reduced the ECE from 0.225--0.234 to 0.016--0.053. The raw predictions were strongly under-confident: a raw M1 probability of 0.70 is equivalent to a glacier frequency of 0.97.
+
+Without calibration, the consensus rule labelled no pixels. With calibration, it labelled 292\,012 pixels as glacier and 881\,732 pixels as non-glacier, and 34.7\,\% of the domain remained unlabelled (Figure~\ref{fig:pseudolabels}). Most of the unlabelled pixels belong to debris-covered margins, the terminus and snow-covered tributary margins.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth,keepaspectratio]{fig_calibration.png}
+    \caption{Isotonic calibration of M1, fitted on HMA validation tiles. Shaded: range of the raw softmax output (0.24--0.89). Dotted lines: pseudo-label thresholds 0.05 and 0.95. The ECE was calculated on held-out tiles.}
+    \label{fig:calibration}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{2.jpeg}
+    \caption{High-confidence training label generation for Chhota Shigri Glacier using temporally consistent predictions}
+    \label{fig:pseudolabels}
+\end{figure}
+
+Figure~\ref{fig:pseudolabels} shows the training labels generated automatically for Chhota Shigri Glacier. In Figure~\ref{fig:pseudolabels}, the green pixels represent areas labelled as ``glacier'', where the model predicted a calibrated glacier probability of at least 0.95 in at least 60\% of the images from 2018, 2020, 2022 and 2024, without confidently classifying them as non-glacier. The orange pixels represent areas labelled as ``not glacier'', such as exposed rock, valley floors and moraines, following the same rule in reverse. Uncoloured areas, accounting for approximately 35\% of the study area, represent ignored pixels where the classification was uncertain or changed over time, including glacier margins, debris-covered ice, the north-western arm and seasonal snow patches. The yellow line indicates the 2002 RGI glacier outline, which is displayed for reference only. Overall, Figure~\ref{fig:pseudolabels} shows that the model generated its training labels from its most confident and temporally consistent predictions while deliberately leaving uncertain margins and debris-covered regions unlabelled to reduce the risk of learning incorrect classifications.
+
+%==================================================
+\section{Glacier Outlines and Area, 2017--2025}\label{sec:res-area}
+%==================================================
+
+The M2 outlines of the five analysis epochs are compared in Figure~\ref{fig:outlines}. The outlines agree closely along the clean-ice boundaries. The differences are largest at the debris-covered tongue boundary and along the snow-covered tributary boundaries. Table~\ref{tab:area} gives the area and its uncertainty for each epoch.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{3.jpeg}
+    \caption{Automatically generated glacier boundaries and terminus positions for 2017--2025}
+    \label{fig:outlines}
+\end{figure}
+
+Figure~\ref{fig:outlines} shows the glacier boundaries and terminus positions for 2017--2025. In Figure~\ref{fig:outlines}, the coloured lines represent the automatically generated glacier boundaries for each year, with dark blue for 2017, purple for 2019, pink for 2021, orange for 2023 and yellow for 2025. The coloured dots at the top mark the automatically detected glacier termini (snouts) for the corresponding years, while the white dotted line indicates the centre flowline used to measure terminus positions. The substantial overlap between the coloured boundaries indicates that the glacier interior remained relatively stable, whereas the areas where the lines separate highlight changes in the glacier outline, particularly at the snout, the end of the north-western arm on the left, the eastern tributary margins on the right and the southern accumulation edges at the bottom. The purple 2019 boundary extends outward in the lower-left region because that year's classification included snow patches that were absent from the other years. Overall, Figure~\ref{fig:outlines} demonstrates that glacier boundaries were generated automatically using a consistent method across years and highlights the locations of observed changes.
+
+The multi-date ensemble reduced the area variation between scenes to 0.27--0.81\,km$^2$, whereas individual scenes in a single year differ by up to 1\,km$^2$. The reason is that thin snow covers the debris-covered margins in some scenes and not in others. The threshold term is the largest contributor to the uncertainty in all years. The two weakest epochs are 2017 and 2019: each has two scenes, and more than 3\,km$^2$ of the domain has only a single clear value.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+ & \textbf{2017} & \textbf{2019} & \textbf{2021} & \textbf{2023} & \textbf{2025} \\
+\hline
+Scenes used & 2 & 2 & 2 & 6 & 2 \\
+Area with one clear value (km$^2$) & 3.41 & 3.14 & 1.68 & 0.00 & 0.88 \\
+\hline
+\textbf{M2 area} & \textbf{15.00} & \textbf{15.89} & \textbf{15.38} & \textbf{15.03} & \textbf{14.30} \\
+$\sigma_{\mathrm{buf}}$ & 0.40 & 0.43 & 0.41 & 0.41 & 0.40 \\
+$\sigma_{\mathrm{thr}}$ & 1.12 & 1.12 & 0.91 & 0.88 & 0.75 \\
+$\sigma_{\mathrm{surf}}$ & 0.81 & 0.75 & 0.32 & 0.37 & 0.27 \\
+$\sigma_A$ & 1.44 & 1.41 & 1.05 & 1.04 & 0.89 \\
+\hline
+M0 global & 13.19 & 14.47 & 14.70 & 14.44 & 13.42 \\
+M1 HMA official & 14.16 & 14.81 & 14.78 & 14.46 & 13.79 \\
+M1-local & 14.42 & 15.43 & 15.24 & 15.26 & 14.10 \\
+M3 HMA + SAR & 14.38 & 16.05 & 15.72 & 15.53 & 13.96 \\
+Range between models & 1.80 & 1.59 & 1.03 & 1.09 & 0.88 \\
+\hline
+Window 15 Aug--15 Oct (M1)$^{*}$ & 13.73 & 14.06 & 13.53 & 14.46 & 11.81 \\
+\hline
+\end{tabular}
+\caption{Area of each analysis epoch: M2 with its uncertainty, and all models (km$^2$). Published areas: 15.7\,km$^2$ (approximately 2003) \cite{wagnon2007four} and 15.5\,km$^2$ \cite{mandal2020understanding}. $^{*}$Sensitivity run; later scenes include autumn snow and low sun.}
+\label{tab:area}
+\end{table}
+
+The weighted area trend is negative for all models, but it is not significant for any model (km$^2$\,a$^{-1}$, 95\,\% confidence interval): M0 $-$0.09 [$-$0.46, 0.28], M1 $-$0.18 [$-$0.38, 0.02], M1-local $-$0.02 [$-$0.32, 0.27], M2 $-$0.16 [$-$0.40, 0.08] and M3 $-$0.11 [$-$0.61, 0.38]. For M2, the best-observed period 2021--2025 shows a loss of $-1.08 \pm 0.73$\,km$^2$ ($-$7.0\,\%), which is also not significant at $2\sigma$. Including the even years (Figure~\ref{fig:area-allyears}) does not change this result. All models show an area increase from 2017 to 2019; this increase occurs in the weakest epochs, so it is not interpreted as glacier growth.
+
+When the window was extended to 15 October, the area decreased in four of the five epochs, by up to 1.98\,km$^2$ in 2025. The mean agreement of M1 with the inventory also decreased (IoU from 0.816 to 0.778), and an incorrect step of $-$2.65\,km$^2$ appeared between 2023 and 2025. Late-season images show less glacier because of autumn snow cover and the low sun angle. This result supports the choice of the 15 August--15 September window.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_area_allyears.png}
+    \caption{Glacier area of all models for each year 2017--2025. Filled markers: analysis epochs. Hollow markers: M2 training years (for M2, these values are not independent). Grey band: M2 $\pm\sigma_A$. Yellow band: published area.}
+    \label{fig:area-allyears}
+\end{figure}
+
+%==================================================
+\section{Terminus Retreat}
+%==================================================
+
+The change in terminus position is the clearest indicator (Table~\ref{tab:terminus}, Figures~\ref{fig:terminus-allyears} and \ref{fig:terminus-zoom}). For the period 2021--2025, all five models show retreat: 70--130\,m along the centerline (median 110\,m, approximately 28\,m per year) and 73--160\,m with the box method (median 80\,m, approximately 20\,m per year). All values are larger than the measurement uncertainty of approximately 14\,m. For 2017--2025, all models place the 2025 terminus upstream (box method: 17--498\,m). Periods that include 2017 or 2019 do not agree between models, because these are the weakest epochs. The absolute terminus position on the debris-covered tongue differs by up to approximately 800\,m between models, so only changes are reported.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Period} & \textbf{Years} & \textbf{Centerline, median [min, max]} & \textbf{Box, median [min, max]} & \textbf{All retreat} \\
+\hline
+2017--2019 & 2 & $-$110 [$-$210, 440] & $-$100 [$-$218, 465] & No \\
+2019--2021 & 2 & 160 [$-$110, 240] & 105 [$-$127, 252] & No \\
+2021--2023 & 2 & 0 [0, 40] & 5 [$-$14, 12] & No \\
+2023--2025 & 2 & 100 [70, 110] & 80 [67, 148] & Yes \\
+\textbf{2021--2025} & \textbf{4} & \textbf{110 [70, 130]} & \textbf{80 [73, 160]} & \textbf{Yes} \\
+2019--2025 & 6 & 230 [20, 350] & 190 [33, 326] & Yes \\
+2017--2025 & 8 & 150 [10, 460] & 127 [17, 498] & Yes \\
+\hline
+\end{tabular}
+\caption{Terminus retreat by period for the five models (m; positive values show retreat). Models: M0, M1, M1-local, M2, M3. Measurement uncertainty: approximately 14.2--14.3\,m for each period. ``All retreat'': all five models show retreat with the box method.}
+\label{tab:terminus}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_terminus_allyears.png}
+    \caption{Terminus retreat from 2017 along the centerline for all models and years. Grey band: $\pm$ measurement uncertainty. Hollow markers: M2 training years. The even-year scenes were not co-registered.}
+    \label{fig:terminus-allyears}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_terminus_zoom.png}
+    \caption{Terminus of the M2 outlines (cyan) for each analysis epoch, with the centerline (yellow) and the measured terminus point (red).}
+    \label{fig:terminus-zoom}
+\end{figure}
+
+%==================================================
+\section{Spatial Pattern of Loss}
+%==================================================
+
+Between 2017 and 2025, M2 shows 0.94\,km$^2$ of persistent loss and 1.74\,km$^2$ of unstable margin pixels that disappeared and then reappeared (Figure~\ref{fig:year-of-loss}, Table~\ref{tab:yearofloss}). Loss is highly concentrated (Table~\ref{tab:patterns}, Figure~\ref{fig:patterns}). Within 250\,m of the terminus, 42\,\% of the initial ice disappeared, which is 6.7 times the glacier average. The interior ice between 4900 and 5200\,m lost only 2--3\,\%. Loss is also concentrated below 4500\,m and on slopes above 40\textdegree.
+
+Loss hotspots are located at the snout, at the end of the north-western arm and at the eastern margin (Figure~\ref{fig:hotspots}). The logistic regression model separates lost and surviving pixels with a cross-validated AUC of 0.94. Steeper slope (+0.47), lower altitude ($-$0.40), north-facing aspect (+0.29) and proximity to the terminus ($-$0.25 for distance) increase the likelihood of loss. The effect of aspect is mixed with the north-flowing tongue.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth,keepaspectratio]{fig_year_of_loss.png}
+    \caption{Year of loss (M2). A pixel gets a loss year only when it is non-glacier in that epoch and in all later epochs. Grey pixels disappeared and then came back.}
+    \label{fig:year-of-loss}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Class} & \textbf{Area (km$^2$)} \\
+\hline
+Glacier in all epochs & 13.78 \\
+Lost by 2019 / 2021 / 2023 / 2025 (persistent) & 0.27 / 0.11 / 0.14 / 0.43 ($\Sigma$ 0.94) \\
+Unstable (lost and re-appeared) & 1.74 \\
+Gained (non-glacier in 2017, glacier from a later year) & 0.24 \\
+\hline
+\end{tabular}
+\caption{Year-of-loss classification for M2.}
+\label{tab:yearofloss}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Terrain class} & \textbf{Loss fraction (\%)} & \textbf{Enrichment} \\
+\hline
+Within 250\,m of the terminus & 42 & 6.7 \\
+250--1000\,m from the terminus & 22--23 & 3.4--3.5 \\
+Elevation 4300--4500\,m & 28--33 & 4.4--5.1 \\
+Slope $> 40$\textdegree & 36 & 5.6 \\
+North-facing$^{*}$ & 17 & 2.7 \\
+Interior, 4900--5200\,m & 2--3 & 0.4--0.5 \\
+\hline
+\end{tabular}
+\caption{Where loss occurred (M2, 2017--2025). Loss fraction: lost area divided by the baseline area of the class. Enrichment: share of total loss divided by share of baseline area. $^{*}$The effect of aspect is mixed with the north-flowing tongue.}
+\label{tab:patterns}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{5.jpeg}
+    \caption{Terrain-based analysis of glacier loss by elevation, slope, and aspect (2017--2025)}
+    \label{fig:patterns}
+\end{figure}
+
+Figure~\ref{fig:patterns} shows the terrain-based analysis of glacier loss. The three charts in Figure~\ref{fig:patterns} illustrate how glacier loss between 2017 and 2025 varies with elevation, slope, and aspect. The left chart shows loss across 100\,m elevation bands, where the light-blue bars represent the glacier area present in 2017, the red bars indicate the area lost, and the black line shows the percentage of each elevation band that disappeared. The highest loss rates occurred on the lower glacier tongue between 4,300 and 4,500\,m, at approximately 28--33\%, while the main glacier body between 4,900 and 5,200\,m experienced only about 2--3\% loss. The apparent loss rates of 50--100\% at the extreme elevations of 4,200--4,300\,m and 5,700--6,000\,m are based on very small areas and should not be considered representative. The middle chart shows that ice loss increases with slope steepness, reaching 36\% on slopes above $40^\circ$ and 14\% on slopes of $30^\circ$--$40^\circ$, compared with just 1.4\% on relatively flat surfaces of $0^\circ$--$5^\circ$. The right chart presents loss by aspect, showing the highest loss on north-facing slopes at 17\%, followed by north-east-facing slopes at 12\%. Because the glacier tongue itself flows northward, this pattern may partly reflect greater loss near the tongue rather than an independent effect of aspect.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{4.1.jpeg}
+    \caption{Spatial retreat hotspots and logistic regression-based glacier retreat susceptibility}
+    \label{fig:hotspots}
+\end{figure}
+
+Figure~\ref{fig:hotspots} shows the retreat hotspots and the retreat susceptibility. The left panel of Figure~\ref{fig:hotspots} shows retreat hotspots identified using the Getis-Ord Gi* statistic, which divides the glacier into 100\,m cells and evaluates whether each cell and its neighbouring cells exhibit unusually high or low ice loss. Dark red areas, with \(z > 1.96\), indicate statistically significant clusters of high ice loss at the glacier snout and lower tongue, the tip of the north-western arm on the left, and the eastern tributary basin on the right, where some results may be affected by snow. Blue areas indicate significantly stable regions, mainly along the main glacier trunk and accumulation basin. The right panel shows the loss probability estimated by logistic regression from elevation, slope, aspect and distance-related variables. The thin, bright ring along the glacier margins indicates that pixels near the edges have a higher likelihood of loss. The model achieved a spatial cross-validated AUC of 0.94. This analysis is descriptive rather than predictive: it summarises observed retreat patterns and does not forecast future glacier changes.
+
+%==================================================
+\section{Agreement with Inventory and Published Values}
+%==================================================
+
+Table~\ref{tab:agreement} shows the agreement with the 2002 RGI~7.0 outline. The agreement of M2 was higher than that of M1: M2 had an IoU of 0.823--0.854 (mean 0.838) over the analysis epochs, and M1 had 0.796--0.833 (mean 0.816). The mean boundary distance was 43--52\,m for M2 and 58--68\,m for M1. The agreement of M1-local and M3 was similar to that of M2, with mean IoU values of 0.836 and 0.838. The precision was 0.93 or higher in all epochs, so the model rarely identifies non-glacier as glacier. Recall declined from 0.883 in 2021 to 0.836 in 2025.
+
+The M2 areas (14.30--15.89\,km$^2$) are near the published values of 15.5--15.7\,km$^2$ \cite{wagnon2007four,mandal2020understanding}. The retreat rate of approximately 20--28\,m\,a$^{-1}$ is similar to the long-term mean of approximately 22--23\,m\,a$^{-1}$, which comes from a retreat of 800--850\,m in 1972--2009 \cite{gantayat2017numerical}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Model} & \textbf{IoU, range} & \textbf{IoU, mean} & \textbf{Mean boundary distance (m)} \\
+\hline
+M1 HMA official  & 0.796--0.833 & 0.816 & 58--68 \\
+M1-local         & --           & 0.836 & -- \\
+M2 Chhota Shigri & 0.823--0.854 & 0.838 & 43--52 \\
+M3 HMA + SAR     & --           & 0.838 & -- \\
+\hline
+\end{tabular}
+\caption{Agreement of the models with the 2002 RGI~7.0 outline over the analysis epochs. This is agreement with an older outline, not a measure of accuracy.}
+\label{tab:agreement}
+\end{table}
+
+%==================================================
+\section{Discussion}
+%==================================================
+
+This section discusses what the results show about the transfer of the model without manual labels, about the detectability of area and terminus change, and about the limitations of the study.
+
+\noindent\textbf{Transfer and Adaptation without Manual Labels.} The results show that a global glacier model can be adapted first to a region and then to a single site, without any hand-drawn outline. Regional fine-tuning gave the largest gain, and it was repeated with a small part of the original training budget on a laptop GPU. Self-training on the site gave a further significant gain on the regional test set. However, this gain cannot be attributed entirely to the site labels, because HMA tiles were replayed during self-training. On the site, M2 agrees better with the inventory than M1, but not better than M1-local or M3. Thus, a gain in site accuracy cannot be demonstrated without independent outlines from the same years.
+
+The DEM was the most helpful input. This agrees with the difficulty of separating debris-covered ice from rock in optical imagery \cite{scherler2011spatially,xie2020glaciernet}, and the literature confirms this difficulty for spectral-index methods \cite{zhao2024linking,mankotia2025glacier}. SAR imagery did not help here, although it helped in the full training of GlaViTU \cite{maslov2025globally}. Possible reasons are the limited budget, the new SAR branch with random initialisation, and the way the SAR inputs were prepared.
+
+Self-training required calibration. Label smoothing and focal loss produce under-confident outputs \cite{guo2017calibration}, so the raw probabilities could not express confidence. Isotonic calibration on independent labelled tiles made the thresholds meaningful without using site data. The consensus rule requires agreement between scenes and years; therefore, the changing boundaries were left unlabelled, and the labels contain no assumption about change. The split of training and analysis years kept every measured epoch unseen. Other GeoAI studies on glaciers \cite{sharma2022glacier,thomas2023integrated} and on glacial lakes \cite{tang2024automatic} need manually labelled data, whereas this approach needs no manual labels at the site.
+
+\noindent\textbf{Detectability of Area and Terminus Change.} The glacier surface, and not the model, is the main limiting factor for area change. On debris-covered margins, thin snow appears and disappears within a few days, which changes the single-scene area by approximately 1\,km$^2$. The multi-date median reduces this effect, but the remaining uncertainty of 0.9--1.4\,km$^2$ for each epoch is greater than the area change expected in eight years. Hence, no model can detect the area change of this glacier at this precision.
+
+The terminus is a narrow feature measured along a fixed line. Its shift of 70--160\,m in 2021--2025 is much greater than its measurement error, and models with different training histories give the same result. Therefore, the terminus position is the more sensitive indicator for automated glacier monitoring, while area change needs a longer period or more scenes in each year. The measured retreat rate is consistent with other debris-covered Himalayan glaciers, for example 31\,m\,a$^{-1}$ in the central Himalaya \cite{banerjee2024glacier} and 20.5\,m\,a$^{-1}$ at Parkachik Glacier in 2015--2021 \cite{rana2023glacier}.
+
+\noindent\textbf{Limitations.} The main limitations of the study are listed below.
+\begin{itemize}
+    \item The 2017 and 2019 epochs each have only two scenes, and more than 3\,km$^2$ of the area has only one clear value. The 2017 baseline also needed the largest co-registration correction, and all changes relative to 2017 have this limitation.
+    \item Both 2025 scenes are from August, whereas the 2023 scenes extend into September. Therefore, part of the difference between 2023 and 2025 may be seasonal.
+    \item The absolute terminus position on the debris-covered tongue is uncertain by up to approximately 800\,m between models.
+    \item There is no separate mask for cloud shadow, terrain shadow or proglacial water.
+    \item The even-year scenes were not co-registered, and the even-year results of M2 are not independent because M2 was trained on them.
+    \item No independent outline exists for the same years. Therefore, the site accuracy is inferred from the benchmark accuracy, the agreement with an older inventory and the consistency through time.
+\end{itemize}
+
+%==================================================
+\section{Summary}
+%==================================================
+
+This chapter presented the results of the automated glacier monitoring framework for Chhota Shigri Glacier. Regional fine-tuning and site self-training increased the held-out IoU from 0.678 to 0.779, and the DEM was the most important input. Isotonic calibration made confidence-based pseudo-labels possible. With multi-date ensembles, the outlines are stable enough to measure terminus retreat of 70--160\,m in 2021--2025 in all five models, while the area change over 2017--2025 is not measurable because of thin snow on the debris-covered margins. Glacier loss is concentrated near the terminus, below 4500\,m and on steep margins.

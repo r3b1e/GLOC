@@ -1,0 +1,114 @@
+\chapter{Study Area and Dataset}
+
+This chapter describes the glacier selected for the project and the data used to map it. It first presents the location, size and climate of Chhota Shigri Glacier and the fixed analysis domain. It then lists the satellite images, terrain data, glacier inventories and benchmark data, together with the number of images used in each year.
+
+%==================================================
+\section{Study Area}
+%==================================================
+
+Chhota Shigri Glacier is located in the Chandra valley, Lahaul, Himachal Pradesh, India (Figure~\ref{fig:study-area}). Its centroid is at 32.224\textdegree\,N, 77.508\textdegree\,E. It is a valley glacier with an area of 15.5--15.7\,km$^2$ \cite{wagnon2007four,mandal2020understanding}. The glacier covers an altitude range from about 4050\,m to more than 6000\,m a.s.l., and its terminus part is covered by debris. Chhota Shigri Glacier lies in the transitional climate zone between the monsoon climate and the dry climate of the western Himalaya. Field teams have monitored it since 2002 \cite{wagnon2007four,azam2016meteorological}. Its mean annual mass balance was $-0.46 \pm 0.40$\,m\,w.e.\,a$^{-1}$ in 2002--2019 \cite{mandal2020understanding}, and its terminus retreated by 800--850\,m from 1972 to 2009 \cite{gantayat2017numerical}.
+
+The glacier has the identifier \texttt{RGI60-14.15990} in RGI~6.0 and \texttt{RGI2000-v7.0-G-14-30579} in RGI~7.0. All products were computed on a single grid of 10\,m pixels (UTM zone 43N, 1434 $\times$ 1254 pixels). This grid is aligned with the 60\,m grid of the Sentinel-2 data, so the 10, 20 and 60\,m Sentinel-2 bands align exactly with the grid.
+
+Glacier pixels are counted only inside a fixed analysis domain. The domain is the RGI~7.0 outline with a 1\,km buffer, minus 33 neighbouring RGI~7.0 glaciers (47.9\,km$^2$). The fixed domain keeps the ice divides the same in all years. Therefore, a change in area shows a change of the glacier margins, not a change in the definition of the glacier basin. This is important because the seven GLIMS outlines of Chhota Shigri Glacier have areas from 11.6 to 16.8\,km$^2$, and almost all of this difference comes from different ice divides.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{1.jpeg}
+    \caption{Study area and glacier reference boundaries of Chhota Shigri Glacier (UTM zone 43N)}
+    \label{fig:study-area}
+\end{figure}
+
+Figure~\ref{fig:study-area} shows the study area and the reference boundaries of Chhota Shigri Glacier. In Figure~\ref{fig:study-area}, the background colours represent elevation from the Copernicus DEM, from approximately 3,700\,m in the valley floors to about 6,300\,m near the peaks, with shading that shows the terrain relief. The blue line in Figure~\ref{fig:study-area} is the RGI~7.0 outline of 2002 (16.77\,km$^2$), which serves only as a reference and to define the study area, not as a training label. The orange dashed line marks the analysis domain, and the red line is the automatically generated centre flowline along which the terminus positions are measured. The thin grey lines are neighbouring RGI~7.0 glaciers, such as Bara Shigri Glacier, which are excluded from the analysis.
+
+%==================================================
+\section{Dataset}
+%==================================================
+
+Table~\ref{tab:datasets} lists all data sets. All data sets are openly available. No outline was drawn by hand, either as model input or as a training label.
+
+\noindent\textbf{Sentinel-2.} Sentinel-2 is the primary imagery source \cite{drusch2012sentinel2}. All scenes belong to tile 43SGR (relative orbit 105) and cover the entire analysis domain. GlaViTU was trained on top-of-atmosphere (Level-1C) reflectance \cite{maslov2025globally}; therefore, the model is given Level-1C imagery. The Level-2A products and their Scene Classification Layer (SCL) are used only for scene selection. The Level-2A scenes were found on Microsoft Planetary Computer \cite{planetarycomputer2022}, and the corresponding Level-1C imagery was read from the open Google Cloud Sentinel-2 archive. Only the pixels inside the grid window are downloaded.
+
+\noindent\textbf{Number of Images.} All Sentinel-2 scenes from 15 August to 15 October of each year from 2017 to 2025 were considered (Figure~\ref{fig:data-used}a). In total, 105 Sentinel-2 scenes were screened. Of these, 55 scenes did not pass the cloud or fresh-snow tests (Section~\ref{sec:preprocessing}), and the remaining 50 scenes passed and were downloaded as Level-1C scenes. Of these 50 scenes, 29 fall inside the core window from 15 August to 15 September:
+
+\begin{itemize}
+    \item \textbf{14 scenes in the odd years} (2017: 2, 2019: 2, 2021: 2, 2023: 6, 2025: 2). Only these scenes are used to measure change.
+    \item \textbf{15 scenes in the even years} (2018: 3, 2020: 4, 2022: 5, 2024: 3). Only these scenes are used to make pseudo-labels. One 2024 scene (31 August) contained no valid data.
+    \item \textbf{21 clear scenes after 15 September} are used only to fill gaps and for the sensitivity test.
+\end{itemize}
+
+Table~\ref{tab:images-per-year} gives the number of images for each year.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Year} & \textbf{Screened} & \textbf{Passed} & \textbf{Used in core window} & \textbf{Role} & \textbf{Sentinel-1} \\
+ & \textbf{(15 Aug--15 Oct)} & \textbf{screening} & \textbf{(15 Aug--15 Sep)} & & \textbf{scenes} \\
+\hline
+2017 & 6  & 3  & 2 & Change analysis & 7 \\
+2018 & 12 & 4  & 3 & Pseudo-labels   & 8 \\
+2019 & 12 & 5  & 2 & Change analysis & 7 \\
+2020 & 12 & 7  & 4 & Pseudo-labels   & 8 \\
+2021 & 12 & 5  & 2 & Change analysis & 7 \\
+2022 & 12 & 5  & 5 & Pseudo-labels   & -- \\
+2023 & 12 & 8  & 6 & Change analysis & 8 \\
+2024 & 11 & 8  & 3 & Pseudo-labels   & 6 \\
+2025 & 16 & 5  & 2 & Change analysis & 9 \\
+\hline
+\textbf{Total} & \textbf{105} & \textbf{50} & \textbf{29} & -- & \textbf{60} \\
+\hline
+\end{tabular}
+\caption{Number of Sentinel-2 and Sentinel-1 images for each year. ``Passed screening'' counts the core-window scenes used plus the clear scenes after 15 September.}
+\label{tab:images-per-year}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_data_used.png}
+    \caption{Data used. (a) All Sentinel-2 images of tile 43SGR between 15 August and 15 October, 2017--2025; shaded area: core window; numbers: images used / images screened, and the number of Sentinel-1 images (S1). (b) Tile regions of the GlaViTU benchmark; only the HMA tiles (orange) were used.}
+    \label{fig:data-used}
+\end{figure}
+
+\noindent\textbf{Terrain Data.} The Copernicus DEM GLO-30 \cite{copernicusdem2021} (one tile, N32\_00\_E077\_00) provides elevation and slope as model inputs. It is also used for the centerline and for the terrain analysis of glacier loss.
+
+\noindent\textbf{Sentinel-1.} Sixty radiometrically terrain-corrected (RTC) Sentinel-1 images \cite{torres2012gmes} from Planetary Computer were used. They come from ascending and descending orbits for 2017--2025 (no scenes for 2022) and are used only in model M3.
+
+\noindent\textbf{Glacier Inventories.} RGI~6.0 \cite{rgi2017v6}, RGI~7.0 \cite{rgi2023v7} and seven GLIMS outlines \cite{raup2007glims} define the analysis domain, the glacier core and the centerline, and are used for comparison. They are never used as labels.
+
+\noindent\textbf{Benchmark Data.} The training and test labels come from the GlaViTU benchmark dataset \cite{maslov2024benchmark}. It contains 2739 labelled tiles of 384 $\times$ 384 pixels from 14 regions (Figure~\ref{fig:data-used}b). Only the 277 High Mountain Asia (HMA) tiles are used, with the official split of 165 tiles for training, 55 for validation and 57 for testing. The complete archive occupies 411\,GB; therefore, only the HMA tiles were downloaded, by HTTP byte-range requests. Of these tiles, 66 training tiles and 22 test tiles also contain Sentinel-1 data. No benchmark tile lies within 0.05\textdegree\ of the study site.
+
+\noindent\textbf{Pretrained Weights.} The publicly available global and HMA weights of GlaViTU \cite{maslov2025globally} were used. Their integrity was verified with SHA-256 checksums.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{0.28\textwidth}|p{0.36\textwidth}|p{0.28\textwidth}|}
+\hline
+\textbf{Data set} & \textbf{Description and size} & \textbf{Use} \\
+\hline
+Sentinel-2 L1C & Tile 43SGR, 2017--2025; 50 scenes downloaded, 29 in core window & Model input \\
+\hline
+Sentinel-2 L2A & 105 scenes, 15 Aug--15 Oct & Scene screening (SCL) \\
+\hline
+Copernicus DEM GLO-30 & Elevation, 30\,m, 1 tile & Model input (elevation, slope); analysis \\
+\hline
+Sentinel-1 RTC & 60 scenes, VV, ascending and descending & Model M3 only \\
+\hline
+RGI 6.0 / 7.0 & Glacier outlines (2002) & Domain, core, centerline; comparison \\
+\hline
+GLIMS & 7 outlines (2000--2009) & Comparison only \\
+\hline
+GlaViTU benchmark, HMA & 165 / 55 / 57 labelled tiles & Training, model selection, testing \\
+\hline
+GlaViTU weights & Global and HMA checkpoints & Models M0, M1; start of training \\
+\hline
+\end{tabular}
+\caption{Data sets used in this project. All data sets are publicly accessible.}
+\label{tab:datasets}
+\end{table}

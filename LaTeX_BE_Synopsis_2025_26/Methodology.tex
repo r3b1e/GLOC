@@ -1,0 +1,269 @@
+\chapter{Methodology}
+
+This chapter explains how the project maps the glacier and measures its change. It describes the overall workflow, the preprocessing of the satellite data, the GlaViTU model and its transfer learning, the probability calibration and the pseudo-labels used for self-training, and the multi-date ensemble. It then explains how area and terminus change are quantified, how the spatial pattern of loss is analysed, how the results are validated, and how the error sources are controlled.
+
+%==================================================
+\section{Workflow Overview}
+%==================================================
+
+Figure~\ref{fig:workflow} shows the workflow. One script runs all steps, from the data download to the figures. The workflow has two parts. The first part prepares the data and measures change. The second part trains and adapts the models. Change is measured only in the odd years 2017, 2019, 2021, 2023 and 2025. The even years 2018, 2020, 2022 and 2024 are used only to make pseudo-labels. Thus, no model learns from an image in which change is measured.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_workflow.png}
+    \caption{Workflow of the proposed framework. Grey: data preparation and analysis. Blue: model training and adaptation. The calibrated pseudo-labels are created from the even years only, and change is measured in the odd years only. All steps are automatic.}
+    \label{fig:workflow}
+\end{figure}
+
+%==================================================
+\section{Preprocessing}\label{sec:preprocessing}
+%==================================================
+
+Preprocessing turns the raw satellite archives into clean, aligned and normalised model inputs. The steps below select the usable scenes, fix the observation window, convert the bands to reflectance, mark clouds, add terrain information, align the scenes, and scale the inputs.
+
+\noindent\textbf{Scene Selection.} For every year, all Sentinel-2 Level-2A scenes of tile 43SGR between 15 August and 15 October were searched, and one scene was selected for each datatake. A scene must pass three conditions in the analysis domain:
+
+\begin{enumerate}
+    \item The SCL cloud fraction must not exceed 0.6. This test is relaxed because the SCL often classifies bright ice as cloud.
+    \item The SCL snow fraction outside the glacier must be 0.45 or less. Snow outside the glacier shows a fresh snowfall, which hides the glacier margins.
+    \item The s2cloudless \cite{skakun2022cloud} cloud fraction must be 0.5 or less.
+\end{enumerate}
+
+\noindent\textbf{Observation Window: 15 August to 15 September.} The model input includes only the scenes of the \emph{core window} from 15 August to 15 September. This is the end of the melt season: most seasonal snow has melted, and the autumn snowfall and low sun of late September and October have not yet started. The same calendar window is used in every year, so all years are compared at the same point in the season. Scenes after 15 September are used only to fill gaps and for a sensitivity test (Section~\ref{sec:res-area}).
+
+\noindent\textbf{Number of Images in One Iteration.} The workflow processes one year at a time. In one iteration (one year), the model processes all clear core-window scenes of that year (Table~\ref{tab:images-per-year}):
+
+\begin{itemize}
+    \item \textbf{Analysis years:} 2 scenes in 2017, 2019, 2021 and 2025, and 6 scenes in 2023 (14 scenes in total).
+    \item \textbf{Training years:} 3 scenes in 2018, 4 in 2020, 5 in 2022 and 3 in 2024 (15 scenes in total).
+\end{itemize}
+
+Each scene is a full image of the study area (1434 $\times$ 1254 pixels at 10\,m). The model processes each scene in overlapping patches of 384 $\times$ 384 pixels with a stride of 192 pixels. During training, one training iteration (step) uses a batch of 4 patches of 384 $\times$ 384 pixels (Section~\ref{sec:transfer}).
+
+\noindent\textbf{Radiometry and Bands.} The six bands that GlaViTU needs were extracted from Level-1C: B2, B3, B4 and B8 at 10\,m, and B11 and B12 at 20\,m. B11 and B12 were resampled to 10\,m with bilinear interpolation. Digital numbers (DN) were converted to reflectance by
+\begin{equation}
+\rho = \frac{\mathrm{DN} + \mathrm{offset}}{Q},
+\end{equation}
+where the offset and the quantification value $Q$ are read from the metadata of each product. This removes the $-1000$\,DN offset that was introduced in 2022 by processing baseline 04.00.
+
+\noindent\textbf{Clouds.} Cloud probability was calculated with s2cloudless on ten Level-1C bands at 20\,m resolution, with a threshold of 0.4, 4-pixel averaging and a 2-pixel (40\,m) dilation. Cloudy pixels are not removed from the image; their predictions are set to missing values after inference (Section~\ref{sec:ensemble}).
+
+\noindent\textbf{Terrain.} Elevation was resampled from the Copernicus DEM to 10\,m with bilinear interpolation. Slope was calculated with Horn's method \cite{horn1981hill} on a 30\,m grid, close to the original DEM resolution, and then resampled to 10\,m. This avoids errors from calculating slope on an interpolated surface.
+
+\noindent\textbf{Co-registration.} Each analysis scene was aligned with the reference scene of 11 September 2023. Phase cross-correlation with 20$\times$ up-sampling \cite{guizar2008efficient} was applied to Sobel gradients of band B8 in 256-pixel windows. Only stable terrain was used: outside the domain plus 300\,m, outside all glaciers plus 150\,m, with a slope below 35\textdegree, and with no cloud or snow in both scenes (NDSI $< 0.2$). When the median shift of a scene was more than 0.25 pixel, the scene was corrected with a Fourier shift.
+
+\noindent\textbf{Normalisation.} The inputs were scaled with the official min--max statistics of the global GlaViTU benchmark, separately for each band, for elevation and for slope. Statistics from the site were not used, because they would shift all inputs and make the pretrained weights less accurate.
+
+%==================================================
+\section{GlaViTU Architecture}
+%==================================================
+
+GlaViTU \cite{maslov2025globally} has approximately 10 million parameters. Its input is a patch of 384 $\times$ 384 pixels (Figure~\ref{fig:architecture}). It has four stages.
+
+\begin{itemize}
+    \item \textbf{Fusion block.} Each input group has its own branch: optical (six bands), DEM (elevation and slope) and SAR (two channels). Each branch has two 3$\times$3 convolutions with batch normalisation and leaky ReLU. A squeeze-and-excitation gate \cite{hu2018squeeze} then weights the 64 feature channels. The outputs of the branches are added, so an input group can be added or removed.
+    \item \textbf{Transformer encoder.} The fused features are cut into tokens of 16 $\times$ 16 pixels, which gives a grid of 24 $\times$ 24 tokens, each 160\,m wide. Each token has 64 dimensions and a learned position embedding. Twelve transformer blocks with four-head self-attention and a 256-unit MLP process the tokens \cite{dosovitskiy2021image}. A progressive up-sampling decoder in the style of SETR \cite{zheng2021rethinking} restores the full resolution. Self-attention lets each token use information from the full 3.84\,km patch; for example, the model can connect a debris-covered tongue to the clean ice above it.
+    \item \textbf{Residual U-Net.} A three-level residual U-Net \cite{ronneberger2015unet,he2016deep} (64--512 channels) refines the result at 10\,m resolution. Its output is added to its input, so the U-Net learns a correction to the transformer map.
+    \item \textbf{Outputs.} A softmax for every pixel gives the probability of glacier, $P(\mathrm{glacier})$. A second softmax head after the transformer gives deep supervision during training only.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_architecture.png}
+    \caption{Architecture of GlaViTU \cite{maslov2025globally}. Grey: fusion for each input group with squeeze-and-excitation (SE). Blue: transformer encoder with progressive up-sampling (PUP) decoder. Orange: residual U-Net. The deep-supervision head is used only during training. Model M3 has a third fusion branch for Sentinel-1 data.}
+    \label{fig:architecture}
+\end{figure}
+
+%==================================================
+\section{Transfer-Learning Hierarchy}\label{sec:transfer}
+%==================================================
+
+Four main models are used (Table~\ref{tab:models}). All models use the GlaViTU architecture.
+
+\begin{itemize}
+    \item \textbf{M0 (global).} The global model as released, trained on expert labels from all regions of the world.
+    \item \textbf{M1 (HMA).} The published fine-tuning of M0 on HMA tiles. This step was also repeated with a smaller training budget (M1-local).
+    \item \textbf{M2 (Chhota Shigri).} This model starts from M1 and is adapted to Chhota Shigri by self-training on pseudo-labels (Section~\ref{sec:pseudo}).
+    \item \textbf{M3 (HMA + SAR).} M0 with an added Sentinel-1 branch. The new branch starts with random weights, and all other layers start from M0.
+\end{itemize}
+
+Two ablation models were also trained to test the inputs: an optical + DEM model and an optical-only model. M3 and the two ablation models were trained on the same 66 HMA tiles with SAR data and with the same budget, so the comparison is fair. All training used the official GlaViTU data loader and augmentations: flips, rotation, crop-and-scale, gamma correction (0.8--1.2), occlusion of input groups, and Gaussian shift and noise. The loss is the focal loss \cite{lin2017focal}:
+\begin{equation}
+\mathcal{L}_{\mathrm{focal}} = -\sum_{c} y_c\,(1-p_c)^{\gamma}\log p_c, \qquad \gamma = 2.
+\end{equation}
+This loss is used for both heads, with a weight of 0.5 (deep supervision) and 1.0 (output), together with label smoothing of 0.1 \cite{szegedy2016rethinking}. The optimiser was Adam with cosine decay of the learning rate, and the best checkpoint was kept according to the glacier IoU on the HMA validation tiles. M1-local was trained for 8 epochs of 250 steps (batch of 4 patches, learning rate $5\times10^{-5}$), which is about 1.7\,\% of the official number of steps. M2 used 4 epochs of 200 steps (learning rate $2\times10^{-5}$). The SAR-subset models were trained for 4 epochs of 250 steps.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{0.19\textwidth}|p{0.13\textwidth}|p{0.22\textwidth}|p{0.15\textwidth}|p{0.18\textwidth}|}
+\hline
+\textbf{Model} & \textbf{Learning} & \textbf{Labels} & \textbf{Starts from} & \textbf{Inputs} \\
+\hline
+M0 global & Supervised$^{*}$ & Expert, worldwide & -- & Optical + DEM \\
+\hline
+M1 HMA official & Supervised$^{*}$ & Expert, HMA & M0 & Optical + DEM \\
+\hline
+M1-local & Supervised & Expert, 165 HMA tiles & M0 & Optical + DEM \\
+\hline
+M2 Chhota Shigri & Self-training & Pseudo-labels + HMA replay & M1 & Optical + DEM \\
+\hline
+M3 HMA + SAR & Supervised & Expert, 66 HMA tiles & M0 + new branch & Optical + DEM + SAR \\
+\hline
+Optical + DEM (ablation) & Supervised & Expert, 66 HMA tiles & M0 & Optical + DEM \\
+\hline
+Optical only (ablation) & Supervised & Expert, 66 HMA tiles & M0 & Optical \\
+\hline
+\end{tabular}
+\caption{Model variants. Optical: B2, B3, B4, B8, B11, B12. DEM: elevation and slope. SAR: Sentinel-1 VV, ascending and descending. $^{*}$Published weights \cite{maslov2025globally}; these models were not trained again.}
+\label{tab:models}
+\end{table}
+
+%==================================================
+\section{Probability Calibration}
+%==================================================
+
+Label smoothing and focal loss make the softmax output too narrow. Thus, the raw $P(\mathrm{glacier})$ does not show the real confidence, and a threshold such as 0.95 has no meaning. Each model was calibrated with isotonic regression \cite{zadrozny2002transforming}, which fits a non-decreasing step function $g$ that converts the raw probability to the observed glacier frequency. Because $g$ is non-decreasing, it keeps the order of the pixels, so the outlines at a fixed threshold do not become worse. For M1, $g$ was fitted on 20 HMA validation tiles (400\,000 pixels); for the other models, 10 tiles were used. The calibration was evaluated on the other half of the tiles with the expected calibration error \cite{guo2017calibration}:
+\begin{equation}
+\mathrm{ECE} = \sum_{b=1}^{B} \frac{n_b}{N}\,\bigl|\,\bar{p}_b - \bar{y}_b\,\bigr|, \qquad B = 15,
+\end{equation}
+where $\bar{p}_b$ is the mean predicted probability and $\bar{y}_b$ the observed fraction of glacier in the $n_b$ pixels of bin $b$. The calibration does not use any data from the site.
+
+%==================================================
+\section{Calibrated Multi-temporal Pseudo-labels and Self-training}\label{sec:pseudo}
+%==================================================
+
+No outline of Chhota Shigri was drawn for training. Instead, the teacher model M1 labelled the site, and only the pixels on which M1 was confident and stable across scenes and years were kept. M1 predicted the 15 core-window scenes of the even years, and all thresholds are applied to calibrated probabilities. A pixel is labelled as follows:
+
+\begin{itemize}
+    \item \textbf{Glacier} if it has at least 3 clear scenes, its calibrated probability is $\geq 0.95$ in at least 60\,\% of its clear scenes, it is never $\leq 0.05$, and its yearly median is $\geq 0.95$ in at least 3 of the 4 years.
+    \item \textbf{Background} by the opposite rule (probability $\leq 0.05$).
+    \item \textbf{Ignored} in all other cases (target $[0,0]$, which gives zero focal loss).
+\end{itemize}
+
+All pixels that change between years or with surface conditions remain unlabelled. Thus, the labels make no assumption about the size or the direction of the change, and no inventory outline is used as a label. The same consensus label map is attached to the image of every training scene. For example, a margin pixel can be glacier in most scenes but have a thin snow cover in one scene; that pixel is labelled glacier in all scenes, so the student model learns to ignore the surface conditions of a single day. A pixel that is cloudy in one scene has no label in that scene. Each site scene was used twice, and 40 HMA training tiles were included as replay to prevent forgetting of the expert labels. Label smoothing was applied only to the labelled pixels, and the M2 checkpoint was chosen on the HMA validation tiles, not on the site data.
+
+%==================================================
+\section{Multi-date Ensemble and Post-processing}\label{sec:ensemble}
+%==================================================
+
+For each analysis year, the model predicted each clear core-window scene, using patches of 384 pixels, a stride of 192 pixels and Gaussian weights to join the patches. Cloudy pixels were set to missing. The probability map of the year is the per-pixel median of all its scenes. A whole scene $j$ was removed if its glacier area $A_j$ was too far from the median area $\tilde{A}$:
+\begin{equation}
+|A_j - \tilde{A}| > \max\bigl(3 \times 1.4826\,\mathrm{MAD}(A),\; 0.5\,\mathrm{km}^2\bigr).
+\end{equation}
+When a pixel had no clear core-window value, it was filled from clear scenes of the same year after 15 September, and pixels with no clear value at all were reported. The post-processing has these steps:
+
+\begin{enumerate}
+    \item Apply a threshold of 0.5.
+    \item Apply a 3$\times$3 median filter.
+    \item Clip the result to the analysis domain.
+    \item Keep the 8-connected objects that touch the RGI~7.0 core (the outline eroded by 300\,m).
+    \item Remove objects smaller than 100 pixels and fill holes smaller than 50 pixels.
+    \item Convert the result to polygons and check that they are valid.
+\end{enumerate}
+
+The core only identifies which ice body is Chhota Shigri; the model alone determines the margins and the terminus.
+
+%==================================================
+\section{Change Quantification}
+%==================================================
+
+The glacier outlines of the analysis years are compared to measure the change in area and the movement of the terminus. Each measurement is reported with its uncertainty, so that a real change can be separated from noise.
+
+\noindent\textbf{Area Uncertainty.} The uncertainty of the area $A$ of each epoch has three terms:
+\begin{equation}
+\sigma_A = \sqrt{\sigma_{\mathrm{buf}}^2 + \sigma_{\mathrm{thr}}^2 + \sigma_{\mathrm{surf}}^2},
+\end{equation}
+where $\sigma_{\mathrm{buf}}$ is half a pixel multiplied by the perimeter \cite{granshaw2006glacier}, $\sigma_{\mathrm{thr}}$ is half the area difference between the calibrated thresholds 0.4 and 0.6, and $\sigma_{\mathrm{surf}}$ is the standard deviation of the single-scene areas of the year. For a change from a baseline epoch 0, the buffer and surface terms of both epochs are combined, and the threshold term is treated as systematic and calculated again on the difference:
+\begin{equation}
+\sigma_{\Delta A} = \sqrt{\sigma_{\mathrm{buf},t}^2 + \sigma_{\mathrm{buf},0}^2 + \sigma_{\mathrm{surf},t}^2 + \sigma_{\mathrm{surf},0}^2 + \sigma_{\Delta,\mathrm{thr}}^2}.
+\end{equation}
+Area trends were fitted with weighted least squares, with weights $1/(\sigma_{\mathrm{buf}}^2 + \sigma_{\mathrm{surf}}^2)$.
+
+\noindent\textbf{Terminus.} A main centerline was made automatically as a least-cost path from the terminus to the highest point in the RGI~7.0 outline \cite{kienholz2014new}, with the cost
+\begin{equation}
+c = 1 + 200\left(\frac{D_{\max} - D}{D_{\max}}\right)^{4},
+\end{equation}
+where $D$ is the distance to the glacier margin. The terminus position was measured with two methods:
+
+\begin{itemize}
+    \item \textbf{Centerline method.} The terminus is the lowest centerline point that the glacier reaches without a break from the top.
+    \item \textbf{Box method.} The glacier area in a box of 2\,km $\times$ 159\,m along the lowest part of the centerline is divided by the box width.
+\end{itemize}
+
+The uncertainty of each position is $\sigma_T = \sqrt{r^2 + e^2}$, with the pixel size $r = 10$\,m and the co-registration residual $e$; for differences, the two values are combined. The spread between the models shows the structural uncertainty.
+
+\noindent\textbf{Year of Loss.} A pixel gets a loss year only when it is glacier in the baseline and non-glacier in that epoch and in all later epochs. Pixels that disappear and then come back are reported as unstable.
+
+%==================================================
+\section{Spatial Pattern Analysis}
+%==================================================
+
+The persistent loss was compared with the remaining baseline ice by 100\,m elevation band, slope class, aspect sector and distance to the terminus. The loss fraction and the enrichment are reported; the enrichment is the share of loss divided by the share of baseline area. Hotspots were mapped with the Getis--Ord $G_i^*$ statistic \cite{getis1992analysis,ord1995local} on 100\,m cells with a 5$\times$5-cell neighbourhood. A logistic model of loss against terrain was also fitted and evaluated with five-fold spatial-block cross-validation with 1\,km blocks \cite{roberts2017cross}. These analyses show where change occurred; they do not predict future change.
+
+%==================================================
+\section{Validation Strategy}
+%==================================================
+
+No independent outline of Chhota Shigri exists for the same years. Therefore, four tests are used, and no test evaluates a model on its own labels:
+
+\begin{enumerate}[label=(\Alph*)]
+    \item Pooled IoU on the 57 HMA test tiles, with 95\,\% confidence intervals from a paired bootstrap over tiles.
+    \item Agreement with the 2002 RGI~7.0 outline, for the full glacier and for the zone above 5000\,m, where little margin change is expected.
+    \item Comparison with published areas \cite{wagnon2007four,mandal2020understanding} and retreat rates \cite{gantayat2017numerical}.
+    \item Temporal consistency.
+\end{enumerate}
+
+Test (B) measures agreement with an older outline; it does not measure accuracy. The IoU is
+\begin{equation}
+\mathrm{IoU} = \frac{TP}{TP + FP + FN},
+\end{equation}
+where $TP$, $FP$ and $FN$ are the numbers of true positive, false positive and false negative glacier pixels. Precision, recall, F1 and boundary F1 are also reported.
+
+%==================================================
+\section{Error Sources}
+%==================================================
+
+The satellite images are never changed. Each error source is controlled with one of four steps: rejection of data, the classification of the model, temporal aggregation, or post-processing (Table~\ref{tab:error-sources}). Three sources have only partial control or no control: there is no direct mask for cloud shadow, terrain shadow or water.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{|p{0.17\textwidth}|p{0.19\textwidth}|p{0.47\textwidth}|c|}
+\hline
+\textbf{Error source} & \textbf{Control (stage)} & \textbf{Implementation} & \textbf{Status} \\
+\hline
+Cloud & Scene rejection; pixel mask & s2cloudless $p \geq 0.4$, 40\,m dilation; scene rejected if domain cloud $> 0.5$; cloudy pixels set to missing before the median & Direct \\
+\hline
+Cloud shadow & Indirect & Dilation of the cloud mask; median; rejection of outlier scenes & Partial \\
+\hline
+Seasonal and fresh snow & Window; snow test & 15 Aug--15 Sep in all years; scene rejected if SCL snow $> 45\,\%$ outside the glacier & Direct \\
+\hline
+Thin snow on debris margins & Multi-date median; no label in self-training & Median of clear scenes for each pixel; unstable pixels have no label & Partial \\
+\hline
+Debris-covered ice & Inputs; regional fine-tuning & Elevation and slope; transformer context; HMA training & Partial \\
+\hline
+Bare rock & Model; object filter & SWIR bands and DEM; objects $< 100$\,px removed, holes $< 50$\,px filled & Direct \\
+\hline
+Proglacial water & None & -- & None \\
+\hline
+Terrain shadow & Indirect & Window before low sun; slope input; median & Partial \\
+\hline
+Seasonal timing & Fixed window & Same calendar window in all years & Partial \\
+\hline
+Misregistration & Co-registration & Phase correlation on stable terrain; shifts $> 0.25$\,px corrected & Direct \\
+\hline
+Radiometric offset & Harmonisation & Offset and quantification value of each product & Direct \\
+\hline
+Anomalous scenes & Outlier rejection & Median absolute deviation rule & Direct \\
+\hline
+Data gaps & Gap filling in the same year & No mixing of years; pixels without data reported & Partial \\
+\hline
+Neighbouring glaciers & Domain; connectivity & Domain minus 33 glaciers; objects that touch the 300\,m core & Direct \\
+\hline
+Classification noise & Morphological filter & 3$\times$3 median; small objects removed; validity checks & Direct \\
+\hline
+\end{tabular}
+\caption{Error sources in automated multi-temporal mapping and how they are controlled.}
+\label{tab:error-sources}
+\end{table}

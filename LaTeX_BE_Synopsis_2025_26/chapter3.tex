@@ -1,0 +1,80 @@
+\chapter{Project Design}
+
+This chapter describes the design of the project. It first explains the existing approach to glacier mapping and its limitations, and then presents the proposed GeoAI-based system and its main components. Finally, it presents the UML use case and activity diagrams, which show how the users interact with the system and how the work flows from data collection to the final outputs.
+
+\section{Existing System}
+
+The conventional means of glacier mapping relies primarily on remote sensing data, visual interpretation and analysis, and already available information about the boundaries of glaciers. This method allows collecting useful information on the size of glaciers, yet visual delineation of their borders is laborious and becomes even more complicated when the number of observational dates increases.
+
+Glacier border recognition is also influenced by various factors including clouds, seasonal snow, debris-covered areas, changing illumination, and discrepancies between different satellite observations. The existing inventory of glaciers can also differ in its definitions of the boundaries of glaciers and ice divides.
+
+The traditional approach implies significant labor-related image selection, glacier delineation, change recognition and comparison of glacier borders.
+
+\noindent\textbf{Constraints within the existing system:}
+\begin{itemize}
+    \item Delineation of glacier boundaries manually is a cumbersome process.
+    \item Presence of clouds and snow can affect satellite-based glacier mapping.
+    \item Glacier surfaces with debris can create challenges in boundary detection.
+    \item There might be discrepancies among various inventories regarding the glacier boundaries.
+    \item Multi-temporal analysis repeatedly needs much manual effort.
+    \item It is hard to maintain the methodology consistency from year to year in observation.
+    \item The traditional method provides little automation in analyzing the pattern of glacier loss.
+\end{itemize}
+
+
+\section{Proposed System}
+
+The system that has been proposed makes use of an automated GeoAI-based approach for monitoring glaciers over different time periods. By combining data from Sentinel-2 satellite images, Copernicus GLO-30 terrain information, and a deep learning technique for segmenting glaciers, it is able to automatically produce glacier boundaries and analyse changes over time.
+
+The system begins by acquiring and preprocessing the multi-temporal Sentinel-2 imagery, removing observations that are cloud-covered or otherwise unsuitable and then producing a representative image for each observation period. Terrain data, including elevation and slope, is obtained from the Copernicus GLO-30 DEM and combined with the optical satellite data.
+
+The GlaViTU deep learning model is used in order to carry out automatic glacier delineation. It classifies areas as either glacier or non-glacier by using the optical bands in combination with terrain data. The model's performance for the High Mountain Asia region is improved through the use of transfer learning and site adaptation.
+
+The post-processing operations are then applied to the predicted glacier boundaries in order to eliminate small objects, fill in any gaps, ensure that the different glacier areas remain connected, and produce the final glacier polygons. The boundaries are employed for multi-temporal change analysis, this covering the analysis of changes in glacier area and of terminus displacement.
+
+The system suggested also carries out spatial analysis in order to determine where glacier loss is concentrated in relation to factors such as elevation, slope, aspect, and distance from the terminus; this in turn gives a more detailed understanding of the spatial distribution of glacier changes.
+
+Figure~\ref{fig:proposed-system} shows the architecture of the proposed system as six layers. The data sources in the first layer are prepared by the acquisition and preprocessing layer, which screens the Sentinel-2 scenes, computes reflectance and cloud masks, adds elevation and slope, and aligns all data on one grid. The GeoAI layer in Figure~\ref{fig:proposed-system} adapts GlaViTU to the Himalaya and to the study site, and the inference layer converts its predictions into glacier outlines. The change-analysis layer measures area, terminus retreat and spatial patterns, validates the results, and produces the outputs in the last layer.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,keepaspectratio]{fig_proposed_system.png}
+  \caption{Architecture of the proposed glacier retreat analysis system.}
+  \label{fig:proposed-system}
+\end{figure}
+
+\noindent\textbf{Main components of the proposed system:}
+\begin{enumerate}
+    \item \textbf{Satellite Image Acquisition:} Images from the Sentinel-2 satellite are collected over a number of different times for the purpose of monitoring glaciers.
+    \item \textbf{Image Preprocessing:} To get suitable observations, cloud screening, image selection, compositing, and gap handling are carried out.
+    \item \textbf{Terrain Data Integration:} The elevation and slope information is obtained using Copernicus GLO-30 DEM.
+    \item \textbf{GeoAI-based Glacier Delineation:} GlaViTU is used for the automatic classification of areas that are glacier-covered and those that are not.
+    \item \textbf{Transfer Learning and the Adaption of Models:} The model, which has already been pretrained, is adapted using data from High Mountain Asia as well as specific temporal information for each site.
+    \item \textbf{Boundary Post-processing:} The predicted glacier masks are refined and turned into glacier boundary polygons.
+    \item \textbf{Multi-temporal Change Detection:} The positions of the glacier area and its terminus are compared for different years of observation.
+    \item \textbf{Spatial Pattern Analysis:} The loss of glaciers is examined according to their elevation, slope, aspect, and their distance from the terminus.
+    \item \textbf{Validation:} The performance is assessed by means of an independent High Mountain Asia benchmark as well as further validation criteria.
+\end{enumerate}
+
+
+\section{UML Diagrams}
+
+The Unified Modeling Language (UML) diagrams describe the system from two points of view. The use case diagram shows which users and external systems interact with the system and what each of them can do. The activity diagram shows the order of the activities, the decisions and the parallel steps of the workflow.
+
+\noindent\textbf{Use case diagram.} Figure~\ref{fig:usecase} shows the use case diagram of the system. In Figure~\ref{fig:usecase}, three primary actors interact with the system. The Visitor views the glacier outlines of each year, compares two years and the models M0--M3, and views the loss and hotspot maps. The Scientist inherits these use cases through generalisation and can also inspect the area and terminus statistics and explore the analysis notebooks. The Engineer inherits the use cases of the Scientist and can configure the study area and parameters and run the end-to-end pipeline. The use case ``Run end-to-end pipeline'' includes four use cases ($\ll$include$\gg$): acquire and preprocess satellite data, train and adapt the GlaViTU model, detect glacier change, and validate the results. Three external systems are shown as secondary actors: the satellite data providers and the GLIMS glacier inventory service supply the data for acquisition, and the benchmark and weights archive supplies the labelled tiles and pretrained weights for training.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth,keepaspectratio]{fig_usecase.png}
+  \caption{Use case diagram of the glacier retreat analysis system.}
+  \label{fig:usecase}
+\end{figure}
+
+\noindent\textbf{Activity diagram.} Figure~\ref{fig:activity} shows the activity diagram of the complete workflow. The workflow starts at the initial node and defines the study area and grid. For each year, the Sentinel-2 scenes from 15 August to 15 October are searched, and a decision node keeps a scene only if it passes the cloud and snow tests; this loop repeats until all years are processed. After the DEM is added and the scenes are co-registered, a fork node in Figure~\ref{fig:activity} starts two parallel flows: the fine-tuning and calibration of the model on the HMA tiles, and the prediction of the teacher model on the even-year scenes. The join node combines both flows to generate the consensus pseudo-labels. Model M2 is then self-trained epoch by epoch until training is finished, and the best checkpoint is tested on the 57 HMA test tiles. The trained model predicts all odd-year scenes, a decision node removes outlier scenes, and the mask is post-processed into polygons. A second fork runs the area measurement, the terminus measurement and the spatial-pattern analysis in parallel. After the final join, the results are validated, the maps and reports are generated, and the workflow ends at the final node.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=0.82\textheight,keepaspectratio]{fig_activity.png}
+  \caption{Activity diagram of the glacier change analysis workflow.}
+  \label{fig:activity}
+\end{figure}

@@ -1,0 +1,86 @@
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{Introduction}
+\thispagestyle{plain}
+
+This chapter introduces the project on automated glacier retreat analysis in the Himalaya. It explains why glacier monitoring is important and why manual mapping is not sufficient. It then states the problem addressed by the project, the objectives, the scope of the work, and the contribution of the project to the Sustainable Development Goals.
+
+%==================================================
+\section{Motivation}
+%==================================================
+
+Himalayan glaciers are the source of water for some of the largest river basins on Earth, and most of these glaciers are losing mass \cite{bolch2012state,hugonnet2021accelerated}. Global analyses show that glacier mass loss has accelerated in the early twenty-first century \cite{hugonnet2021accelerated}. Glacier retreat also creates and enlarges glacial lakes, which can breach and cause glacial lake outburst floods (GLOFs). High Mountain Asia has the largest population that is exposed to this hazard in the world \cite{taylor2023glacial}. Long-term changes in glacier area and in the position of the glacier terminus show how the condition of a glacier changes. It is therefore important to monitor each glacier over several years, to measure its retreat and to find the areas that change most.
+
+Glacier outlines are the basis of this monitoring. However, analysts usually draw or correct glacier outlines by hand on satellite images. Manual mapping takes much time, and the results depend on the analyst. It is especially uncertain on debris-covered glacier tongues, where ice and rock look almost the same in optical images \cite{paul2013accuracy,scherler2011spatially}. Global glacier inventories, such as the Randolph Glacier Inventory (RGI) \cite{rgi2017v6,rgi2023v7} and the GLIMS database \cite{raup2007glims}, show each glacier at one point in time. Different analysts can also choose different ice divides, so the area of the same glacier can differ by several square kilometres between inventories. For Chhota Shigri Glacier, the seven GLIMS outlines have areas from 11.6 to 16.8\,km$^2$.
+
+Open satellite data now make frequent glacier monitoring possible. The Sentinel-2 mission provides free multispectral images with 10\,m pixels and a revisit time of five days \cite{drusch2012sentinel2}, and the Copernicus DEM provides elevation for the whole Earth \cite{copernicusdem2021}. At the same time, deep learning makes it possible to map glacier outlines automatically. Convolutional networks can map debris-covered glaciers from optical images and terrain data \cite{xie2020glaciernet}, and the convolutional-transformer model GlaViTU maps glaciers with an accuracy similar to that of experts on a global benchmark \cite{maslov2025globally}. GlaViTU combines a transformer encoder \cite{dosovitskiy2021image,zheng2021rethinking}, which uses information from a whole image patch, with a residual U-Net \cite{ronneberger2015unet,he2016deep}, which gives sharp boundaries. However, its accuracy is lowest in debris-rich regions such as High Mountain Asia \cite{maslov2025globally}, and it has not yet been used to measure the year-to-year change of a single Himalayan glacier.
+
+This project therefore uses GeoAI, the combination of remote sensing, deep learning and geospatial analysis, to build an automated framework for glacier delineation and change analysis. The framework uses Sentinel-2 imagery, Copernicus DEM elevation and slope, and the GlaViTU model. It is applied to Chhota Shigri Glacier, a benchmark glacier of the western Himalaya with a long field record \cite{wagnon2007four,azam2016meteorological}. Its mass balance has been measured in the field since 2002 \cite{mandal2020understanding}.
+
+%==================================================
+\section{Problem Statement}
+%==================================================
+
+Multi-temporal satellite monitoring of glacier retreat is difficult because the glacier surface does not look the same in every observation. Clouds, seasonal snow, debris on the glacier surface, shadows and changes in illumination affect the glacier boundary \cite{paul2013accuracy}. The problem becomes harder when the boundaries must be extracted consistently over several years: a difference in image conditions can look like glacier retreat, although it is only a difference in the observation. For example, thin snow on the debris-covered margins can appear and disappear within a few days.
+
+Existing glacier inventories are useful as reference information, but they can differ significantly, even for similar periods. As observed in the project data, historical outlines of Chhota Shigri show large differences in area, mostly because of different ice divides and tributary partitioning. Therefore, a comparison of boundaries from different inventories does not give a consistent basis for measuring change over time.
+
+Automated delineation is especially difficult in regions with debris-covered glaciers and complex terrain \cite{scherler2011spatially}. A general deep learning model that is trained on glaciers from all regions may not perform equally well in the Himalaya \cite{maslov2025globally}. Two further problems arise when such a model is used to measure change. First, a model that is accurate on average can be unstable from one image to the next. Second, the adaptation of a model to a new site normally needs labelled examples from that site, and these labels bring back the manual tracing.
+
+Thus, the problem addressed in this project is the development of an automated and consistent GeoAI-based framework that extracts glacier boundaries and measures multi-temporal change, adapts to the study area without manual labels, and reports the uncertainty that comes from variations in satellite observations and surface conditions.
+
+%==================================================
+\section{Objectives}
+%==================================================
+
+\begin{enumerate}
+
+    \item \textbf{To build an automated pipeline that finds, screens and prepares open satellite data for each year from 2017 to 2025.} The pipeline screens all Sentinel-2 scenes of tile 43SGR between 15 August and 15 October (105 scenes) with three tests (SCL cloud fraction $\leq 0.6$, SCL snow outside the glacier $\leq 0.45$ and s2cloudless cloud fraction $\leq 0.5$), and keeps the clear scenes of the core window from 15 August to 15 September. It converts the Level-1C bands B2, B3, B4, B8, B11 and B12 to top-of-atmosphere reflectance, adds elevation and slope from the Copernicus DEM, and aligns all scenes on one 10\,m grid with a co-registration residual of 1.6\,m or less.
+
+    \item \textbf{To transfer the pretrained GlaViTU model to the Himalaya and adapt it to Chhota Shigri Glacier without manual labels.} The global model is fine-tuned on the High Mountain Asia (HMA) benchmark (165 training, 55 validation and 57 test tiles). Its probabilities are calibrated with isotonic regression on independent tiles, and the site model is self-trained on consensus pseudo-labels from the even years only. The models are evaluated by the pooled IoU on the 57 held-out test tiles, and an input ablation measures the effect of the DEM and of Sentinel-1 SAR data.
+
+    \item \textbf{To measure the change in glacier area and terminus position from 2017 to 2025, with uncertainties.} For each odd year, a multi-date ensemble (the per-pixel median of all clear scenes) gives the glacier outline. The area is reported with a full uncertainty budget (edge buffer, probability threshold and surface conditions), and the terminus position is measured with the centerline and box methods. All results are compared across five models, and their statistical significance is tested.
+
+    \item \textbf{To analyse where glacier loss occurs and to validate the results.} The persistent loss is analysed by elevation, slope, aspect and distance to the terminus, with Getis--Ord $G_i^*$ hotspots and a logistic model with spatial-block cross-validation. The results are validated against the held-out benchmark, the RGI~7.0 inventory outline, published glacier areas and retreat rates, and their consistency over time.
+
+\end{enumerate}
+\clearpage
+
+\section{Project Scope}
+
+\begin{itemize}
+
+    \item \textbf{Can perform multi-temporal glacier monitoring using Sentinel-2 imagery} by processing Level-1C (L1C) spectral bands---including B2 (Blue), B3 (Green), B4 (Red), B8 (NIR), B11 (SWIR-1), and B12 (SWIR-2)---to track glacier extent, area variation, and terminus displacement.
+
+    \item \textbf{Can extend to glacial lake detection and mapping in selected Himalayan regions} by adapting multispectral water-detection algorithms and leveraging benchmark datasets, such as the High Mountain Asia (HMA) Glacial Lake Inventory and ICIMOD records, for spatial delineation and validation.
+
+    \item \textbf{Can evaluate the relative susceptibility of glacial lakes to GLOFs} (Glacial Lake Outburst Floods) by combining lake characteristics with Digital Elevation Model (DEM) topographic parameters (elevation and slope), historical disaster records, and regional environmental context.
+
+    \item \textbf{Can deliver interactive visualization of glacier monitoring and risk analytical results} through a web-based dashboard that features spatial maps, temporal comparison tools, and geographical attribute exploration.
+
+    \item \textbf{Can accommodate future enhancements for continuous monitoring and early-warning applications} by utilizing a modular framework designed to integrate high-frequency satellite updates, evolving lake inventories, and terrain-hydrological predictive models.
+
+\end{itemize}
+
+%==================================================
+\section{SDG Mapping and Contribution}
+%==================================================
+
+\textbf{SDG 13: Climate Action}
+
+\textbf{Goal:} Take urgent action to combat climate change
+and its impacts.
+
+\textbf{Project Contribution:}
+
+The project contributes to SDG 13 (Climate Action) by providing
+an automated GeoAI-based approach for monitoring glacier changes
+using multi-temporal satellite imagery. Glacier boundary
+delineation and retreat analysis can provide information about
+changes in the Himalayan cryosphere and support the systematic
+assessment of climate-related environmental changes. The
+framework combines satellite observations, terrain information,
+and deep learning to generate consistent glacier boundaries
+and analyse their spatial and temporal changes.
