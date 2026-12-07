@@ -44,3 +44,19 @@ outputs/masks/
 # ---- scratch / temporary ----
 scratch_models/
 *.tmp
+
+# ---- LaTeX build by-products (regenerated on every compile) ----
+*.aux
+*.lof
+*.lot
+*.toc
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# ---- local backup copies and editor lock files ----
+*_backup/
+~$*
