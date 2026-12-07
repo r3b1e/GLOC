@@ -1,0 +1,40 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.45; newrank=true;
+  graph [fontname="Helvetica", fontsize=13, labeljust=l, penwidth=1.2];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#444444", penwidth=1.1, margin="0.15,0.07"];
+  edge  [color="#333333", penwidth=1.2, arrowsize=0.8];
+
+  subgraph cluster_src { label="1. Data Sources"; style="rounded,filled"; fillcolor="#eef3fb"; color="#7a93c4";
+    s2 [label="Sentinel-2\nL1C / L2A (SCL)"]; dem [label="Copernicus DEM\nGLO-30"]; s1 [label="Sentinel-1 RTC\n(model M3)"];
+    inv [label="RGI 6.0 / 7.0\nGLIMS outlines"]; hma [label="GlaViTU HMA benchmark\n165 / 55 / 57 tiles"]; }
+
+  subgraph cluster_pre { label="2. Data Acquisition and Preprocessing"; style="rounded,filled"; fillcolor="#f4f4f2"; color="#9a9a94";
+    p1 [label="Scene screening\n15 Aug-15 Oct, cloud / snow tests"]; p2 [label="TOA reflectance,\ncloud mask (s2cloudless)"];
+    p3 [label="Elevation and slope,\nco-registration"]; p4 [label="Normalisation,\n10 m grid and domain"]; }
+
+  subgraph cluster_ai { label="3. GeoAI Model (GlaViTU)"; style="rounded,filled"; fillcolor="#eceafb"; color="#8b84c9";
+    m1 [label="Transfer learning\nM0 -> M1 (HMA)"]; m2 [label="Isotonic\ncalibration"]; m3 [label="Consensus pseudo-labels\n(even years)"]; m4 [label="Self-training M2\n+ HMA replay"]; }
+
+  subgraph cluster_inf { label="4. Inference and Post-processing"; style="rounded,filled"; fillcolor="#f4f4f2"; color="#9a9a94";
+    i1 [label="Multi-date ensemble\n(odd years, median)"]; i2 [label="Outlier-scene\nrejection"]; i3 [label="Threshold, filtering,\npolygons"]; }
+
+  subgraph cluster_ana { label="5. Change Analysis and Validation"; style="rounded,filled"; fillcolor="#fbf1e6"; color="#d0a070";
+    a1 [label="Area change\nwith uncertainty"]; a2 [label="Terminus retreat\n(centerline, box)"]; a3 [label="Spatial patterns\nand hotspots"]; a4 [label="Validation\n(benchmark, RGI, literature)"]; }
+
+  out [label="Outputs: glacier outlines, statistics, maps and reports", fillcolor="#e6f2ea", color="#5f9a72"];
+
+  {rank=same; s2; dem; s1; inv; hma;}
+  {rank=same; p1; p2; p3; p4;}
+  {rank=same; m1; m2; m3; m4;}
+  {rank=same; i1; i2; i3;}
+  {rank=same; a1; a2; a3; a4;}
+  s2 -> p1; dem -> p3; s1 -> p2 [style=dashed]; inv -> p4; hma -> m1;
+  p1 -> p2 -> p3 -> p4;
+  p4 -> m3 [label=" even-year scenes", fontsize=9];
+  m1 -> m2 -> m3 -> m4;
+  m4 -> i1 [label=" trained model", fontsize=9];
+  p4 -> i1 [label=" odd-year scenes", fontsize=9];
+  i1 -> i2 -> i3;
+  i3 -> a1; i3 -> a2; i3 -> a3; i3 -> a4;
+  a1 -> out; a2 -> out; a3 -> out; a4 -> out;
+}
