@@ -1,0 +1,370 @@
+\chapter{Project Implementation}
+
+\section{Technology Stack}
+
+\noindent\textbf{Programming \& Deep Learning}
+\begin{itemize}
+  \item Python 3.11
+  \item TensorFlow 2.15.1
+  \item GlaViTU
+\end{itemize}
+
+\noindent\textbf{Geospatial Processing}
+\begin{itemize}
+  \item Rasterio
+  \item GeoPandas
+  \item scikit-image
+\end{itemize}
+
+\noindent\textbf{Statistical Analysis}
+\begin{itemize}
+  \item scikit-learn
+  \item Pandas
+\end{itemize}
+
+\noindent\textbf{Satellite Data \& Access}
+\begin{itemize}
+  \item GLIMS WFS (RGI6/RGI7/GLIMS)
+  \item Google Cloud Sentinel-2 L1C TOA
+  \item Copernicus DEM GLO-30, Sentinel-1 RTC
+  \item NIRD HDF5 (411\,GB benchmark)
+\end{itemize}
+
+\noindent\textbf{Visualisation \& Tools}
+\begin{itemize}
+  \item Matplotlib (Agg), Seaborn
+  \item JupyterLab
+\end{itemize}
+
+
+%==================================================
+\section{Code Snippets}
+%==================================================
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{dataprep.jpeg}
+
+    \caption{Data Preprocessing}
+    \label{fig:data-exploration}
+\end{figure}
+
+\noindent
+\textbf{Description:}It downloads only the small window around the glacier from each satellite band over the internet, avoiding the need to fetch the entire 100 km tile, and converts the raw pixel numbers (DN) into top-of-atmosphere reflectance using the formula \((DN + \text{offset}) / 10000\). The offset is read from each image’s own metadata because ESA changed it in 2022 to −1000, and all four bands are downloaded in parallel. This is important because the model was trained on this exact reflectance format, so using an incorrect offset would make images from 2017 and 2025 appear systematically different.
+
+\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{geoai.jpeg}
+
+    \caption{Running the GlaViTU model (core GeoAI step)}
+    \label{fig:data-exploration}
+\end{figure}
+
+\noindent
+\textbf{Description:}The `normalise` function scales the eight input channels (six Sentinel-2 bands, elevation, and slope) to a range of 0–1 using the same statistics used during model training. The `predict` function slides a 384 × 384-pixel window across the image, moving half a window at each step to create overlapping windows. GlaViTU then generates a glacier probability for every pixel in each window, and the overlapping predictions are blended using Gaussian weights, which give more importance to the centre of each window than its edges. This is the stage where the AI generates the final glacier map, and Gaussian blending helps eliminate visible tile edges that could otherwise appear as artificial boundaries.
+
+\newpage
+\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{outlier.jpeg}
+
+    \caption{Multi-date ensemble with outlier rejection (handling snow and cloud)}
+    \label{fig:data-exploration}
+\end{figure}
+
+\noindent
+\textbf{Description:}The model is run on every clear satellite image available for a year (typically 2–6 images), with cloudy pixels set to NaN (blank). For each pixel, the median glacier probability across the available images is calculated to reduce the influence of individual snowy or cloudy images. Entire images are rejected if their estimated glacier area differs significantly from the others by more than three robust standard deviations, calculated using the median absolute deviation (MAD). This filtering removed two fresh-snow images in 2023, which estimated glacier areas of 10.4 and 12.8 km² compared with approximately 14.5 km² in the other images. This step is important because individual images produced area variations of around 1 km² depending on snow conditions, whereas combining multiple images and filtering outliers reduced year-to-year noise to approximately ±0.3 km² in good years.
+
+\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{autoprepro.jpeg}
+
+    \caption{Automatic post-processing (no manual editing)}
+    \label{fig:data-exploration}
+\end{figure}
+
+\noindent
+\textbf{Description:}The probability map is converted into a clean glacier mask by classifying pixels with a probability of ≥ 0.5 as glacier, smoothing the mask using a 3 × 3 median filter, and restricting it to the glacier’s basin (the analysis domain). Only connected ice bodies that touch the glacier’s core are retained, removing separate snow patches and neighbouring glaciers. Small isolated regions below 0.01 km² are then removed, and small holes are filled to produce the final glacier mask. This step is important because it replaces manual tracing and editing with an automated, consistent process that applies the same rules to every year.
+
+\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{autoprepro.jpeg}
+
+    \caption{Confidence-based pseudo-labels (training without manual labels)}
+    \label{fig:data-exploration}
+\end{figure}
+
+\noindent
+\textbf{Description:}Training labels for Chhota Shigri are generated automatically from the model’s own predictions, without manual annotation. First, the raw probabilities are calibrated because GlaViTU’s original outputs never exceed 0.89, which would otherwise prevent any pixels from meeting the 0.95 confidence threshold. A pixel is labelled as glacier only if its calibrated probability is at least 0.95 in 60\% or more of the images, it is never confidently classified as non-glacier in any image, and the prediction agrees in at least three of the four training years. Background pixels are labelled using the same criteria in reverse, while uncertain or changing pixels remain unlabelled. This process is the core of domain adaptation, producing approximately 1.17 million labelled pixels without manual tracing. Only even-numbered years are used for training, keeping the odd-numbered analysis years independent for evaluation.
+
+\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.35\textheight,
+        keepaspectratio
+    ]{terminus.jpeg}
+
+    \caption{Automatic terminus detection (measuring retreat)}
+    \label{fig:data-exploration}
+\end{figure}
+
+\noindent
+\textbf{Description:}The glacier terminus is identified by tracing the glacier’s central flow line in 10 m steps from the head towards the snout and checking whether each point remains classified as glacier in that year’s mask. The last glacier point before a continuous stretch of more than 100 m of ice-free ground is identified as the terminus. By comparing the terminus positions along the flow line across different years, the glacier’s retreat is calculated in metres. This method produced the main result of approximately 70–160 m of terminus retreat between 2021 and 2025, with consistent results across all five models.
+
+
+
+\clearpage
+
+%==================================================
+\section{Timeline Sem VII}
+%==================================================
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{LaTeX_BE_Synopsis_2025_26/gantt_chart.jpeg}
+    \caption{Gantt chart for Semester VII}
+    \label{fig:gantt-chart-sem-vii}
+\end{figure}
+
+%==================================================
+\section{Cost Estimation using COCOMO-II Model}
+%==================================================
+
+\subsection*{COCOMO II Application Composition Model --
+Automated Glacier Monitoring System}
+
+%==================================================
+\subsection*{Step 1: Identify the Objects}
+%==================================================
+
+In the proposed Automated Glacier Monitoring System, the main
+reporting and processing elements are:
+
+\textbf{Reports / Outputs:}
+
+\begin{enumerate}
+    \item Glacier boundary output
+    \item Glacier area change report
+    \item Terminus change report
+    \item Spatial analysis report
+    \item Validation results
+\end{enumerate}
+
+\textbf{3GL Components:}
+
+\begin{itemize}
+    \item Satellite data acquisition and preprocessing
+    \item DEM and terrain processing
+    \item GlaViTU model integration and inference
+    \item Glacier boundary post-processing
+    \item Change detection and terminus analysis
+    \item Spatial analysis and validation
+\end{itemize}
+
+%==================================================
+\subsection*{Step 2: Classify Complexity}
+%==================================================
+
+\textbf{Reports / Outputs:}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Report / Output} & \textbf{Complexity} & \textbf{Weight} \\
+\hline
+Glacier boundary output & Medium & 5 \\
+\hline
+Glacier area change report & Medium & 5 \\
+\hline
+Terminus change report & Medium & 5 \\
+\hline
+Spatial analysis report & Medium & 5 \\
+\hline
+Validation results & Simple & 2 \\
+\hline
+\end{tabular}
+\caption{Reports / Outputs Complexity Classification}
+\label{tab:reports-complexity}
+\end{table}
+
+\textbf{3GL Components:}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{0.55\textwidth}|c|c|}
+\hline
+\textbf{Component} & \textbf{Complexity} & \textbf{Weight} \\
+\hline
+Satellite data acquisition and preprocessing & Medium & 15 \\
+\hline
+DEM and terrain processing & Medium & 15 \\
+\hline
+GlaViTU model integration and inference & Difficult & 20 \\
+\hline
+Glacier boundary post-processing & Medium & 15 \\
+\hline
+Change detection and terminus analysis & Difficult & 20 \\
+\hline
+Spatial analysis and validation & Medium & 15 \\
+\hline
+\end{tabular}
+\caption{3GL Components Complexity Classification}
+\label{tab:components-complexity}
+\end{table}
+
+%==================================================
+\subsection*{Step 3: Calculate Unadjusted Object Points (UOP)}
+%==================================================
+
+\[
+\begin{aligned}
+\text{Reports / Outputs total}
+&= (4 \times 5) + (1 \times 2) \\
+&= 22
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\text{3GL Components total}
+&= (4 \times 15) + (2 \times 20) \\
+&= 100
+\end{aligned}
+\]
+
+\[
+\text{UOP} = 22 + 100 = 122
+\]
+
+%==================================================
+\subsection*{Step 4: Adjust for Reuse}
+%==================================================
+
+The proposed system uses existing resources, including pretrained
+GlaViTU model weights, publicly available satellite and DEM datasets,
+open-source libraries, and existing software components. A reuse
+factor of 30\% is assumed for this estimation.
+
+\[
+\text{NOP} = 122 \times (1 - 0.30)
+\]
+
+\[
+\text{NOP} = 122 \times 0.70 = 85.4 \approx 85
+\]
+
+%==================================================
+\subsection*{Step 5: Effort Estimation}
+%==================================================
+
+Assume productivity is 13 object points per person-month.
+
+\[
+\text{Effort} = \frac{85}{13}
+\]
+
+\[
+\text{Effort} \approx 6.54 \text{ person-months}
+\]
+
+Assuming four developers work on the project:
+
+\[
+\text{Development Time} = \frac{6.54}{4}
+\]
+
+\[
+\text{Development Time} \approx 1.64 \text{ months}
+\]
+
+Therefore:
+
+\[
+E \approx 6.54 \text{ person-months}, \qquad
+T \approx 1.64 \text{ months}, \qquad
+P = 4 \text{ persons}
+\]
+
+%==================================================
+\subsection*{Cost Estimation}
+%==================================================
+
+\begin{enumerate}
+    \item Average monthly developer cost = Rs.\ 20,000
+
+    \item Developer cost:
+    \[
+    = 1.64 \times 20,000 \times 4
+    \approx \text{Rs. }1,31,000
+    \]
+
+    \item Paid software cost = Rs.\ 0
+
+    \item Additional hardware cost = Rs.\ 0
+
+    \item Miscellaneous costs = Rs.\ 10,000
+\end{enumerate}
+
+\[
+\text{Total Cost}
+= 1,31,000 + 0 + 0 + 10,000
+= \text{Rs. }1,41,000
+\]
+
+%==================================================
+\subsection*{Final Project Cost Estimation Table}
+%==================================================
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|c|p{0.27\textwidth}|p{0.32\textwidth}|r|}
+\hline
+\textbf{Sr. No.} &
+\textbf{Cost Component} &
+\textbf{Calculation} &
+\textbf{Amount (Rs.)} \\
+\hline
+1 & Paid Software Costing & Open-source / Public Resources & 0 \\
+\hline
+2 & Developer Cost & 1.64 $\times$ 20,000 $\times$ 4 & 1,31,000 \\
+\hline
+3 & Additional Hardware & Existing Systems Used & 0 \\
+\hline
+4 & Miscellaneous Costs & Estimated & 10,000 \\
+\hline
+\multicolumn{3}{|c|}{\textbf{Total Cost}} & \textbf{1,41,000} \\
+\hline
+\end{tabular}
+\caption{Final Project Cost Estimation}
+\label{tab:final-cost-estimation}
+\end{table}

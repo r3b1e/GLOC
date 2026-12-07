@@ -1,0 +1,27 @@
+\chapter{Conclusion}
+
+The project successfully developed a GeoAI-driven automated framework for monitoring multi-temporal glacier dynamics using satellite remote sensing. The primary objective was to establish a consistent, reproducible pipeline for automated glacier boundary delineation, enabling detailed spatial-temporal analyses of areal extent changes, terminus position variations, and spatial patterns of glacier retreat.
+
+Multi-temporal Sentinel-2 optical imagery and Copernicus GLO-30 Digital Elevation Model (DEM) data were integrated to capture both spectral and topographic characteristics (elevation and slope). Satellite scenes underwent rigorous cloud and seasonal snow screening to generate high-quality annual observational composites. Automated segmentation of glacier and non-glacier regions was performed using the GlaViTU deep learning model, optimized for High Mountain Asia (HMA) via domain adaptation (transfer learning) and temporal self-training.
+
+Predicted glacier masks were refined using targeted post-processing workflows to generate continuous vector boundary polygons. These boundaries enabled multi-temporal change detection, quantifying surface area variations and centerline terminus displacement. Spatial vulnerability analysis incorporated topographic parameters—including elevation, slope, aspect, and distance from the terminus—to identify localized hotspots of accelerated ice loss. Framework performance was validated against an independent HMA benchmark alongside rigorous sanity checks, including inventory consensus, published area comparisons, temporal consistency, probability calibration, and co-registration evaluations.
+
+\section*{Key Conclusions}
+
+\begin{enumerate}
+    \item \textbf{Automated Delineation via GeoAI:} The framework demonstrated high capability for automated glacier boundary delineation, producing precise vector outlines directly from satellite observations without relying on manual digitizing, tie points, or centerlines.
+
+    \item \textbf{Performance Enhancement via Transfer Learning:} Domain-specific fine-tuning significantly improved segmentation performance. On the held-out HMA benchmark, the adapted M2 model achieved a pooled Intersection over Union (IoU) of 0.779, markedly outperforming the baseline global model (0.678).
+
+    \item \textbf{Impact of Topographic Data:} Incorporating DEM-derived topographic parameters alongside optical spectral bands yielded substantial segmentation performance improvements compared to using optical imagery in isolation.
+
+    \item \textbf{Area Change Dynamics \& Observational Uncertainty:} Multi-temporal area analysis revealed that total observed area changes over the study period were not statistically significant when evaluated against epoch-specific observational uncertainties.
+
+    \item \textbf{Terminus Displacement as an Indicator of Retreat:} Centerline terminus dynamics provided strong evidence of recent glacier retreat, revealing approximately 110~m of frontal retreat between 2021 and 2025, offering a clearer signal of retreat than area-based trends alone.
+
+    \item \textbf{Spatial Heterogeneity of Ice Loss:} Glacier loss was highly localized in space, showing pronounced ice loss at lower elevations, steeper slopes, and near the terminus, while higher-altitude accumulation zones remained comparatively stable.
+
+    \item \textbf{Multi-Faceted Framework Validation:} Validation across independent benchmark datasets—complemented by inventory comparisons, published literature area checks, temporal consistency, probability calibration, and co-registration assessments—confirmed the accuracy and reliability of the proposed methodology.
+
+    \item \textbf{Scalable Monitoring Pipeline:} Combining multispectral satellite imagery, high-resolution terrain data, and deep learning architectures establishes a scalable, consistent, and automated framework for long-term glacier monitoring and regional ice-loss assessment.
+\end{enumerate}

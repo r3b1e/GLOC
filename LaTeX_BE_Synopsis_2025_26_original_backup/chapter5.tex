@@ -1,0 +1,69 @@
+\chapter{Testing}
+
+\section{Functional Testing}
+
+\section{Test Cases}
+
+This section presents the test cases used to evaluate the
+Automated Glacier Delineation of Chhota Shigri (GeoAI) system.
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.06\linewidth}|>{\raggedright\arraybackslash}p{0.13\linewidth}|>{\raggedright\arraybackslash}p{0.12\linewidth}|>{\raggedright\arraybackslash}p{0.20\linewidth}|>{\raggedright\arraybackslash}p{0.10\linewidth}|>{\raggedright\arraybackslash}p{0.11\linewidth}|>{\raggedright\arraybackslash}p{0.17\linewidth}|>{\raggedright\arraybackslash}p{0.06\linewidth}|}
+\caption{Test Cases TC\_01--TC\_07}\label{tab:test-cases}\\
+\hline
+\textbf{Test Case ID} & \textbf{Test Case Objective} & \textbf{Pre requisite} & \textbf{Steps} & \textbf{Input Data} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+\hline
+\endfirsthead
+\multicolumn{8}{c}{Table 5.2 Test Cases TC\_08--TC\_18}\\
+\hline
+\textbf{Test Case ID} & \textbf{Test Case Objective} & \textbf{Pre requisite} & \textbf{Steps} & \textbf{Input Data} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+\hline
+\endhead
+\hline
+\multicolumn{8}{r}{\footnotesize }\\
+\endfoot
+\hline
+\endlastfoot
+TC\_01 & Locate study glacier from inventory automatically & Internet access to GLIMS WFS & 1. Run \texttt{src.data.inventory}\newline 2. Read RGI6/RGI7 layers\newline 3. Build ROI and grid & Region: lon 77.40--77.75, lat 32.10--32.40 & Chhota Shigri found; RGI area $\approx 16.8$ km$^2$ & Found RGI60-14.15990; area 16.772 km$^2$; grid 1434 $\times$ 1254 px & PASS \\
+\hline
+TC\_02 & Reject scenes with cloud or fresh snow over the glacier & Planetary Computer and Google bucket access & 1. Search Sep--Oct 2023\newline 2. Screen cloud over glacier\newline 3. Score off-glacier snow & 2023 Sentinel-2 scenes & Scene with fresh snow rejected even if scene cloud is low & 2023-10-06 (0.06\% cloud, 49\% fresh snow) rejected; 2023-11-11 (0.5\% glacier cloud) chosen & PASS \\
+\hline
+TC\_03 & Convert Sentinel-2 L1C to correct TOA reflectance & L1C metadata readable & 1. Read \texttt{MTD\_MSIL1C.xml}\newline 2. Apply offset\newline 3. Divide by 10000 & Baseline 05.09 & Offset $-1000$ applied for baseline $\geq 04.00$ & \texttt{RADIO\_\allowbreak{}ADD\_\allowbreak{}OFFSET=-1000} read and applied & PASS \\
+\hline
+TC\_04 & Load pretrained GlaViTU and run it & TensorFlow 2.15 environment & 1. Build model\newline 2. Load weights\newline 3. Predict one patch & \texttt{glavitu\_\allowbreak{}global\_\allowbreak{}weights.h5}; 384 $\times$ 384 patch & Model loads; output 384 $\times$ 384 $\times$ 2 & 10,032,068 parameters; output (384, 384, 2) & PASS \\
+\hline
+TC\_05 & Run inference on Apple M4 GPU & \texttt{tensorflow-\allowbreak{}metal} installed & 1. Set device = GPU\newline 2. Predict full glacier image & 2023 scene, 8 channels & Prediction completes & Crashed with SIGBUS (exit 138); CPU used instead (30 s per scene) & FAIL \\
+\hline
+TC\_06 & First automatic glacier boundary (no manual tracing) & TC\_02--TC\_04 passed & 1. Run inference\newline 2. Threshold 0.5\newline 3. Clean mask\newline 4. Polygonise\newline 5. Compute area & 2023-09-11 scene + DEM & Valid polygon and area produced automatically & Area 15.10 km$^2$ (M0); IoU 0.839 vs 2002 RGI outline & PASS \\
+\hline
+TC\_07 & Co-register images to $<0.5$ pixel & Scenes downloaded & 1. Phase correlation on stable rock\newline 2. Shift if $>0.25$ px\newline 3. Re-measure & 16 analysis scenes vs 2023-09-11 & All residual shifts $<0.5$ px ($<5$ m) & Worst 0.67 px $\rightarrow$ 0.11 px after correction; all years $\leq 0.16$ px ($\leq 1.6$ m) & PASS \\
+\hline
+TC\_08 & Check no test leakage (site not in benchmark) & Benchmark tiles downloaded & 1. Read tile bounds\newline 2. Check distance to Chhota Shigri & 277 HMA tiles & 0 tiles within $0.05^\circ$ of Chhota Shigri & 0 tiles; nearest about $0.6^\circ$ away & PASS \\
+\hline
+TC\_09 & HMA fine-tuning improves accuracy & M0 and M1 weights & 1. Predict 57 held-out test tiles\newline 2. Compute pooled IoU\newline 3. Bootstrap CI & HMA test split (57 tiles) & M1 IoU $>$ M0 IoU; CI above 0 & M0 0.678 $\rightarrow$ M1 0.748 (+0.070, CI 0.040--0.107) & PASS \\
+\hline
+TC\_10 & Generate pseudo-labels with raw thresholds & M1 predictions for even years & 1. $P \geq 0.95 \rightarrow$ glacier\newline 2. $P \leq 0.05 \rightarrow$ background & 15 scenes (2018--2024) & Labelled pixels $>0$ & 0 pixels labelled (raw output only spans 0.24--0.89) & FAIL \\
+\hline
+TC\_11 & Pseudo-labels after probability calibration & Isotonic calibrator fitted & 1. Calibrate on HMA val tiles\newline 2. Apply 0.95 / 0.05\newline 3. Check agreement & Same 15 scenes & Calibration error drops; labels produced & ECE 0.239 $\rightarrow$ 0.011; 292,012 glacier and 881,732 background pixels & PASS \\
+\hline
+TC\_12 & Site self-training (M2) does not forget HMA & M2 trained & 1. Predict 57 HMA test tiles\newline 2. Compare with M1 & HMA test split & M2 IoU $\geq$ M1 IoU (0.748) & M2 IoU 0.779 (+0.031 vs M1) & PASS \\
+\hline
+TC\_13 & DEM improves segmentation & Equal-budget models trained & 1. Train optical-only and optical + DEM\newline 2. Test on 22 tiles & 22 SAR-subset test tiles & Optical + DEM $>$ optical & 0.676 $\rightarrow$ 0.824 (+0.149, CI 0.078--0.241) & PASS \\
+\hline
+TC\_14 & SAR (Sentinel-1) improves segmentation & M3 trained & 1. Add VV backscatter branch\newline 2. Train same budget\newline 3. Test & 22 SAR test tiles & Optical + DEM + SAR $>$ optical + DEM & 0.808 vs 0.824 ($-0.016$); no gain at short budget & FAIL \\
+\hline
+TC\_15 & Detect terminus retreat automatically & Ensemble masks for all years & 1. Auto centerline\newline 2. Find terminus each year\newline 3. Measure change across 5 models & 2021 and 2025 masks & Retreat $>$ measurement error ($\approx 14$ m) in all models & 70--160 m retreat in all 5 models ($\approx 20$--28 m/yr) & PASS \\
+\hline
+TC\_16 & Detect significant area loss 2017--2025 & Areas and uncertainties computed & 1. Weighted trend over 5 years\newline 2. Check 95\% CI & M2 areas 15.00 $\rightarrow$ 14.30 km$^2$ & Trend CI excludes 0 & $-0.159$ km$^2$/yr, CI $-0.402$ to +0.084 (includes 0) & FAIL \\
+\hline
+TC\_17 & Generate year-of-loss map & Masks for all 5 years & 1. Stack masks\newline 2. Assign loss year only if loss persists & M2 masks 2017--2025 & Raster with loss years and areas & Persistent loss 0.94 km$^2$; unstable 1.74 km$^2$ & PASS \\
+\hline
+TC\_18 & Spatial pattern of loss is detected & Year-of-loss map & 1. Loss by elevation, slope, distance\newline 2. Hotspots (Gi*)\newline 3. Spatial-block CV & M2 loss map + DEM & Clear pattern: CV AUC $>0.7$ & 42\% loss within 250 m of snout; AUC 0.94 & PASS \\
+\hline
+\end{longtable}
+\endgroup
