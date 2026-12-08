@@ -60,3 +60,6 @@ scratch_models/
 # ---- local backup copies and editor lock files ----
 *_backup/
 ~$*
+
+# ---- third-party competition guidelines (not project work) ----
+docs/Aavishkar_2026-27.pptx
