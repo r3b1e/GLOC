@@ -11,6 +11,7 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 </style>
 <title>Chhota Shigri GeoAI</title>
+<meta name="claude:search" content="Interactive demo of an AI that maps Himalayan glaciers from Sentinel-2 satellite images. Pick a glacier and a year from 2017 to 2025, switch map layers, compare models and drag a before/after slider over real satellite imagery. Dark map-viewer style page with glacier outlines, close-ups and accuracy bars.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -139,15 +140,25 @@ figcaption em { font-style: normal; color: var(--ink-3); font-weight: 400; }
 .caveat p { color: var(--ink-2); }
 footer { font-size: 0.82rem; color: var(--ink-3); display: grid; gap: 4px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.sites { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.sites a { font-size: 0.9rem; padding: 8px 14px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--line, #2a3542); color: var(--ink-2); text-decoration: none; }
+.sites a[aria-current="page"] { background: #5fd0ff; border-color: #5fd0ff; color: #0b1118; font-weight: 600; }
 </style>
-<script src="demo_data.js"></script>
+<script>
+// glacier chosen by the link: index.html (Chhota Shigri) or index.html#bara-shigri
+const SITE_DIRS = {"bara-shigri": "bara_shigri/"};
+const SITE_DIR = SITE_DIRS[location.hash.slice(1)] || "";
+const A = f => SITE_DIR + f;
+addEventListener("hashchange", () => location.reload());
+</script>
 </head>
 <body>
 
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">Chhota Shigri Glacier · Lahaul, Himachal Pradesh · 32.22° N 77.51° E</div>
+    <nav class="sites" aria-label="Glacier"><a href="#" data-s="">Chhota Shigri</a><a href="#bara-shigri" data-s="bara-shigri">Bara Shigri</a></nav>
+    <div class="eyebrow" id="siteLine">Chhota Shigri Glacier · Lahaul, Himachal Pradesh</div>
     <h1>An AI that maps a Himalayan glacier by itself, year after year</h1>
     <p class="lede">Every boundary on this page was drawn by a deep-learning model (GlaViTU) from real Sentinel-2 satellite images. Nobody traced the glacier by hand. Pick a year, switch layers, and drag the slider to see how the ice edge has moved.</p>
     <div class="facts" id="facts"></div>
@@ -192,17 +203,17 @@ footer { font-size: 0.82rem; color: var(--ink-3); display: grid; gap: 4px; }
     <div class="sec-head">
       <div class="eyebrow">Close-up · 1.5 km window · same place every year</div>
       <h2 id="h-term">The glacier snout, as the AI sees it</h2>
-      <p>Cyan line: the AI boundary. Red dot: the terminus the pipeline finds automatically along the glacier's flow line (dotted). The dot moves up-valley as the tongue shortens.</p>
+      <p id="snoutIntro">Cyan line: the AI boundary. Red dot: the terminus the pipeline finds automatically along the glacier's flow line (dotted). The dot moves up-valley as the tongue shortens.</p>
     </div>
     <div class="strip" id="strip"></div>
-    <p class="note">Distances are measured along the flow line from the 2017 position. 2017 and 2019 have only two clear images each, so those two positions are the least certain; the 2021→2025 retreat is the robust result. Even years (grey label) were M2 training years and are shown for continuity only.</p>
+    <p class="note" id="stripNote">Distances are measured along the flow line from the 2017 position. Even years (grey label) were M2 training years and are shown for continuity only.</p>
   </section>
 
   <section aria-labelledby="h-cmp">
     <div class="sec-head">
       <div class="eyebrow">Before / after</div>
       <h2 id="h-cmp">2021 versus 2025 — drag the handle</h2>
-      <p>Both images are shown with both AI boundaries: <b style="color:#ffd60a">2021 in yellow</b>, <b style="color:#ff5468">2025 in red</b>. This is the best-observed period. All five models agree the terminus retreated 70–160 m between these years.</p>
+      <p id="cmpText">Both images are shown with both AI boundaries: <b style="color:#ffd60a">2021 in yellow</b>, <b style="color:#ff5468">2025 in red</b>.</p>
     </div>
     <div class="compare" id="cmp"></div>
     <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Compare 2021 and 2025">
@@ -258,7 +269,7 @@ footer { font-size: 0.82rem; color: var(--ink-3); display: grid; gap: 4px; }
     </div>
     <div class="caveat">
       <b>What the data can and cannot show yet</b>
-      <p>The terminus retreat for 2021–2025 is detected by every model. Total glacier area changes by about ±1 km² from year to year because fresh snow and debris hide the edges, which is more than the real 2017–2025 loss, so area loss over this short period is not yet statistically significant.</p>
+      <p id="caveatText">The terminus retreat for 2021–2025 is detected by every model. Total glacier area changes by about ±1 km² from year to year because fresh snow and debris hide the edges, which is more than the real 2017–2025 loss, so area loss over this short period is not yet statistically significant.</p>
     </div>
   </section>
 
@@ -284,16 +295,47 @@ const halo = (d, parent, color, w, dash = "", extra = {}) => {
   return g;
 };
 
-(window.DEMO_DATA ? Promise.resolve(window.DEMO_DATA) : fetch("demo_data.json").then(r => r.json())).then(D => {
+document.querySelectorAll(".sites a").forEach(a => { if ((SITE_DIRS[a.dataset.s] || "") === SITE_DIR) a.setAttribute("aria-current", "page"); });
+new Promise((ok, fail) => {   // demo_data.js works from file:// too; fall back to the JSON
+  const sc = document.createElement("script"); sc.src = A("demo_data.js");
+  sc.onload = () => ok(window.DEMO_DATA);
+  sc.onerror = () => fetch(A("demo_data.json")).then(r => r.json()).then(ok, fail);
+  document.head.appendChild(sc);
+}).then(D => {
   const W = D.width, H = D.height, mpp = D.pixel_m;
   YEARS = D.years.map(Number); ANALYSIS = (D.analysis_years || D.years).map(Number);
   const m2 = D.m2_series.reduce((o, r) => (o[r.year] = r, o), {});
+  // site-specific names and texts come from demo_data (src/visualization/demo_assets.py, GEOAI_SITE)
+  const M2 = D.m2 || "M2_cs_selftrain", SITE = D.site_name || "Chhota Shigri";
+  MCOL[M2] = "var(--m2)"; MDASH[M2] = "";
+  document.title = `${SITE} GeoAI`;
+  if (D.site_line) document.getElementById("siteLine").textContent = D.site_line;
+  const p2125x = D.periods.find(p => p.period === "2021-2025");
+  const lo = Math.min(p2125x.min_box_m, p2125x.min_centerline_m), hi = Math.max(p2125x.max_box_m, p2125x.max_centerline_m);
+  const TREL = D.terminus_reliable !== false;   // false: automatic terminus unstable at this site (config)
+  if (TREL) {
+    document.getElementById("cmpText").insertAdjacentHTML("beforeend", lo > 0
+      ? ` Across all five models the terminus retreated ${lo}–${hi} m between these years.`
+      : ` Across the five models the terminus change between these years ranges from ${lo} to ${hi} m (positive = retreat), so the models do not agree on the direction.`);
+    const weak = D.m2_series.filter(r => r.role === "analysis" && r.n <= 2).map(r => r.year);
+    if (weak.length) document.getElementById("stripNote").insertAdjacentText("beforeend",
+      ` Analysis years with only one or two clear images (${weak.join(", ")}) have the least certain terminus positions.`);
+  } else {
+    document.getElementById("cmpText").insertAdjacentText("beforeend", " " + D.terminus_note);
+    document.getElementById("snoutIntro").textContent = "Cyan line: the AI boundary of the lower tongue for each year. Dotted: the glacier's flow line. No terminus dot is drawn for this glacier (see the note below).";
+    document.getElementById("stripNote").textContent = `Close-ups of the lower tongue with the ${M2} boundary for each year. ${D.terminus_note} Even years (grey label) were M2 training years.`;
+    const a0 = m2[ANALYSIS[0]], a1 = m2[ANALYSIS[ANALYSIS.length - 1]];
+    document.getElementById("caveatText").textContent = `${SITE}'s lower tongue is covered by rock debris, which the optical global model mostly misses; the adapted model recovers most of it. ` +
+      `Glacier area (adapted model) is ${a0.area.toFixed(1)} km² in ${a0.year} and ${a1.area.toFixed(1)} km² in ${a1.year}, but year-to-year differences are within the uncertainty, so no significant area trend is claimed. ${D.terminus_note}`;
+  }
+  const boot = (m) => { const b = (D.bootstrap_vs_M0 || {})[m]; return b ? `${b.delta >= 0 ? "+" : "−"}${Math.abs(b.delta).toFixed(3)} vs M0, 95% CI ${b.ci95[0].toFixed(3)}–${b.ci95[1].toFixed(3)}` : ""; };
   // ---------- facts ----------
   const bm = D.benchmark, p2125 = D.periods.find(p => p.period === "2021-2025");
   const facts = [
     ["0", "glacier outlines traced by hand"],
-    [`${bm.M0_global.toFixed(2)} → ${bm.M2_cs_selftrain.toFixed(2)}`, "accuracy (IoU) on unseen Himalayan test areas, global → adapted model"],
-    [`${Math.min(p2125.min_box_m, p2125.min_centerline_m)}–${Math.max(p2125.max_box_m, p2125.max_centerline_m)} m`, "terminus retreat 2021→2025, measured by all 5 models"],
+    [`${bm.M0_global.toFixed(2)} → ${bm[M2].toFixed(2)}`, "accuracy (IoU) on unseen Himalayan test areas, global → adapted model"],
+    TREL ? [`${Math.min(p2125.min_box_m, p2125.min_centerline_m)}–${Math.max(p2125.max_box_m, p2125.max_centerline_m)} m`, lo > 0 ? "terminus retreat 2021→2025, measured by all 5 models" : "terminus change 2021→2025 across the 5 models (positive = retreat)"]
+         : [`${m2[ANALYSIS[0]].area.toFixed(0)} → ${m2[ANALYSIS[ANALYSIS.length - 1]].area.toFixed(0)} km²`, `glacier area ${ANALYSIS[0]} → ${ANALYSIS[ANALYSIS.length - 1]} (adapted model; change not significant)`],
     [`${D.m2_series.reduce((s, r) => s + r.n, 0)}`, "cloud-screened Sentinel-2 images combined, 2017–2025 (9 years)"],
   ];
   document.getElementById("facts").innerHTML = facts.map(([b, s]) => `<div class="fact"><b class="num">${b}</b><span>${s}</span></div>`).join("");
@@ -301,22 +343,23 @@ const halo = (d, parent, color, w, dash = "", extra = {}) => {
   // ---------- main viewer ----------
   const svg = document.getElementById("mainSvg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const img = el("image", { href: "s2_2023.jpg", width: W, height: H, preserveAspectRatio: "none" }, svg);
-  const conf = el("image", { href: "conf_2023.png", width: W, height: H, preserveAspectRatio: "none", opacity: 1 }, svg); conf.style.display = "none";
+  const img = el("image", { href: A("s2_2023.jpg"), width: W, height: H, preserveAspectRatio: "none" }, svg);
+  const conf = el("image", { href: A("conf_2023.png"), width: W, height: H, preserveAspectRatio: "none", opacity: 1 }, svg); conf.style.display = "none";
   const gRgi = halo(D.rgi, svg, "var(--rgi)", 1.6, "7 5"); gRgi.style.display = "none";
   const gAll = el("g", {}, svg); gAll.style.display = "none";
-  YEARS.forEach(y => halo(D.outlines.M2_cs_selftrain[y], gAll, YCOL[y], 1.6));
+  YEARS.forEach(y => halo(D.outlines[M2][y], gAll, YCOL[y], 1.6));
   const gB = el("g", {}, svg);
   const gT = el("g", {}, svg);
   halo(D.centerline, gT, "#ffffff", 1.2, "2 4");
   const tdot = el("circle", { r: 9, fill: "var(--terminus)", stroke: "#fff", "stroke-width": 2.5, "vector-effect": "non-scaling-stroke" }, gT);
+  if (!TREL) tdot.style.display = "none";
   let year = 2023;
   const readout = document.getElementById("readout");
   function setYear(y) {
     year = y;
-    img.setAttribute("href", `s2_${y}.jpg`); conf.setAttribute("href", `conf_${y}.png`);
-    gB.replaceChildren(); halo(D.outlines.M2_cs_selftrain[y], gB, "var(--m2)", 2.4);
-    const [tx, ty] = D.terminus.M2_cs_selftrain[y]; tdot.setAttribute("cx", tx); tdot.setAttribute("cy", ty);
+    img.setAttribute("href", A(`s2_${y}.jpg`)); conf.setAttribute("href", A(`conf_${y}.png`));
+    gB.replaceChildren(); halo(D.outlines[M2][y], gB, "var(--m2)", 2.4);
+    const [tx, ty] = D.terminus[M2][y]; tdot.setAttribute("cx", tx); tdot.setAttribute("cy", ty);
     document.querySelectorAll("#years button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.y === y)));
     const r = m2[y], t = D.m2_terminus.find(t => t.year === y);
     readout.innerHTML = [
@@ -324,7 +367,7 @@ const halo = (d, parent, color, w, dash = "", extra = {}) => {
       ["Year type", isTrain(y) ? "training year (M2)" : "analysis year (held out)"],
       ["Images combined", r.n],
       ["Glacier area", r.sigma != null ? `${r.area.toFixed(2)} ± ${r.sigma.toFixed(2)} km²` : `${r.area.toFixed(2)} km²` + (r.spread != null ? ` (scene spread ${r.spread.toFixed(2)})` : "")],
-      ["Terminus vs 2017", t.year === 2017 ? "baseline" : (t.cl > 0 ? `retreated ${t.cl} m` : `advanced ${-t.cl} m`)],
+      ["Terminus vs 2017", !TREL ? "not measured reliably" : t.year === 2017 ? "baseline" : (t.cl > 0 ? `retreated ${t.cl} m` : `advanced ${-t.cl} m`)],
     ].map(([k, v]) => `<div class="kv"><span>${k}</span><span>${v}</span></div>`).join("");
   }
   const yb = document.getElementById("years");
@@ -368,13 +411,14 @@ const halo = (d, parent, color, w, dash = "", extra = {}) => {
     const t = D.m2_terminus.find(t => t.year === y);
     const fig = document.createElement("figure");
     const s = el("svg", { viewBox: `0 0 ${Z.width} ${Z.height}`, role: "img", "aria-label": `Terminus ${y}` });
-    el("image", { href: `zoom_${y}.jpg`, width: Z.width, height: Z.height }, s);
+    el("image", { href: A(`zoom_${y}.jpg`), width: Z.width, height: Z.height }, s);
     halo(Z.centerline, s, "#ffffff", 1.2, "2 4");
     halo(Z.outlines[y], s, "var(--m2)", 2.2);
-    const [x, yy] = Z.terminus[y]; el("circle", { cx: x, cy: yy, r: 11, fill: "var(--terminus)", stroke: "#fff", "stroke-width": 2.5, "vector-effect": "non-scaling-stroke" }, s);
+    if (TREL) { const [x, yy] = Z.terminus[y]; el("circle", { cx: x, cy: yy, r: 11, fill: "var(--terminus)", stroke: "#fff", "stroke-width": 2.5, "vector-effect": "non-scaling-stroke" }, s); }
     fig.appendChild(s);
     const cap = document.createElement("figcaption");
-    cap.innerHTML = `<span>${y}</span><em${isTrain(y) ? ' class="train" title="Training year for M2"' : ""}>${y === 2017 ? "baseline" : (t.cl > 0 ? "retreat " + t.cl + " m" : (t.cl < 0 ? "advance " + -t.cl + " m" : "no change"))}${isTrain(y) ? " · train" : ""}</em>`;
+    const lab = !TREL ? `${m2[y].area.toFixed(1)} km²` : y === 2017 ? "baseline" : (t.cl > 0 ? "retreat " + t.cl + " m" : (t.cl < 0 ? "advance " + -t.cl + " m" : "no change"));
+    cap.innerHTML = `<span>${y}</span><em${isTrain(y) ? ' class="train" title="Training year for M2"' : ""}>${lab}${isTrain(y) ? " · train" : ""}</em>`;
     fig.appendChild(cap); strip.appendChild(fig);
   });
 
@@ -382,9 +426,9 @@ const halo = (d, parent, color, w, dash = "", extra = {}) => {
   const cmp = document.getElementById("cmp");
   const mk = (y, cls) => {
     const s = el("svg", { viewBox: `0 0 ${W} ${H}`, class: cls || "" });
-    el("image", { href: `s2_${y}.jpg`, width: W, height: H }, s);
-    halo(D.outlines.M2_cs_selftrain[2021], s, "#ffd60a", 2.2);
-    halo(D.outlines.M2_cs_selftrain[2025], s, "#ff5468", 2.2);
+    el("image", { href: A(`s2_${y}.jpg`), width: W, height: H }, s);
+    halo(D.outlines[M2][2021], s, "#ffd60a", 2.2);
+    halo(D.outlines[M2][2025], s, "#ff5468", 2.2);
     return s;
   };
   cmp.appendChild(mk(2021));
@@ -403,9 +447,13 @@ const halo = (d, parent, color, w, dash = "", extra = {}) => {
   // ---------- model comparison ----------
   const ms = document.getElementById("modelSvg");
   // focus on the lower glacier where models differ most
-  const fx = W * 0.32, fy = 0, fw = W * 0.5, fh = fw * H / W * 1.15;
+  let fx = W * 0.32, fy = 0, fw = W * 0.5, fh = fw * H / W * 1.15;
+  if (D.site && D.site !== "chhota_shigri") {   // other glaciers: centre on the 2023 terminus
+    const [tx, ty] = D.terminus[M2][2023]; fw = Math.min(W, 6000 / mpp); fh = Math.min(H, fw * 0.75);
+    fx = Math.max(0, Math.min(W - fw, tx - fw / 2)); fy = Math.max(0, Math.min(H - fh, ty - fh * 0.3));
+  }
   ms.setAttribute("viewBox", `${fx} ${fy} ${fw} ${fh}`);
-  el("image", { href: "s2_2023.jpg", width: W, height: H }, ms);
+  el("image", { href: A("s2_2023.jpg"), width: W, height: H }, ms);
   const mg = {};
   Object.keys(D.models).forEach(m => (mg[m] = halo(D.outlines[m][2023], ms, MCOL[m], 2.2, MDASH[m])));
   const chips = document.getElementById("modelChips");
@@ -426,9 +474,9 @@ const halo = (d, parent, color, w, dash = "", extra = {}) => {
   }
   bars("bars1", [
     ["M0", "Global (M0)", bm.M0_global, "pretrained, no adaptation"],
-    ["M1", "Himalaya (M1)", bm.M1_hma_official, "+0.070 vs M0, 95% CI 0.040–0.107"],
+    ["M1", "Himalaya (M1)", bm.M1_hma_official, boot("M1_hma_official")],
     ["M1l", "Himalaya, our run", bm.M1_hma_local, "reduced training budget"],
-    ["M2", "Chhota Shigri (M2)", bm.M2_cs_selftrain, "+0.101 vs M0, 95% CI 0.064–0.148"],
+    ["M2", `${SITE} (M2)`, bm[M2], boot(M2)],
   ]);
   const ab = D.ablation;
   bars("bars2", [
@@ -440,9 +488,9 @@ const halo = (d, parent, color, w, dash = "", extra = {}) => {
   // ---------- loss maps ----------
   const ls = document.getElementById("lossSvg");
   ls.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  el("image", { href: "s2_2025.jpg", width: W, height: H, opacity: 0.6 }, ls);
-  const yolImg = el("image", { href: "year_of_loss.png", width: W, height: H, style: "image-rendering:pixelated" }, ls);
-  const hotImg = el("image", { href: "hotspots.png", width: W, height: H }, ls); hotImg.style.display = "none";
+  el("image", { href: A("s2_2025.jpg"), width: W, height: H, opacity: 0.6 }, ls);
+  const yolImg = el("image", { href: A("year_of_loss.png"), width: W, height: H, style: "image-rendering:pixelated" }, ls);
+  const hotImg = el("image", { href: A("hotspots.png"), width: W, height: H }, ls); hotImg.style.display = "none";
   const yk = D.year_of_loss_km2;
   const legYol = [["#c8e6ff", "Glacier in every year", yk["1"]], ["#ffd60a", "Lost by 2019", yk["2019"]], ["#ff9f1c", "Lost by 2021", yk["2021"]], ["#f05a1e", "Lost by 2023", yk["2023"]], ["#c81428", "Lost by 2025", yk["2025"]], ["#969696", "Flickers (snow / debris)", yk["2"]]];
   const legHot = [["#dc1e3c", "Significant loss cluster (Gi* z > 1.96)"], ["#3c82e6", "Significantly stable"]];
