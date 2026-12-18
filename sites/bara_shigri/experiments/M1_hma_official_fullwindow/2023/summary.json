@@ -1,0 +1,97 @@
+{
+  "model": "M1_hma_official",
+  "weights": "models/pretrained/glavitu_finetuning_HMA_weights.h5",
+  "year": 2023,
+  "mode": "multi-date ensemble",
+  "scene": {
+    "date": "2023-09-11",
+    "dates": [
+      "2023-08-27",
+      "2023-09-01",
+      "2023-09-06",
+      "2023-09-11",
+      "2023-09-21",
+      "2023-09-26",
+      "2023-10-06"
+    ],
+    "l1c_products": [
+      "S2A_MSIL1C_20230827T052651_N0509_R105_T43SGR_20230827T075808.SAFE",
+      "S2B_MSIL1C_20230901T052649_N0510_R105_T43SGR_20241104T120926.SAFE",
+      "S2A_MSIL1C_20230906T052651_N0510_R105_T43SGR_20241024T065028.SAFE",
+      "S2B_MSIL1C_20230911T052649_N0509_R105_T43SGR_20230911T090943.SAFE",
+      "S2B_MSIL1C_20230921T052649_N0509_R105_T43SGR_20230921T075720.SAFE",
+      "S2A_MSIL1C_20230926T052651_N0509_R105_T43SGR_20230926T071719.SAFE",
+      "S2A_MSIL1C_20231006T052701_N0509_R105_T43SGR_20231006T071838.SAFE"
+    ],
+    "window": [
+      "08-15",
+      "10-15"
+    ]
+  },
+  "area_km2": 93.7013,
+  "topology": {
+    "is_valid": true,
+    "n_parts": 6,
+    "n_holes": 5,
+    "raster_area_km2": 93.7013,
+    "vector_area_km2": 93.7013,
+    "raster_vector_area_diff_pct": 0.0
+  },
+  "inference_seconds": 509.3,
+  "ensemble": {
+    "n_scenes": 6,
+    "scenes_used": [
+      "2023-08-27",
+      "2023-09-01",
+      "2023-09-06",
+      "2023-09-11",
+      "2023-09-21",
+      "2023-09-26"
+    ],
+    "outlier_scenes": [
+      "2023-10-06"
+    ],
+    "outlier_tolerance_km2": 11.312089739999946,
+    "all_scene_areas_km2": {
+      "2023-08-27": 95.3915,
+      "2023-09-01": 95.2957,
+      "2023-09-06": 92.8482,
+      "2023-09-11": 94.8209,
+      "2023-09-21": 89.2073,
+      "2023-09-26": 89.719,
+      "2023-10-06": 79.4464
+    },
+    "scene_areas_km2": {
+      "2023-08-27": 95.5754,
+      "2023-09-01": 95.2957,
+      "2023-09-06": 92.7822,
+      "2023-09-11": 94.8332,
+      "2023-09-21": 89.2156,
+      "2023-09-26": 90.0061
+    },
+    "area_std_km2": 2.413450409999982,
+    "area_sd_plain_km2": 2.7778377236020595,
+    "area_range_km2": 6.359800000000007,
+    "invalid_frac_domain": 0.00019538240631961025,
+    "gap_filled_km2_domain": 0.0,
+    "unobserved_km2_domain": 0.0464,
+    "single_obs_km2_domain": 0.4897,
+    "mean_valid_obs_domain": 5.201543268360261
+  },
+  "mean_confidence_in_domain": 0.14250671863555908,
+  "frac_uncertain_in_domain": 0.9998046175936804,
+  "agreement_vs_rgi7_2002": {
+    "iou": 0.8109314532955568,
+    "f1": 0.8955959672795049,
+    "precision": 0.9851122663186103,
+    "recall": 0.8209930402686056,
+    "area_pred_km2": 93.7013,
+    "area_ref_km2": 112.4325,
+    "area_error_km2": -18.7312,
+    "rel_area_error": -0.1665995152647144,
+    "boundary_f1": 0.33679570982556484,
+    "mean_boundary_dist_m": 116.60705156711742,
+    "p95_boundary_dist_m": 380.1315561749642,
+    "hausdorff_m": 4394.826503970322
+  }
+}

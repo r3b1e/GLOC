@@ -1,0 +1,82 @@
+{
+  "model": "M2_bs_selftrain",
+  "weights": "models/bara_shigri/M2_bs_selftrain_weights.h5",
+  "year": 2023,
+  "mode": "multi-date ensemble",
+  "scene": {
+    "date": "2023-09-06",
+    "dates": [
+      "2023-08-27",
+      "2023-09-01",
+      "2023-09-06",
+      "2023-09-11"
+    ],
+    "l1c_products": [
+      "S2A_MSIL1C_20230827T052651_N0509_R105_T43SGR_20230827T075808.SAFE",
+      "S2B_MSIL1C_20230901T052649_N0510_R105_T43SGR_20241104T120926.SAFE",
+      "S2A_MSIL1C_20230906T052651_N0510_R105_T43SGR_20241024T065028.SAFE",
+      "S2B_MSIL1C_20230911T052649_N0509_R105_T43SGR_20230911T090943.SAFE"
+    ],
+    "window": [
+      "08-15",
+      "09-15"
+    ]
+  },
+  "area_km2": 100.0437,
+  "topology": {
+    "is_valid": true,
+    "n_parts": 2,
+    "n_holes": 5,
+    "raster_area_km2": 100.0437,
+    "vector_area_km2": 100.0437,
+    "raster_vector_area_diff_pct": 0.0
+  },
+  "inference_seconds": 2026.4,
+  "ensemble": {
+    "n_scenes": 4,
+    "scenes_used": [
+      "2023-08-27",
+      "2023-09-01",
+      "2023-09-06",
+      "2023-09-11"
+    ],
+    "outlier_scenes": [],
+    "outlier_tolerance_km2": 1.2642871500000004,
+    "all_scene_areas_km2": {
+      "2023-08-27": 100.5229,
+      "2023-09-01": 100.1698,
+      "2023-09-06": 98.8188,
+      "2023-09-11": 99.9544
+    },
+    "scene_areas_km2": {
+      "2023-08-27": 100.5229,
+      "2023-09-01": 100.1698,
+      "2023-09-06": 98.8188,
+      "2023-09-11": 99.9544
+    },
+    "area_std_km2": 0.42142905000000014,
+    "area_sd_plain_km2": 0.7367164871916506,
+    "area_range_km2": 1.704100000000011,
+    "invalid_frac_domain": 0.00019538240631961025,
+    "gap_filled_km2_domain": 0.0092,
+    "unobserved_km2_domain": 0.0464,
+    "single_obs_km2_domain": 0.5281,
+    "mean_valid_obs_domain": 3.7871186569143895
+  },
+  "mean_confidence_in_domain": 0.14356479048728943,
+  "frac_uncertain_in_domain": 0.9998046175936804,
+  "agreement_vs_rgi7_2002": {
+    "iou": 0.8545470732405578,
+    "f1": 0.9215695687328747,
+    "precision": 0.9786303385420572,
+    "recall": 0.8707962555310964,
+    "area_pred_km2": 100.0437,
+    "area_ref_km2": 112.4325,
+    "area_error_km2": -12.388800000000003,
+    "rel_area_error": -0.11018877993462747,
+    "boundary_f1": 0.3846403768665782,
+    "mean_boundary_dist_m": 73.63168007755843,
+    "p95_boundary_dist_m": 268.3281572999748,
+    "hausdorff_m": 2186.8013169924698
+  }
+}

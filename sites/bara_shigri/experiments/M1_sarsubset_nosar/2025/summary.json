@@ -1,0 +1,72 @@
+{
+  "model": "M1_sarsubset_nosar",
+  "weights": "models/hma_finetuned/M1_sarsubset_nosar_weights.h5",
+  "year": 2025,
+  "mode": "multi-date ensemble",
+  "scene": {
+    "date": "2025-08-21",
+    "dates": [
+      "2025-08-16",
+      "2025-08-21"
+    ],
+    "l1c_products": [
+      "S2C_MSIL1C_20250816T052701_N0511_R105_T43SGR_20250816T085640.SAFE",
+      "S2B_MSIL1C_20250821T052649_N0511_R105_T43SGR_20250821T071908.SAFE"
+    ],
+    "window": [
+      "08-15",
+      "09-15"
+    ]
+  },
+  "area_km2": 100.0093,
+  "topology": {
+    "is_valid": true,
+    "n_parts": 2,
+    "n_holes": 10,
+    "raster_area_km2": 100.0093,
+    "vector_area_km2": 100.0093,
+    "raster_vector_area_diff_pct": 0.0
+  },
+  "inference_seconds": 1288.7,
+  "ensemble": {
+    "n_scenes": 2,
+    "scenes_used": [
+      "2025-08-16",
+      "2025-08-21"
+    ],
+    "outlier_scenes": [],
+    "outlier_tolerance_km2": 1.5026892300000134,
+    "all_scene_areas_km2": {
+      "2025-08-16": 100.2442,
+      "2025-08-21": 99.5685
+    },
+    "scene_areas_km2": {
+      "2025-08-16": 100.2442,
+      "2025-08-21": 99.5685
+    },
+    "area_std_km2": 0.47779205204775455,
+    "area_sd_plain_km2": 0.47779205204775455,
+    "area_range_km2": 0.6757000000000062,
+    "invalid_frac_domain": 0.0001465368047397077,
+    "gap_filled_km2_domain": 0.0067,
+    "unobserved_km2_domain": 0.0348,
+    "single_obs_km2_domain": 7.0312,
+    "mean_valid_obs_domain": 1.9700433294172635
+  },
+  "mean_confidence_in_domain": 0.13730905950069427,
+  "frac_uncertain_in_domain": 0.9998534631952603,
+  "agreement_vs_rgi7_2002": {
+    "iou": 0.8558099269789883,
+    "f1": 0.9223034261618948,
+    "precision": 0.9795878983254558,
+    "recall": 0.8713485869299358,
+    "area_pred_km2": 100.0093,
+    "area_ref_km2": 112.4325,
+    "area_error_km2": -12.423200000000008,
+    "rel_area_error": -0.11049474128921805,
+    "boundary_f1": 0.33202558470743865,
+    "mean_boundary_dist_m": 65.80366152599466,
+    "p95_boundary_dist_m": 220.0,
+    "hausdorff_m": 1023.132444994293
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "model": "M1_sarsubset_optonly",
+  "weights": "models/hma_finetuned/M1_sarsubset_optonly_weights.h5",
+  "year": 2025,
+  "mode": "multi-date ensemble",
+  "scene": {
+    "date": "2025-08-21",
+    "dates": [
+      "2025-08-16",
+      "2025-08-21"
+    ],
+    "l1c_products": [
+      "S2C_MSIL1C_20250816T052701_N0511_R105_T43SGR_20250816T085640.SAFE",
+      "S2B_MSIL1C_20250821T052649_N0511_R105_T43SGR_20250821T071908.SAFE"
+    ],
+    "window": [
+      "08-15",
+      "09-15"
+    ]
+  },
+  "area_km2": 75.2026,
+  "topology": {
+    "is_valid": true,
+    "n_parts": 11,
+    "n_holes": 15,
+    "raster_area_km2": 75.2026,
+    "vector_area_km2": 75.2026,
+    "raster_vector_area_diff_pct": 0.0
+  },
+  "inference_seconds": 1199.3,
+  "ensemble": {
+    "n_scenes": 2,
+    "scenes_used": [
+      "2025-08-16",
+      "2025-08-21"
+    ],
+    "outlier_scenes": [],
+    "outlier_tolerance_km2": 3.7165816799999973,
+    "all_scene_areas_km2": {
+      "2025-08-16": 73.9503,
+      "2025-08-21": 75.6215
+    },
+    "scene_areas_km2": {
+      "2025-08-16": 73.9503,
+      "2025-08-21": 75.6215
+    },
+    "area_std_km2": 1.1817168527189574,
+    "area_sd_plain_km2": 1.1817168527189574,
+    "area_range_km2": 1.671199999999999,
+    "invalid_frac_domain": 0.0001465368047397077,
+    "gap_filled_km2_domain": 0.0067,
+    "unobserved_km2_domain": 0.0348,
+    "single_obs_km2_domain": 7.0312,
+    "mean_valid_obs_domain": 1.9700433294172635
+  },
+  "mean_confidence_in_domain": 0.09675631672143936,
+  "frac_uncertain_in_domain": 0.9998534631952603,
+  "agreement_vs_rgi7_2002": {
+    "iou": 0.6575392443529651,
+    "f1": 0.7933920679020078,
+    "precision": 0.9897809384250013,
+    "recall": 0.6620336646432304,
+    "area_pred_km2": 75.2026,
+    "area_ref_km2": 112.4325,
+    "area_error_km2": -37.2299,
+    "rel_area_error": -0.33113112311831544,
+    "boundary_f1": 0.24625834155833157,
+    "mean_boundary_dist_m": 203.18274371745426,
+    "p95_boundary_dist_m": 868.3317338436964,
+    "hausdorff_m": 4830.828086363662
+  }
+}

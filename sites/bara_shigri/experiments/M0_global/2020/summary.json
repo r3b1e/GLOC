@@ -1,0 +1,77 @@
+{
+  "model": "M0_global",
+  "weights": "models/pretrained/glavitu_global_weights.h5",
+  "year": 2020,
+  "mode": "multi-date ensemble",
+  "scene": {
+    "date": "2020-08-22",
+    "dates": [
+      "2020-08-17",
+      "2020-08-22",
+      "2020-09-01"
+    ],
+    "l1c_products": [
+      "S2B_MSIL1C_20200817T052649_N0209_R105_T43SGR_20200817T073431.SAFE",
+      "S2A_MSIL1C_20200822T052651_N0209_R105_T43SGR_20200822T073231.SAFE",
+      "S2A_MSIL1C_20200901T052651_N0500_R105_T43SGR_20230319T141536.SAFE"
+    ],
+    "window": [
+      "08-15",
+      "09-15"
+    ]
+  },
+  "area_km2": 89.7308,
+  "topology": {
+    "is_valid": true,
+    "n_parts": 9,
+    "n_holes": 11,
+    "raster_area_km2": 89.7308,
+    "vector_area_km2": 89.7308,
+    "raster_vector_area_diff_pct": 0.0
+  },
+  "inference_seconds": 1179.2,
+  "ensemble": {
+    "n_scenes": 3,
+    "scenes_used": [
+      "2020-08-17",
+      "2020-08-22",
+      "2020-09-01"
+    ],
+    "outlier_scenes": [],
+    "outlier_tolerance_km2": 8.037174600000009,
+    "all_scene_areas_km2": {
+      "2020-08-17": 91.4057,
+      "2020-08-22": 86.4715,
+      "2020-09-01": 89.5987
+    },
+    "scene_areas_km2": {
+      "2020-08-17": 91.4057,
+      "2020-08-22": 86.4715,
+      "2020-09-01": 89.5987
+    },
+    "area_std_km2": 2.679058200000003,
+    "area_sd_plain_km2": 2.4963626365841374,
+    "area_range_km2": 4.93419999999999,
+    "invalid_frac_domain": 0.0,
+    "gap_filled_km2_domain": 0.0,
+    "unobserved_km2_domain": 0.0,
+    "single_obs_km2_domain": 0.0832,
+    "mean_valid_obs_domain": 2.690821658813473
+  },
+  "mean_confidence_in_domain": 0.11739067733287811,
+  "frac_uncertain_in_domain": 1.0,
+  "agreement_vs_rgi7_2002": {
+    "iou": 0.7632914119445867,
+    "f1": 0.8657575336374109,
+    "precision": 0.975274933467661,
+    "recall": 0.7783532341627198,
+    "area_pred_km2": 89.7308,
+    "area_ref_km2": 112.4325,
+    "area_error_km2": -22.701700000000002,
+    "rel_area_error": -0.20191403731127566,
+    "boundary_f1": 0.4119579286838859,
+    "mean_boundary_dist_m": 126.15002573469971,
+    "p95_boundary_dist_m": 520.9027468749612,
+    "hausdorff_m": 4699.808506737269
+  }
+}

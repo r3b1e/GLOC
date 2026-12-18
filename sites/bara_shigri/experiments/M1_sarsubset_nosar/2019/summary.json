@@ -1,0 +1,67 @@
+{
+  "model": "M1_sarsubset_nosar",
+  "weights": "models/hma_finetuned/M1_sarsubset_nosar_weights.h5",
+  "year": 2019,
+  "mode": "multi-date ensemble",
+  "scene": {
+    "date": "2019-09-07",
+    "dates": [
+      "2019-09-07"
+    ],
+    "l1c_products": [
+      "S2A_MSIL1C_20190907T052651_N0208_R105_T43SGR_20190907T082858.SAFE"
+    ],
+    "window": [
+      "08-15",
+      "09-15"
+    ]
+  },
+  "area_km2": 109.5657,
+  "topology": {
+    "is_valid": true,
+    "n_parts": 1,
+    "n_holes": 9,
+    "raster_area_km2": 109.5657,
+    "vector_area_km2": 109.5657,
+    "raster_vector_area_diff_pct": 0.0
+  },
+  "inference_seconds": 952.2,
+  "ensemble": {
+    "n_scenes": 1,
+    "scenes_used": [
+      "2019-09-07"
+    ],
+    "outlier_scenes": [],
+    "outlier_tolerance_km2": 0.5,
+    "all_scene_areas_km2": {
+      "2019-09-07": 109.5657
+    },
+    "scene_areas_km2": {
+      "2019-09-07": 109.5657
+    },
+    "area_std_km2": null,
+    "area_sd_plain_km2": null,
+    "area_range_km2": 0.0,
+    "invalid_frac_domain": 0.01857606649739139,
+    "gap_filled_km2_domain": 29.914,
+    "unobserved_km2_domain": 4.4115,
+    "single_obs_km2_domain": 203.1575,
+    "mean_valid_obs_domain": 0.8554612330145737
+  },
+  "mean_confidence_in_domain": 0.15138296782970428,
+  "frac_uncertain_in_domain": 0.9814239335026086,
+  "agreement_vs_rgi7_2002": {
+    "iou": 0.8981586856427072,
+    "f1": 0.9463473127259592,
+    "precision": 0.9587279595712892,
+    "recall": 0.9342823471860894,
+    "area_pred_km2": 109.5657,
+    "area_ref_km2": 112.4325,
+    "area_error_km2": -2.866799999999998,
+    "rel_area_error": -0.025497965445934207,
+    "boundary_f1": 0.43917257937352794,
+    "mean_boundary_dist_m": 43.74211449737576,
+    "p95_boundary_dist_m": 134.53624047073708,
+    "hausdorff_m": 1002.845950283492
+  }
+}

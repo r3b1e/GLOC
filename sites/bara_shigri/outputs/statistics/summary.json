@@ -1,0 +1,59 @@
+{
+  "primary_model": "M2_bs_selftrain",
+  "models": [
+    "M0_global",
+    "M1_hma_official",
+    "M1_hma_local",
+    "M2_bs_selftrain",
+    "M3_hma_sar"
+  ],
+  "area_trend_km2_per_yr": {
+    "M0_global": [
+      -1.9599050504540938,
+      [
+        -3.177297813522305,
+        -0.7425122873858825
+      ]
+    ],
+    "M1_hma_official": [
+      -1.3178348969347602,
+      [
+        -2.235399336146239,
+        -0.4002704577232814
+      ]
+    ],
+    "M1_hma_local": [
+      -1.0156056434870737,
+      [
+        -2.903899785919574,
+        0.8726884989454262
+      ]
+    ],
+    "M2_bs_selftrain": [
+      -0.6754532846978861,
+      [
+        -2.0187602310586583,
+        0.6678536616628862
+      ]
+    ],
+    "M3_hma_sar": [
+      -1.310146334918022,
+      [
+        -3.316299398926338,
+        0.6960067290902938
+      ]
+    ]
+  },
+  "any_significant_area_trend": true,
+  "terminus_2021_2025": {
+    "median_centerline_m": 270.0,
+    "min_centerline_m": -160.0,
+    "max_centerline_m": 5020.0,
+    "median_centerline_m_per_yr": 68.01242236024872,
+    "median_box_m": 0.0,
+    "min_box_m": -850.9195413693279,
+    "max_box_m": 2.7588868872558123,
+    "median_box_m_per_yr": 0.0,
+    "all_models_retreat_box": false
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "model": "M1_hma_local",
+  "weights": "models/hma_finetuned/M1_hma_local_weights.h5",
+  "year": 2025,
+  "mode": "multi-date ensemble",
+  "scene": {
+    "date": "2025-08-21",
+    "dates": [
+      "2025-08-16",
+      "2025-08-21"
+    ],
+    "l1c_products": [
+      "S2C_MSIL1C_20250816T052701_N0511_R105_T43SGR_20250816T085640.SAFE",
+      "S2B_MSIL1C_20250821T052649_N0511_R105_T43SGR_20250821T071908.SAFE"
+    ],
+    "window": [
+      "08-15",
+      "09-15"
+    ]
+  },
+  "area_km2": 96.3991,
+  "topology": {
+    "is_valid": true,
+    "n_parts": 2,
+    "n_holes": 6,
+    "raster_area_km2": 96.3991,
+    "vector_area_km2": 96.3991,
+    "raster_vector_area_diff_pct": 0.0
+  },
+  "inference_seconds": 2888.2,
+  "ensemble": {
+    "n_scenes": 2,
+    "scenes_used": [
+      "2025-08-16",
+      "2025-08-21"
+    ],
+    "outlier_scenes": [],
+    "outlier_tolerance_km2": 0.5,
+    "all_scene_areas_km2": {
+      "2025-08-16": 96.6739,
+      "2025-08-21": 96.6474
+    },
+    "scene_areas_km2": {
+      "2025-08-16": 96.6739,
+      "2025-08-21": 96.6474
+    },
+    "area_std_km2": 0.018738329701442544,
+    "area_sd_plain_km2": 0.018738329701442544,
+    "area_range_km2": 0.026499999999998636,
+    "invalid_frac_domain": 0.0001465368047397077,
+    "gap_filled_km2_domain": 0.0067,
+    "unobserved_km2_domain": 0.0348,
+    "single_obs_km2_domain": 7.0312,
+    "mean_valid_obs_domain": 1.9700433294172635
+  },
+  "mean_confidence_in_domain": 0.13725857436656952,
+  "frac_uncertain_in_domain": 0.9998534631952603,
+  "agreement_vs_rgi7_2002": {
+    "iou": 0.8352497425063187,
+    "f1": 0.9102300609677845,
+    "precision": 0.9859262171534796,
+    "recall": 0.8453285304516043,
+    "area_pred_km2": 96.3991,
+    "area_ref_km2": 112.4325,
+    "area_error_km2": -16.0334,
+    "rel_area_error": -0.1426046739154604,
+    "boundary_f1": 0.3034532509552836,
+    "mean_boundary_dist_m": 76.109560187147,
+    "p95_boundary_dist_m": 235.3720459187964,
+    "hausdorff_m": 1023.132444994293
+  }
+}

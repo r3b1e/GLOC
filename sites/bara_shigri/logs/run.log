@@ -1,0 +1,2214 @@
+=== 2026-12-17 23:48:02 inventory
+2026-12-17 23:48:02,904 inventory INFO WFS rgi6
+2026-12-17 23:48:23,920 inventory INFO WFS rgi7
+2026-12-17 23:49:00,984 inventory INFO WFS glims
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/sunny/Apsit/GLOF/src/data/inventory.py", line 86, in <module>
+    
+  File "/Users/sunny/Apsit/GLOF/src/data/inventory.py", line 65, in main
+    neighbours = rgi7[(rgi7.rgi_id != site["rgi7_id"]) &
+                                                         
+  File "/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/geopandas/base.py", line 2552, in union_all
+    return self.geometry.values.union_all(method=method, grid_size=grid_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/geopandas/array.py", line 969, in union_all
+    return shapely.union_all(self._data, grid_size=grid_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/shapely/decorators.py", line 173, in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/shapely/decorators.py", line 88, in wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/shapely/set_operations.py", line 553, in union_all
+    return lib.unary_union(collections, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shapely.errors.GEOSException: TopologyException: side location conflict at 745777.1428000069 3553164.8433908629 0. This can occur if the input geometry is invalid.
+=== 2026-12-17 23:53:36 inventory
+2026-12-17 23:53:37,170 inventory WARNING repairing 13 invalid outlines: [77.607517248, 77.52749106, 77.68945966, 77.571089853, 77.512582321]
+2026-12-17 23:53:37,205 inventory WARNING repairing 15 invalid outlines: ['RGI2000-v7.0-G-14-30407', 'RGI2000-v7.0-G-14-30411', 'RGI2000-v7.0-G-14-30446', 'RGI2000-v7.0-G-14-30466', 'RGI2000-v7.0-G-14-30474']
+2026-12-17 23:53:37,592 pyogrio._io INFO Created 1 records
+2026-12-17 23:53:37,601 pyogrio._io INFO Created 1 records
+2026-12-17 23:53:37,614 pyogrio._io INFO Created 9 records
+2026-12-17 23:53:37,623 pyogrio._io INFO Created 75 records
+2026-12-17 23:53:37,632 pyogrio._io INFO Created 1 records
+2026-12-17 23:53:37,640 pyogrio._io INFO Created 1 records
+2026-12-17 23:53:37,644 inventory INFO RGI6 RGI60-14.15447 area 112.440 km2 (src 20020802)
+2026-12-17 23:53:37,645 inventory INFO RGI7 RGI2000-v7.0-G-14-32495 area 112.436 km2 (src 2002-08-02 00:00:00)
+2026-12-17 23:53:37,646 inventory INFO GLIMS anlys 1066080 1450-01-01 University of Leeds                      164.612 km2
+2026-12-17 23:53:37,646 inventory INFO GLIMS anlys 1127346 2000-10-15 Korea Polar     Research Institute (KOPR 120.134 km2
+2026-12-17 23:53:37,646 inventory INFO GLIMS anlys 1078639 2002-08-02 University of Zurich-Irchel              162.437 km2
+2026-12-17 23:53:37,646 inventory INFO GLIMS anlys 863557 2002-08-02 Nagoya University                        112.437 km2
+2026-12-17 23:53:37,647 inventory INFO GLIMS anlys 501566 2002-08-02 University of Colorado                   112.436 km2
+2026-12-17 23:53:37,647 inventory INFO GLIMS anlys 1078638 2002-08-02 University of Zurich-Irchel              1.131 km2
+2026-12-17 23:53:37,647 inventory INFO GLIMS anlys 60227 2002-09-28 International Centre for Integrated Moun 126.316 km2
+2026-12-17 23:53:37,647 inventory INFO GLIMS anlys 1079174 2009-10-25 International Centre for Integrated Moun 109.343 km2
+2026-12-17 23:53:37,647 inventory INFO GLIMS anlys 1079173 2009-10-25 International Centre for Integrated Moun 0.198 km2
+2026-12-17 23:53:37,647 inventory INFO domain 237.48 km2, 75 neighbours, grid 3036x2472 px
+=== 2026-12-17 23:53:37 dem
+2026-12-17 23:53:41,851 dem INFO DEM tiles: ['Copernicus_DSM_COG_10_N32_00_E077_00_DEM']
+2026-12-17 23:57:54,142 dem INFO elevation 3723-6534 m, slope max 75.2 deg
+=== 2026-12-17 23:57:54 sentinel2
+2026-12-18 00:02:05,522 sentinel2 INFO scene 2017-08-23 -> S2B_MSIL1C_20170823T052639_N0205_R105_T43SGR_20170823T053051.SAFE
+2026-12-18 00:02:05,673 sentinel2 INFO 2017 ensemble: 2017-08-23 cloud 0.086 snow_off 0.165
+2026-12-18 00:05:52,502 sentinel2 INFO scene 2017-09-12 -> S2B_MSIL1C_20170912T052639_N0500_R105_T43SGR_20230928T035844.SAFE
+2026-12-18 00:05:52,661 sentinel2 INFO 2017 ensemble: 2017-09-12 cloud 0.229 snow_off 0.082
+2026-12-18 00:05:52,701 sentinel2 INFO 2017 ensemble: 2 scenes kept of 6 candidates
+2026-12-18 00:09:45,543 sentinel2 INFO scene 2019-08-23 -> S2B_MSIL1C_20190823T052649_N0208_R105_T43SGR_20190823T091032.SAFE
+2026-12-18 00:14:00,177 sentinel2 INFO scene 2019-09-07 -> S2A_MSIL1C_20190907T052651_N0208_R105_T43SGR_20190907T082858.SAFE
+2026-12-18 00:14:00,346 sentinel2 INFO 2019 ensemble: 2019-09-07 cloud 0.139 snow_off 0.135
+2026-12-18 00:18:17,012 sentinel2 INFO scene 2019-09-17 -> S2A_MSIL1C_20190917T052651_N0500_R105_T43SGR_20230501T011446.SAFE
+2026-12-18 00:18:17,435 sentinel2 INFO 2019 ensemble: 2019-09-17 cloud 0.031 snow_off 0.213
+2026-12-18 00:21:48,855 sentinel2 INFO scene 2019-09-22 -> S2B_MSIL1C_20190922T052649_N0208_R105_T43SGR_20190922T090932.SAFE
+2026-12-18 00:21:49,002 sentinel2 INFO 2019 ensemble: 2019-09-22 cloud 0.256 snow_off 0.219
+2026-12-18 00:21:49,036 sentinel2 INFO 2019 ensemble: 3 scenes kept of 12 candidates
+2026-12-18 00:25:41,642 sentinel2 INFO scene 2021-08-17 -> S2A_MSIL1C_20210817T052651_N0500_R105_T43SGR_20230215T204501.SAFE
+2026-12-18 00:25:41,792 sentinel2 INFO 2021 ensemble: 2021-08-17 cloud 0.009 snow_off 0.358
+2026-12-18 00:29:45,528 sentinel2 INFO scene 2021-09-01 -> S2B_MSIL1C_20210901T052639_N0301_R105_T43SGR_20210901T073649.SAFE
+2026-12-18 00:29:45,678 sentinel2 INFO 2021 ensemble: 2021-09-01 cloud 0.432 snow_off 0.227
+2026-12-18 00:33:32,760 sentinel2 INFO scene 2021-09-06 -> S2A_MSIL1C_20210906T052651_N0301_R105_T43SGR_20210906T074550.SAFE
+2026-12-18 00:33:32,981 sentinel2 INFO 2021 ensemble: 2021-09-06 cloud 0.002 snow_off 0.348
+2026-12-18 00:37:13,481 sentinel2 INFO scene 2021-09-26 -> S2A_MSIL1C_20210926T052651_N0500_R105_T43SGR_20230114T142434.SAFE
+2026-12-18 00:37:13,631 sentinel2 INFO 2021 ensemble: 2021-09-26 cloud 0.084 snow_off 0.422
+2026-12-18 00:40:49,775 sentinel2 INFO scene 2021-10-01 -> S2B_MSIL1C_20211001T052649_N0301_R105_T43SGR_20211001T073925.SAFE
+2026-12-18 00:40:49,933 sentinel2 INFO 2021 ensemble: 2021-10-01 cloud 0.172 snow_off 0.304
+2026-12-18 00:40:49,968 sentinel2 INFO 2021 ensemble: 5 scenes kept of 12 candidates
+2026-12-18 00:45:14,995 sentinel2 INFO scene 2023-08-27 -> S2A_MSIL1C_20230827T052651_N0509_R105_T43SGR_20230827T075808.SAFE
+2026-12-18 00:45:15,139 sentinel2 INFO 2023 ensemble: 2023-08-27 cloud 0.071 snow_off 0.388
+2026-12-18 00:49:40,626 sentinel2 INFO scene 2023-09-01 -> S2B_MSIL1C_20230901T052649_N0510_R105_T43SGR_20241104T120926.SAFE
+2026-12-18 00:49:40,764 sentinel2 INFO 2023 ensemble: 2023-09-01 cloud 0.007 snow_off 0.423
+2026-12-18 00:53:59,073 sentinel2 INFO scene 2023-09-06 -> S2A_MSIL1C_20230906T052651_N0510_R105_T43SGR_20241024T065028.SAFE
+2026-12-18 00:53:59,186 sentinel2 INFO 2023 ensemble: 2023-09-06 cloud 0.118 snow_off 0.438
+2026-12-18 00:58:11,842 sentinel2 INFO scene 2023-09-11 -> S2B_MSIL1C_20230911T052649_N0509_R105_T43SGR_20230911T090943.SAFE
+2026-12-18 00:58:11,992 sentinel2 INFO 2023 ensemble: 2023-09-11 cloud 0.017 snow_off 0.338
+2026-12-18 01:02:24,417 sentinel2 INFO scene 2023-09-21 -> S2B_MSIL1C_20230921T052649_N0509_R105_T43SGR_20230921T075720.SAFE
+2026-12-18 01:02:24,541 sentinel2 INFO 2023 ensemble: 2023-09-21 cloud 0.206 snow_off 0.438
+2026-12-18 01:06:28,715 sentinel2 INFO scene 2023-09-26 -> S2A_MSIL1C_20230926T052651_N0509_R105_T43SGR_20230926T071719.SAFE
+2026-12-18 01:06:28,838 sentinel2 INFO 2023 ensemble: 2023-09-26 cloud 0.380 snow_off 0.370
+2026-12-18 01:10:35,802 sentinel2 INFO scene 2023-10-06 -> S2A_MSIL1C_20231006T052701_N0509_R105_T43SGR_20231006T071838.SAFE
+2026-12-18 01:10:35,932 sentinel2 INFO 2023 ensemble: 2023-10-06 cloud 0.121 snow_off 0.397
+2026-12-18 01:10:35,937 sentinel2 INFO 2023 ensemble: 7 scenes kept of 12 candidates
+2026-12-18 01:14:59,871 sentinel2 INFO scene 2025-08-16 -> S2C_MSIL1C_20250816T052701_N0511_R105_T43SGR_20250816T085640.SAFE
+2026-12-18 01:15:00,030 sentinel2 INFO 2025 ensemble: 2025-08-16 cloud 0.020 snow_off 0.168
+2026-12-18 01:19:15,297 sentinel2 INFO scene 2025-08-21 -> S2B_MSIL1C_20250821T052649_N0511_R105_T43SGR_20250821T071908.SAFE
+2026-12-18 01:19:15,409 sentinel2 INFO 2025 ensemble: 2025-08-21 cloud 0.010 snow_off 0.188
+2026-12-18 01:23:35,177 sentinel2 INFO scene 2025-09-25 -> S2C_MSIL1C_20250925T052701_N0511_R105_T43SGR_20250925T085724.SAFE
+2026-12-18 01:23:35,302 sentinel2 INFO 2025 ensemble: 2025-09-25 cloud 0.437 snow_off 0.408
+2026-12-18 01:27:50,852 sentinel2 INFO scene 2025-09-27 -> S2A_MSIL1C_20250927T053241_N0511_R105_T43SGR_20250927T072359.SAFE
+2026-12-18 01:27:50,963 sentinel2 INFO 2025 ensemble: 2025-09-27 cloud 0.357 snow_off 0.384
+2026-12-18 01:32:08,795 sentinel2 INFO scene 2025-09-30 -> S2B_MSIL1C_20250930T052649_N0511_R105_T43SGR_20250930T073640.SAFE
+2026-12-18 01:32:08,917 sentinel2 INFO 2025 ensemble: 2025-09-30 cloud 0.461 snow_off 0.353
+2026-12-18 01:32:08,924 sentinel2 INFO 2025 ensemble: 5 scenes kept of 16 candidates
+2026-12-18 01:36:24,844 sentinel2 INFO scene 2018-08-18 -> S2B_MSIL1C_20180818T052639_N0206_R105_T43SGR_20180829T124622.SAFE
+2026-12-18 01:36:24,900 sentinel2 INFO 2018 ensemble: 2018-08-18 cloud 0.146 snow_off 0.238
+2026-12-18 01:40:34,587 sentinel2 INFO scene 2018-08-28 -> S2B_MSIL1C_20180828T052639_N0206_R105_T43SGR_20180828T092745.SAFE
+2026-12-18 01:40:34,644 sentinel2 INFO 2018 ensemble: 2018-08-28 cloud 0.112 snow_off 0.020
+2026-12-18 01:44:49,935 sentinel2 INFO scene 2018-09-12 -> S2A_MSIL1C_20180912T052641_N0206_R105_T43SGR_20180912T092003.SAFE
+2026-12-18 01:44:50,064 sentinel2 INFO 2018 ensemble: 2018-09-12 cloud 0.036 snow_off 0.168
+2026-12-18 01:44:50,068 sentinel2 INFO 2018 ensemble: 3 scenes kept of 12 candidates
+2026-12-18 01:49:23,164 sentinel2 INFO scene 2020-08-17 -> S2B_MSIL1C_20200817T052649_N0209_R105_T43SGR_20200817T073431.SAFE
+2026-12-18 01:49:23,278 sentinel2 INFO 2020 ensemble: 2020-08-17 cloud 0.000 snow_off 0.332
+2026-12-18 01:53:47,423 sentinel2 INFO scene 2020-08-22 -> S2A_MSIL1C_20200822T052651_N0209_R105_T43SGR_20200822T073231.SAFE
+2026-12-18 01:53:47,550 sentinel2 INFO 2020 ensemble: 2020-08-22 cloud 0.308 snow_off 0.345
+2026-12-18 01:57:16,016 sentinel2 INFO scene 2020-09-01 -> S2A_MSIL1C_20200901T052651_N0500_R105_T43SGR_20230319T141536.SAFE
+2026-12-18 01:57:16,064 sentinel2 INFO 2020 ensemble: 2020-09-01 cloud 0.001 snow_off 0.270
+2026-12-18 02:00:42,241 sentinel2 INFO scene 2020-09-21 -> S2A_MSIL1C_20200921T052651_N0500_R105_T43SGR_20230313T233647.SAFE
+2026-12-18 02:00:42,290 sentinel2 INFO 2020 ensemble: 2020-09-21 cloud 0.157 snow_off 0.061
+2026-12-18 02:04:31,943 sentinel2 INFO scene 2020-10-11 -> S2A_MSIL1C_20201011T052751_N0500_R105_T43SGR_20230412T214917.SAFE
+2026-12-18 02:04:31,992 sentinel2 INFO 2020 ensemble: 2020-10-11 cloud 0.195 snow_off 0.028
+2026-12-18 02:04:31,993 sentinel2 INFO 2020 ensemble: 5 scenes kept of 12 candidates
+2026-12-18 02:07:55,069 sentinel2 INFO scene 2022-08-22 -> S2A_MSIL1C_20220822T052701_N0400_R105_T43SGR_20220822T072747.SAFE
+2026-12-18 02:07:55,118 sentinel2 INFO 2022 ensemble: 2022-08-22 cloud 0.002 snow_off 0.259
+2026-12-18 02:11:12,635 sentinel2 INFO scene 2022-08-27 -> S2B_MSIL1C_20220827T052649_N0400_R105_T43SGR_20220827T072657.SAFE
+2026-12-18 02:11:12,683 sentinel2 INFO 2022 ensemble: 2022-08-27 cloud 0.004 snow_off 0.193
+2026-12-18 02:14:47,496 sentinel2 INFO scene 2022-09-01 -> S2A_MSIL1C_20220901T052701_N0400_R105_T43SGR_20220901T072345.SAFE
+2026-12-18 02:14:47,545 sentinel2 INFO 2022 ensemble: 2022-09-01 cloud 0.021 snow_off 0.148
+2026-12-18 02:18:24,024 sentinel2 INFO scene 2022-09-06 -> S2B_MSIL1C_20220906T052649_N0400_R105_T43SGR_20220906T073325.SAFE
+2026-12-18 02:18:24,073 sentinel2 INFO 2022 ensemble: 2022-09-06 cloud 0.078 snow_off 0.125
+2026-12-18 02:22:00,159 sentinel2 INFO scene 2022-09-11 -> S2A_MSIL1C_20220911T052701_N0400_R105_T43SGR_20220911T072439.SAFE
+2026-12-18 02:22:00,209 sentinel2 INFO 2022 ensemble: 2022-09-11 cloud 0.009 snow_off 0.170
+2026-12-18 02:22:00,210 sentinel2 INFO 2022 ensemble: 5 scenes kept of 12 candidates
+2026-12-18 02:25:30,355 sentinel2 INFO scene 2024-08-21 -> S2A_MSIL1C_20240821T052641_N0511_R105_T43SGR_20240821T092604.SAFE
+2026-12-18 02:25:30,403 sentinel2 INFO 2024 ensemble: 2024-08-21 cloud 0.005 snow_off 0.266
+2026-12-18 02:28:41,205 sentinel2 INFO scene 2024-08-26 -> S2B_MSIL1C_20240826T052649_N0511_R105_T43SGR_20240826T090739.SAFE
+2026-12-18 02:28:41,253 sentinel2 INFO 2024 ensemble: 2024-08-26 cloud 0.274 snow_off 0.087
+2026-12-18 02:29:18,203 sentinel2 INFO scene 2024-08-31 -> S2A_MSIL1C_20240831T052641_N0511_R105_T43SGR_20240831T091018.SAFE
+2026-12-18 02:29:18,235 sentinel2 INFO 2024 ensemble: 2024-08-31 cloud 0.000 snow_off 0.115
+2026-12-18 02:32:47,367 sentinel2 INFO scene 2024-09-05 -> S2B_MSIL1C_20240905T052649_N0511_R105_T43SGR_20240905T090937.SAFE
+2026-12-18 02:32:47,414 sentinel2 INFO 2024 ensemble: 2024-09-05 cloud 0.028 snow_off 0.278
+2026-12-18 02:36:21,268 sentinel2 INFO scene 2024-09-25 -> S2B_MSIL1C_20240925T052649_N0511_R105_T43SGR_20240925T072327.SAFE
+2026-12-18 02:36:21,316 sentinel2 INFO 2024 ensemble: 2024-09-25 cloud 0.086 snow_off 0.450
+2026-12-18 02:40:19,015 sentinel2 INFO scene 2024-09-30 -> S2A_MSIL1C_20240930T052651_N0511_R105_T43SGR_20240930T072441.SAFE
+2026-12-18 02:40:19,064 sentinel2 INFO 2024 ensemble: 2024-09-30 cloud 0.247 snow_off 0.360
+2026-12-18 02:43:45,650 sentinel2 INFO scene 2024-10-05 -> S2B_MSIL1C_20241005T052649_N0511_R105_T43SGR_20241005T072434.SAFE
+2026-12-18 02:47:15,189 sentinel2 INFO scene 2024-10-15 -> S2B_MSIL1C_20241015T052719_N0511_R105_T43SGR_20241015T071823.SAFE
+2026-12-18 02:47:15,238 sentinel2 INFO 2024 ensemble: 6 scenes kept of 11 candidates
+=== 2026-12-18 02:47:15 coregister
+2026-12-18 02:47:18,475 coreg INFO 2017-08-23 vs 2023-09-11: (dy,dx)=(-0.70,-0.10) px = 7.1 m [MAD 0.07,0.00; 13 win]
+2026-12-18 02:47:19,067 coreg INFO 2017-09-12 vs 2023-09-11: (dy,dx)=(0.08,0.10) px = 1.2 m [MAD 0.04,0.00; 26 win]
+2026-12-18 02:47:19,661 coreg INFO 2019-09-07 vs 2023-09-11: (dy,dx)=(-0.30,-0.18) px = 3.5 m [MAD 0.07,0.04; 26 win]
+2026-12-18 02:47:20,273 coreg INFO 2021-08-17 vs 2023-09-11: (dy,dx)=(-0.05,-0.05) px = 0.7 m [MAD 0.00,0.00; 27 win]
+2026-12-18 02:47:20,839 coreg INFO 2021-09-01 vs 2023-09-11: (dy,dx)=(0.00,0.00) px = 0.0 m [MAD 0.00,0.00; 5 win]
+2026-12-18 02:47:21,444 coreg INFO 2021-09-06 vs 2023-09-11: (dy,dx)=(-0.05,-0.05) px = 0.7 m [MAD 0.00,0.00; 28 win]
+2026-12-18 02:47:22,041 coreg INFO 2023-08-27 vs 2023-09-11: (dy,dx)=(0.05,-0.08) px = 0.9 m [MAD 0.00,0.04; 22 win]
+2026-12-18 02:47:22,879 coreg INFO 2023-09-01 vs 2023-09-11: (dy,dx)=(-0.05,0.00) px = 0.5 m [MAD 0.00,0.00; 28 win]
+2026-12-18 02:47:23,757 coreg INFO 2023-09-06 vs 2023-09-11: (dy,dx)=(0.00,0.00) px = 0.0 m [MAD 0.00,0.00; 27 win]
+2026-12-18 02:47:24,159 coreg INFO 2023-09-11 vs 2023-09-11: (dy,dx)=(0.00,0.00) px = 0.0 m [MAD 0.00,0.00; 0 win]
+2026-12-18 02:47:24,924 coreg INFO 2025-08-16 vs 2023-09-11: (dy,dx)=(-0.08,0.00) px = 0.8 m [MAD 0.04,0.00; 18 win]
+2026-12-18 02:47:25,718 coreg INFO 2025-08-21 vs 2023-09-11: (dy,dx)=(-0.05,0.00) px = 0.5 m [MAD 0.00,0.00; 28 win]
+2026-12-18 02:47:31,902 coreg INFO corrected 2017-08-23 by (-0.70, -0.10) px; residual 0.07 px
+2026-12-18 02:47:37,550 coreg INFO corrected 2019-09-07 by (-0.30, -0.18) px; residual 0.14 px
+      residual_m  max_shift_before_m  mean_shift_m  n_scenes  any_needs_correction
+year                                                                              
+2017        1.25                7.07          4.16         2                  True
+2019        1.41                3.47          3.47         1                  True
+2021        0.71                0.71          0.47         3                 False
+2023        0.90                0.90          0.35         4                 False
+2025        0.75                0.75          0.63         2                 False
+=== 2026-12-18 02:47:37 sentinel1
+2026-12-18 02:47:56,421 sentinel1 INFO 2017 S1A_IW_GRDH_1SDV_20170909T125606_ ascending inc 45.7 valid 0.64
+2026-12-18 02:48:11,329 sentinel1 INFO 2017 S1A_IW_GRDH_1SDV_20170905T005108_ descending inc 36.8 valid 1.00
+2026-12-18 02:48:32,366 sentinel1 INFO 2017 S1A_IW_GRDH_1SDV_20170904T124756_ ascending inc 35.2 valid 1.00
+2026-12-18 02:48:48,410 sentinel1 INFO 2017 S1A_IW_GRDH_1SDV_20170828T125606_ ascending inc 45.7 valid 0.64
+2026-12-18 02:49:03,479 sentinel1 INFO 2017 S1A_IW_GRDH_1SDV_20170824T005107_ descending inc 36.8 valid 1.00
+2026-12-18 02:49:27,983 sentinel1 INFO 2017 S1A_IW_GRDH_1SDV_20170823T124756_ ascending inc 35.2 valid 1.00
+2026-12-18 02:49:45,254 sentinel1 INFO 2017 S1A_IW_GRDH_1SDV_20170816T125605_ ascending inc 45.7 valid 0.64
+2026-12-18 02:49:46,717 sentinel1 INFO 2017: co_pol_sar composite from 5 asc + 2 desc scenes
+2026-12-18 02:50:03,675 sentinel1 INFO 2019 S1A_IW_GRDH_1SDV_20190911T125619_ ascending inc 45.7 valid 0.57
+2026-12-18 02:50:17,824 sentinel1 INFO 2019 S1A_IW_GRDH_1SDV_20190907T005120_ descending inc 36.9 valid 1.00
+2026-12-18 02:50:46,201 sentinel1 INFO 2019 S1A_IW_GRDH_1SDV_20190906T124809_ ascending inc 35.2 valid 1.00
+2026-12-18 02:51:02,447 sentinel1 WARNING no annotation for S1A_IW_GRDH_1SDV_20190830T125618_20190830T125643_028799_03432E ('NoneType' object has no attribute 'assets'); using 38.0 deg
+2026-12-18 02:51:02,513 sentinel1 INFO 2019 S1A_IW_GRDH_1SDV_20190830T125618_ ascending inc 38.0 valid 0.57
+2026-12-18 02:51:18,959 sentinel1 INFO 2019 S1A_IW_GRDH_1SDV_20190826T005120_ descending inc 36.8 valid 1.00
+2026-12-18 02:51:55,464 sentinel1 INFO 2019 S1A_IW_GRDH_1SDV_20190825T124809_ ascending inc 35.2 valid 1.00
+2026-12-18 02:52:12,295 sentinel1 INFO 2019 S1A_IW_GRDH_1SDV_20190818T125618_ ascending inc 45.7 valid 0.57
+2026-12-18 02:52:13,743 sentinel1 INFO 2019: co_pol_sar composite from 5 asc + 2 desc scenes
+2026-12-18 02:52:26,950 sentinel1 INFO 2021 S1A_IW_GRDH_1SDV_20210912T125631_ ascending inc 46.0 valid 0.57
+2026-12-18 02:52:42,088 sentinel1 INFO 2021 S1A_IW_GRDH_1SDV_20210908T005131_ descending inc 36.8 valid 1.00
+2026-12-18 02:53:03,165 sentinel1 INFO 2021 S1A_IW_GRDH_1SDV_20210907T124821_ ascending inc 35.2 valid 1.00
+2026-12-18 02:53:18,298 sentinel1 INFO 2021 S1A_IW_GRDH_1SDV_20210827T005131_ descending inc 36.8 valid 1.00
+2026-12-18 02:53:43,666 sentinel1 INFO 2021 S1A_IW_GRDH_1SDV_20210826T124821_ ascending inc 35.2 valid 1.00
+2026-12-18 02:53:54,564 sentinel1 INFO 2021 S1A_IW_GRDH_1SDV_20210819T125630_ ascending inc 46.0 valid 0.57
+2026-12-18 02:54:09,298 sentinel1 INFO 2021 S1A_IW_GRDH_1SDV_20210815T005130_ descending inc 36.8 valid 1.00
+2026-12-18 02:54:10,748 sentinel1 INFO 2021: co_pol_sar composite from 4 asc + 3 desc scenes
+2026-12-18 02:54:26,784 sentinel1 INFO 2023 S1A_IW_GRDH_1SDV_20230914T125643_ ascending inc 46.0 valid 0.57
+2026-12-18 02:54:55,907 sentinel1 INFO 2023 S1A_IW_GRDH_1SDV_20230909T124833_ ascending inc 35.2 valid 1.00
+2026-12-18 02:55:13,951 sentinel1 INFO 2023 S1A_IW_GRDH_1SDV_20230902T125642_ ascending inc 46.0 valid 0.57
+2026-12-18 02:55:32,141 sentinel1 INFO 2023 S1A_IW_GRDH_1SDV_20230829T005146_ descending inc 36.8 valid 1.00
+2026-12-18 02:56:00,223 sentinel1 INFO 2023 S1A_IW_GRDH_1SDV_20230828T124832_ ascending inc 35.2 valid 1.00
+2026-12-18 02:56:19,206 sentinel1 INFO 2023 S1A_IW_GRDH_1SDV_20230821T125641_ ascending inc 46.0 valid 0.57
+2026-12-18 02:56:39,678 sentinel1 INFO 2023 S1A_IW_GRDH_1SDV_20230817T005145_ descending inc 36.8 valid 1.00
+2026-12-18 02:57:11,967 sentinel1 INFO 2023 S1A_IW_GRDH_1SDV_20230816T124831_ ascending inc 35.2 valid 1.00
+2026-12-18 02:57:13,538 sentinel1 INFO 2023: co_pol_sar composite from 6 asc + 2 desc scenes
+2026-12-18 02:57:25,741 sentinel1 INFO 2025 S1A_IW_GRDH_1SDV_20250915T125629_ ascending inc 46.0 valid 0.57
+2026-12-18 02:57:47,655 sentinel1 INFO 2025 S1A_IW_GRDH_1SDV_20250911T005133_ descending inc 36.8 valid 1.00
+2026-12-18 02:58:21,931 sentinel1 INFO 2025 S1A_IW_GRDH_1SDV_20250910T124820_ ascending inc 35.2 valid 1.00
+2026-12-18 02:58:43,151 sentinel1 INFO 2025 S1A_IW_GRDH_1SDV_20250903T125629_ ascending inc 46.0 valid 0.57
+2026-12-18 02:59:00,131 sentinel1 INFO 2025 S1A_IW_GRDH_1SDV_20250830T005133_ descending inc 36.8 valid 1.00
+2026-12-18 02:59:19,752 sentinel1 INFO 2025 S1A_IW_GRDH_1SDV_20250829T124819_ ascending inc 35.2 valid 1.00
+2026-12-18 02:59:37,001 sentinel1 INFO 2025 S1A_IW_GRDH_1SDV_20250822T125629_ ascending inc 46.0 valid 0.57
+2026-12-18 02:59:54,859 sentinel1 INFO 2025 S1A_IW_GRDH_1SDV_20250818T005132_ descending inc 36.8 valid 1.00
+2026-12-18 03:00:14,960 sentinel1 INFO 2025 S1A_IW_GRDH_1SDV_20250817T124819_ ascending inc 35.2 valid 1.00
+2026-12-18 03:00:16,611 sentinel1 INFO 2025: co_pol_sar composite from 6 asc + 3 desc scenes
+2026-12-18 03:00:31,409 sentinel1 INFO 2018 S1A_IW_GRDH_1SDV_20180912T005114_ descending inc 36.9 valid 1.00
+2026-12-18 03:00:52,894 sentinel1 INFO 2018 S1A_IW_GRDH_1SDV_20180911T124803_ ascending inc 35.2 valid 1.00
+2026-12-18 03:01:05,915 sentinel1 INFO 2018 S1A_IW_GRDH_1SDV_20180904T125613_ ascending inc 45.7 valid 0.57
+2026-12-18 03:01:20,527 sentinel1 INFO 2018 S1A_IW_GRDH_1SDV_20180831T005114_ descending inc 36.8 valid 1.00
+2026-12-18 03:01:39,861 sentinel1 INFO 2018 S1A_IW_GRDH_1SDV_20180830T124803_ ascending inc 35.2 valid 1.00
+2026-12-18 03:01:52,918 sentinel1 INFO 2018 S1A_IW_GRDH_1SDV_20180823T125612_ ascending inc 45.7 valid 0.57
+2026-12-18 03:02:06,894 sentinel1 INFO 2018 S1A_IW_GRDH_1SDV_20180819T005113_ descending inc 36.9 valid 1.00
+2026-12-18 03:02:36,055 sentinel1 INFO 2018 S1A_IW_GRDH_1SDV_20180818T124802_ ascending inc 35.2 valid 1.00
+2026-12-18 03:02:37,588 sentinel1 INFO 2018: co_pol_sar composite from 5 asc + 3 desc scenes
+2026-12-18 03:02:55,853 sentinel1 INFO 2020 S1A_IW_GRDH_1SDV_20200913T005128_ descending inc 36.8 valid 1.00
+2026-12-18 03:03:24,223 sentinel1 INFO 2020 S1A_IW_GRDH_1SDV_20200912T124816_ ascending inc 35.2 valid 1.00
+2026-12-18 03:03:36,544 sentinel1 WARNING no annotation for S1A_IW_GRDH_1SDV_20200905T125625_20200905T125650_034224_03FA09 ('NoneType' object has no attribute 'assets'); using 38.0 deg
+2026-12-18 03:03:36,602 sentinel1 INFO 2020 S1A_IW_GRDH_1SDV_20200905T125625_ ascending inc 38.0 valid 0.57
+2026-12-18 03:03:56,492 sentinel1 INFO 2020 S1A_IW_GRDH_1SDV_20200901T005128_ descending inc 36.8 valid 1.00
+2026-12-18 03:04:16,471 sentinel1 INFO 2020 S1A_IW_GRDH_1SDV_20200831T124815_ ascending inc 35.2 valid 1.00
+2026-12-18 03:04:28,469 sentinel1 INFO 2020 S1A_IW_GRDH_1SDV_20200824T125625_ ascending inc 46.0 valid 0.57
+2026-12-18 03:04:45,890 sentinel1 INFO 2020 S1A_IW_GRDH_1SDV_20200820T005127_ descending inc 36.8 valid 1.00
+2026-12-18 03:05:10,060 sentinel1 INFO 2020 S1A_IW_GRDH_1SDV_20200819T124815_ ascending inc 35.2 valid 1.00
+2026-12-18 03:05:11,617 sentinel1 INFO 2020: co_pol_sar composite from 5 asc + 3 desc scenes
+2026-12-18 03:05:42,700 sentinel1 INFO 2022 S1A_IW_GRDH_1SDV_20220914T124828_ ascending inc 35.2 valid 1.00
+2026-12-18 03:05:55,880 sentinel1 INFO 2022 S1A_IW_GRDH_1SDV_20220907T125638_ ascending inc 46.0 valid 0.56
+2026-12-18 03:06:23,820 sentinel1 INFO 2022 S1A_IW_GRDH_1SDV_20220902T124828_ ascending inc 35.2 valid 1.00
+2026-12-18 03:06:44,087 sentinel1 INFO 2022 S1A_IW_GRDH_1SDV_20220826T125637_ ascending inc 46.0 valid 0.57
+2026-12-18 03:07:13,754 sentinel1 INFO 2022 S1A_IW_GRDH_1SDV_20220821T124827_ ascending inc 35.2 valid 1.00
+2026-12-18 03:07:13,754 sentinel1 ERROR 2022: missing an orbit direction (asc 5, desc 0)
+2026-12-18 03:07:45,691 sentinel1 INFO 2024 S1A_IW_GRDH_1SDV_20240915T124829_ ascending inc 35.2 valid 1.00
+2026-12-18 03:07:58,846 sentinel1 INFO 2024 S1A_IW_GRDH_1SDV_20240908T125638_ ascending inc 46.0 valid 0.57
+2026-12-18 03:08:11,556 sentinel1 INFO 2024 S1A_IW_GRDH_1SDV_20240827T125638_ ascending inc 46.0 valid 0.57
+2026-12-18 03:08:27,573 sentinel1 INFO 2024 S1A_IW_GRDH_1SDV_20240823T005142_ descending inc 36.8 valid 1.00
+2026-12-18 03:08:48,241 sentinel1 INFO 2024 S1A_IW_GRDH_1SDV_20240822T124828_ ascending inc 35.2 valid 1.00
+2026-12-18 03:08:59,143 sentinel1 INFO 2024 S1A_IW_GRDH_1SDV_20240815T125638_ ascending inc 46.0 valid 0.57
+2026-12-18 03:09:00,467 sentinel1 INFO 2024: co_pol_sar composite from 5 asc + 1 desc scenes
+=== 2026-12-18 03:09:00 pseudo_labels
+/Users/sunny/Apsit/GLOF/src/training/pseudo_labels.py:72: RuntimeWarning: All-NaN slice encountered
+  year_median.append(np.nanmedian(P, 0))
+2026-12-18 03:15:26,471 pseudo INFO teacher M1_hma_official on 2018: 3 scenes
+2026-12-18 03:22:44,177 pseudo INFO teacher M1_hma_official on 2020: 3 scenes
+2026-12-18 03:35:30,342 pseudo INFO teacher M1_hma_official on 2022: 5 scenes
+2026-12-18 03:45:52,139 pseudo INFO teacher M1_hma_official on 2024: 4 scenes
+/Users/sunny/Apsit/GLOF/src/training/pseudo_labels.py:86: RuntimeWarning: All-NaN slice encountered
+  Ym = np.stack([np.nanmedian(P[np.array(year_of) == y], 0) for y in a.years])
+2026-12-18 03:46:14,009 pseudo WARNING 2024-08-31: no clear pixel, scene skipped
+2026-12-18 03:46:15,604 pseudo INFO pseudo-labels: glacier 1670383 px, background 3069857 px, ignored 36.8 %, 15 scenes -> /Users/sunny/Apsit/GLOF/sites/bara_shigri/data/labels/pseudolabels.hdf5
+=== 2026-12-18 03:46:16 train M2_bs_selftrain
+=== 2026-12-18 04:33:31 benchmark_eval M2_bs_selftrain
+2026-12-18 04:34:17,043 bench_eval INFO M2_bs_selftrain HMA-109-76 IoU 0.870
+2026-12-18 04:34:58,242 bench_eval INFO M2_bs_selftrain HMA-109-85 IoU 0.000
+2026-12-18 04:35:37,878 bench_eval INFO M2_bs_selftrain HMA-110-80 IoU 0.819
+2026-12-18 04:36:16,465 bench_eval INFO M2_bs_selftrain HMA-110-83 IoU 0.930
+2026-12-18 04:36:56,638 bench_eval INFO M2_bs_selftrain HMA-111-78 IoU 0.867
+2026-12-18 04:37:34,973 bench_eval INFO M2_bs_selftrain HMA-112-78 IoU 0.803
+2026-12-18 04:38:13,329 bench_eval INFO M2_bs_selftrain HMA-112-82 IoU 0.641
+2026-12-18 04:38:51,753 bench_eval INFO M2_bs_selftrain HMA-112-83 IoU 0.298
+2026-12-18 04:39:30,886 bench_eval INFO M2_bs_selftrain HMA-112-85 IoU 0.538
+2026-12-18 04:40:09,912 bench_eval INFO M2_bs_selftrain HMA-113-77 IoU 0.822
+2026-12-18 04:40:49,180 bench_eval INFO M2_bs_selftrain HMA-113-83 IoU 0.557
+2026-12-18 04:41:28,998 bench_eval INFO M2_bs_selftrain HMA-128-86 IoU 0.744
+2026-12-18 04:42:09,076 bench_eval INFO M2_bs_selftrain HMA-128-90 IoU 0.808
+2026-12-18 04:42:48,902 bench_eval INFO M2_bs_selftrain HMA-128-92 IoU 0.683
+2026-12-18 04:43:28,486 bench_eval INFO M2_bs_selftrain HMA-129-87 IoU 0.950
+2026-12-18 04:44:09,240 bench_eval INFO M2_bs_selftrain HMA-129-89 IoU 0.833
+2026-12-18 04:44:50,591 bench_eval INFO M2_bs_selftrain HMA-129-90 IoU 0.885
+2026-12-18 04:45:32,680 bench_eval INFO M2_bs_selftrain HMA-13-247 IoU 0.760
+2026-12-18 04:46:14,536 bench_eval INFO M2_bs_selftrain HMA-131-90 IoU 0.332
+2026-12-18 04:46:55,862 bench_eval INFO M2_bs_selftrain HMA-133-90 IoU 0.791
+2026-12-18 04:47:36,119 bench_eval INFO M2_bs_selftrain HMA-133-92 IoU 0.716
+2026-12-18 04:48:17,051 bench_eval INFO M2_bs_selftrain HMA-134-89 IoU 0.862
+2026-12-18 04:48:58,345 bench_eval INFO M2_bs_selftrain HMA-137-88 IoU 0.875
+2026-12-18 04:49:40,308 bench_eval INFO M2_bs_selftrain HMA-14-243 IoU 0.275
+2026-12-18 04:50:23,045 bench_eval INFO M2_bs_selftrain HMA-14-248 IoU 0.678
+2026-12-18 04:51:06,882 bench_eval INFO M2_bs_selftrain HMA-14-249 IoU 0.449
+2026-12-18 04:51:51,532 bench_eval INFO M2_bs_selftrain HMA-15-243 IoU 0.812
+2026-12-18 04:52:36,723 bench_eval INFO M2_bs_selftrain HMA-16-247 IoU 0.793
+2026-12-18 04:53:22,351 bench_eval INFO M2_bs_selftrain HMA-40-143 IoU 0.718
+2026-12-18 04:54:07,062 bench_eval INFO M2_bs_selftrain HMA-41-137 IoU 0.822
+2026-12-18 04:54:49,947 bench_eval INFO M2_bs_selftrain HMA-41-141 IoU 0.488
+2026-12-18 04:55:31,786 bench_eval INFO M2_bs_selftrain HMA-42-139 IoU 0.631
+2026-12-18 04:56:13,252 bench_eval INFO M2_bs_selftrain HMA-42-143 IoU 0.435
+2026-12-18 04:56:54,842 bench_eval INFO M2_bs_selftrain HMA-43-138 IoU 0.709
+2026-12-18 04:57:36,136 bench_eval INFO M2_bs_selftrain HMA-43-141 IoU 0.557
+2026-12-18 04:58:17,126 bench_eval INFO M2_bs_selftrain HMA-44-135 IoU 0.607
+2026-12-18 04:58:57,931 bench_eval INFO M2_bs_selftrain HMA-44-137 IoU 0.486
+2026-12-18 04:59:38,694 bench_eval INFO M2_bs_selftrain HMA-46-136 IoU 0.516
+2026-12-18 05:00:19,392 bench_eval INFO M2_bs_selftrain HMA-46-139 IoU 0.000
+2026-12-18 05:00:59,811 bench_eval INFO M2_bs_selftrain HMA-69-103 IoU 0.523
+2026-12-18 05:01:39,867 bench_eval INFO M2_bs_selftrain HMA-70-100 IoU 0.275
+2026-12-18 05:02:19,409 bench_eval INFO M2_bs_selftrain HMA-70-102 IoU 0.000
+2026-12-18 05:02:58,917 bench_eval INFO M2_bs_selftrain HMA-71-99 IoU 0.747
+2026-12-18 05:03:38,240 bench_eval INFO M2_bs_selftrain HMA-72-99 IoU 0.532
+2026-12-18 05:04:17,789 bench_eval INFO M2_bs_selftrain HMA-73-102 IoU 0.760
+2026-12-18 05:04:57,259 bench_eval INFO M2_bs_selftrain HMA-73-98 IoU 0.665
+2026-12-18 05:05:36,452 bench_eval INFO M2_bs_selftrain HMA-75-101 IoU 0.408
+2026-12-18 05:06:15,474 bench_eval INFO M2_bs_selftrain HMA-76-104 IoU 0.734
+2026-12-18 05:06:55,298 bench_eval INFO M2_bs_selftrain HMA-77-104 IoU 0.731
+2026-12-18 05:07:35,780 bench_eval INFO M2_bs_selftrain HMA-77-96 IoU 0.398
+2026-12-18 05:08:16,283 bench_eval INFO M2_bs_selftrain HMA-77-99 IoU 0.777
+2026-12-18 05:08:58,170 bench_eval INFO M2_bs_selftrain HMA-78-100 IoU 0.853
+2026-12-18 05:09:39,877 bench_eval INFO M2_bs_selftrain HMA-78-99 IoU 0.845
+2026-12-18 05:10:21,333 bench_eval INFO M2_bs_selftrain HMA-79-95 IoU 0.604
+2026-12-18 05:11:02,652 bench_eval INFO M2_bs_selftrain HMA-79-96 IoU 0.725
+2026-12-18 05:11:43,397 bench_eval INFO M2_bs_selftrain HMA-80-103 IoU 0.637
+2026-12-18 05:12:23,847 bench_eval INFO M2_bs_selftrain HMA-80-99 IoU 0.819
+{
+ "M0_global": {
+  "n_tiles": 57,
+  "pooled_iou": 0.6784090268696601,
+  "precision": 0.8984911566616564,
+  "recall": 0.7347214772204705,
+  "f1": 0.808395350607636,
+  "mean_tile_iou": 0.46909303419307624,
+  "median_tile_iou": 0.5220929697917146,
+  "mean_boundary_f1": 0.26588006980654655,
+  "by_subregion": {
+   "HMA1": 0.7005945286460759,
+   "HMA2": 0.6497026701448305,
+   "HMA3": 0.7652118136235387,
+   "HMA4": 0.7324467158371566,
+   "HMA5": 0.538978721712599
+  }
+ },
+ "M1_hma_local": {
+  "n_tiles": 57,
+  "pooled_iou": 0.7583725530473452,
+  "precision": 0.8856402750686053,
+  "recall": 0.8406988968020777,
+  "f1": 0.8625846118139738,
+  "mean_tile_iou": 0.6088645626042137,
+  "median_tile_iou": 0.7046979865771812,
+  "mean_boundary_f1": 0.33535508026034844,
+  "by_subregion": {
+   "HMA1": 0.8088780938008618,
+   "HMA2": 0.7305215906142749,
+   "HMA3": 0.8231777263971926,
+   "HMA4": 0.7412785609338229,
+   "HMA5": 0.643467377419902
+  }
+ },
+ "M1_hma_official": {
+  "n_tiles": 57,
+  "pooled_iou": 0.7479406845851899,
+  "precision": 0.9054722990391323,
+  "recall": 0.8112876712108025,
+  "f1": 0.8557964136668474,
+  "mean_tile_iou": 0.5725950274178653,
+  "median_tile_iou": 0.678265712050115,
+  "mean_boundary_f1": 0.32056329493645147,
+  "by_subregion": {
+   "HMA1": 0.7815053170573417,
+   "HMA2": 0.7106331777479886,
+   "HMA3": 0.8211111341182804,
+   "HMA4": 0.7550120975246604,
+   "HMA5": 0.6374187157197323
+  }
+ },
+ "M2_bs_selftrain": {
+  "n_tiles": 57,
+  "pooled_iou": 0.7798050091225862,
+  "precision": 0.8830631342116301,
+  "recall": 0.8696030288240646,
+  "f1": 0.8762813961367788,
+  "mean_tile_iou": 0.6384984450479461,
+  "median_tile_iou": 0.716483151202892,
+  "mean_boundary_f1": 0.37839068747115856,
+  "by_subregion": {
+   "HMA1": 0.8229045788550142,
+   "HMA2": 0.7525765948488295,
+   "HMA3": 0.835312841899443,
+   "HMA4": 0.7601686966032515,
+   "HMA5": 0.6857126011443845
+  }
+ },
+ "M2_cs_oddtrain": {
+  "n_tiles": 57,
+  "pooled_iou": 0.7781872625804932,
+  "precision": 0.8765397094977123,
+  "recall": 0.8739821619891524,
+  "f1": 0.8752590674293698,
+  "mean_tile_iou": 0.639416571129774,
+  "median_tile_iou": 0.7054015280419044,
+  "mean_boundary_f1": 0.3811531719065821,
+  "by_subregion": {
+   "HMA1": 0.8234900075993423,
+   "HMA2": 0.7533037607085276,
+   "HMA3": 0.8359010255846139,
+   "HMA4": 0.7517759464517058,
+   "HMA5": 0.6792959812637959
+  }
+ },
+ "M2_cs_selftrain": {
+  "n_tiles": 57,
+  "pooled_iou": 0.7788330567646041,
+  "precision": 0.8818559893188935,
+  "recall": 0.8695650597524417,
+  "f1": 0.8756673975703706,
+  "mean_tile_iou": 0.6394155951992304,
+  "median_tile_iou": 0.708457513742632,
+  "mean_boundary_f1": 0.3810980968257819,
+  "by_subregion": {
+   "HMA1": 0.8223739511630684,
+   "HMA2": 0.7536148711219861,
+   "HMA3": 0.8339278838330705,
+   "HMA4": 0.755746236961639,
+   "HMA5": 0.6845992241326925
+  }
+ },
+ "paired_bootstrap_vs_M0": {
+  "M1_hma_local": {
+   "delta": 0.08070711512638118,
+   "ci95": [
+    0.04688867390745162,
+    0.12447767536129713
+   ]
+  },
+  "M1_hma_official": {
+   "delta": 0.07020935270432802,
+   "ci95": [
+    0.040440485124463785,
+    0.10743230738583727
+   ]
+  },
+  "M2_bs_selftrain": {
+   "delta": 0.10224235008028577,
+   "ci95": [
+    0.0655116856670588,
+    0.1485231482694507
+   ]
+  },
+  "M2_cs_oddtrain": {
+   "delta": 0.10060630769833892,
+   "ci95": [
+    0.06435509530798739,
+    0.14675287059539882
+   ]
+  },
+  "M2_cs_selftrain": {
+   "delta": 0.10124614527563473,
+   "ci95": [
+    0.06444777757553513,
+    0.14776152756434896
+   ]
+  }
+ }
+}
+2026-12-18 05:13:16,077 calibration INFO HMA-110-84: 20000 px, raw P range 0.24-0.73
+2026-12-18 05:13:54,962 calibration INFO HMA-111-81: 20000 px, raw P range 0.24-0.77
+2026-12-18 05:14:33,640 calibration INFO HMA-113-79: 20000 px, raw P range 0.24-0.73
+2026-12-18 05:15:12,178 calibration INFO HMA-137-86: 20000 px, raw P range 0.24-0.77
+2026-12-18 05:15:50,732 calibration INFO HMA-44-139: 20000 px, raw P range 0.23-0.77
+2026-12-18 05:16:29,398 calibration INFO HMA-46-138: 20000 px, raw P range 0.23-0.75
+2026-12-18 05:17:08,571 calibration INFO HMA-73-104: 20000 px, raw P range 0.24-0.77
+2026-12-18 05:17:47,712 calibration INFO HMA-78-102: 20000 px, raw P range 0.24-0.77
+2026-12-18 05:18:26,667 calibration INFO HMA-78-98: 20000 px, raw P range 0.24-0.78
+2026-12-18 05:19:05,171 calibration INFO HMA-79-98: 20000 px, raw P range 0.24-0.79
+{
+ "model": "M2_bs_selftrain",
+ "n_pixels": 200000,
+ "raw_range": [
+  0.23649229109287262,
+  0.7865504026412964
+ ],
+ "ece_raw_heldout": 0.2270802542817592,
+ "ece_calibrated_heldout": 0.02250311705268919,
+ "mapping": {
+  "0.00": 0.0,
+  "0.05": 0.0,
+  "0.10": 0.0,
+  "0.15": 0.0,
+  "0.20": 0.0,
+  "0.25": 0.0027594990096986294,
+  "0.30": 0.10239361971616745,
+  "0.35": 0.21662670373916626,
+  "0.40": 0.31010979413986206,
+  "0.45": 0.4107142984867096,
+  "0.50": 0.5359864234924316,
+  "0.55": 0.6449760794639587,
+  "0.60": 0.7538200616836548,
+  "0.65": 0.8779593110084534,
+  "0.70": 0.9423868060112,
+  "0.75": 0.9956540465354919,
+  "0.80": 1.0,
+  "0.85": 1.0,
+  "0.90": 1.0,
+  "0.95": 1.0,
+  "1.00": 1.0
+ },
+ "raw_threshold_for_calibrated_0.05": 0.25,
+ "raw_threshold_for_calibrated_0.95": 0.75
+}
+=== 2026-12-18 05:19:05 ensemble M0_global
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 05:32:35,493 pyogrio._io INFO Created 1 records
+2026-12-18 05:32:35,985 ensemble INFO M0_global 2017: 2 scenes (outliers []), median-mask area 81.337 km2, scene areas [88.41, 72.45] (robust sd 11.282)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 05:47:19,403 pyogrio._io INFO Created 1 records
+2026-12-18 05:47:19,903 ensemble INFO M0_global 2019: 1 scenes (outliers []), median-mask area 95.812 km2, scene areas [95.81] (robust sd None)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 06:08:26,535 pyogrio._io INFO Created 1 records
+2026-12-18 06:08:27,024 ensemble INFO M0_global 2021: 3 scenes (outliers []), median-mask area 87.934 km2, scene areas [91.33, 77.37, 87.11] (robust sd 6.269)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 06:33:36,509 pyogrio._io INFO Created 1 records
+2026-12-18 06:33:36,996 ensemble INFO M0_global 2023: 4 scenes (outliers []), median-mask area 86.846 km2, scene areas [85.23, 89.26, 81.16, 89.24] (robust sd 2.988)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 06:53:53,816 pyogrio._io INFO Created 1 records
+2026-12-18 06:53:54,311 ensemble INFO M0_global 2025: 2 scenes (outliers []), median-mask area 83.366 km2, scene areas [83.45, 82.91] (robust sd 0.385)
+=== 2026-12-18 06:53:54 ensemble M1_hma_official
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 07:06:58,769 pyogrio._io INFO Created 1 records
+2026-12-18 07:06:59,269 ensemble INFO M1_hma_official 2017: 2 scenes (outliers []), median-mask area 92.456 km2, scene areas [95.84, 84.6] (robust sd 7.95)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 07:21:37,672 pyogrio._io INFO Created 1 records
+2026-12-18 07:21:38,175 ensemble INFO M1_hma_official 2019: 1 scenes (outliers []), median-mask area 100.296 km2, scene areas [100.3] (robust sd None)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 07:41:53,386 pyogrio._io INFO Created 1 records
+2026-12-18 07:41:53,888 ensemble INFO M1_hma_official 2021: 3 scenes (outliers []), median-mask area 96.224 km2, scene areas [99.25, 86.61, 95.3] (robust sd 5.853)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 08:06:39,012 pyogrio._io INFO Created 1 records
+2026-12-18 08:06:39,507 ensemble INFO M1_hma_official 2023: 3 scenes (outliers ['2023-09-06']), median-mask area 95.153 km2, scene areas [95.62, 95.3, 94.92] (robust sd 0.485)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 08:26:37,381 pyogrio._io INFO Created 1 records
+2026-12-18 08:26:37,882 ensemble INFO M1_hma_official 2025: 2 scenes (outliers []), median-mask area 91.570 km2, scene areas [91.68, 91.78] (robust sd 0.068)
+=== 2026-12-18 08:26:38 ensemble M1_hma_local
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 08:39:51,943 pyogrio._io INFO Created 1 records
+2026-12-18 08:39:52,434 ensemble INFO M1_hma_local 2017: 2 scenes (outliers []), median-mask area 97.142 km2, scene areas [98.52, 93.7] (robust sd 3.405)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 08:55:13,583 pyogrio._io INFO Created 1 records
+2026-12-18 08:55:14,088 ensemble INFO M1_hma_local 2019: 1 scenes (outliers []), median-mask area 106.115 km2, scene areas [106.12] (robust sd None)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 09:14:38,148 pyogrio._io INFO Created 1 records
+2026-12-18 09:14:38,651 ensemble INFO M1_hma_local 2021: 3 scenes (outliers []), median-mask area 102.500 km2, scene areas [105.23, 95.94, 101.88] (robust sd 4.959)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 09:37:55,721 pyogrio._io INFO Created 1 records
+2026-12-18 09:37:56,213 ensemble INFO M1_hma_local 2023: 4 scenes (outliers []), median-mask area 101.080 km2, scene areas [99.53, 101.84, 99.8, 100.91] (robust sd 1.025)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 10:26:04,418 pyogrio._io INFO Created 1 records
+2026-12-18 10:26:04,947 ensemble INFO M1_hma_local 2025: 2 scenes (outliers []), median-mask area 96.399 km2, scene areas [96.67, 96.65] (robust sd 0.019)
+=== 2026-12-18 10:26:05 ensemble M2_bs_selftrain
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 10:39:47,861 pyogrio._io INFO Created 1 records
+2026-12-18 10:39:48,360 ensemble INFO M2_bs_selftrain 2017: 2 scenes (outliers []), median-mask area 98.835 km2, scene areas [99.61, 96.28] (robust sd 2.352)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 10:57:51,477 pyogrio._io INFO Created 1 records
+2026-12-18 10:57:51,983 ensemble INFO M2_bs_selftrain 2019: 1 scenes (outliers []), median-mask area 104.471 km2, scene areas [104.47] (robust sd None)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 11:23:41,515 pyogrio._io INFO Created 1 records
+2026-12-18 11:23:42,025 ensemble INFO M2_bs_selftrain 2021: 3 scenes (outliers []), median-mask area 101.569 km2, scene areas [104.21, 96.53, 100.47] (robust sd 5.534)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 11:57:28,438 pyogrio._io INFO Created 1 records
+2026-12-18 11:57:28,951 ensemble INFO M2_bs_selftrain 2023: 4 scenes (outliers []), median-mask area 100.044 km2, scene areas [100.52, 100.17, 98.82, 99.95] (robust sd 0.421)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 12:21:26,824 pyogrio._io INFO Created 1 records
+2026-12-18 12:21:27,321 ensemble INFO M2_bs_selftrain 2025: 2 scenes (outliers []), median-mask area 97.320 km2, scene areas [97.5, 96.76] (robust sd 0.521)
+=== 2026-12-18 12:21:27 ensemble M3_hma_sar
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 12:35:40,582 pyogrio._io INFO Created 1 records
+2026-12-18 12:35:41,101 ensemble INFO M3_hma_sar 2017: 2 scenes (outliers []), median-mask area 101.964 km2, scene areas [102.94, 97.94] (robust sd 3.531)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 12:50:57,987 pyogrio._io INFO Created 1 records
+2026-12-18 12:50:58,484 ensemble INFO M3_hma_sar 2019: 1 scenes (outliers []), median-mask area 109.841 km2, scene areas [109.84] (robust sd None)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 13:13:24,967 pyogrio._io INFO Created 1 records
+2026-12-18 13:13:25,483 ensemble INFO M3_hma_sar 2021: 3 scenes (outliers []), median-mask area 106.822 km2, scene areas [108.82, 98.98, 106.3] (robust sd 3.739)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 13:41:49,424 pyogrio._io INFO Created 1 records
+2026-12-18 13:41:49,930 ensemble INFO M3_hma_sar 2023: 4 scenes (outliers []), median-mask area 104.923 km2, scene areas [102.62, 105.91, 103.28, 104.28] (robust sd 1.23)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 14:05:17,220 pyogrio._io INFO Created 1 records
+2026-12-18 14:05:17,720 ensemble INFO M3_hma_sar 2025: 2 scenes (outliers []), median-mask area 98.167 km2, scene areas [99.14, 98.37] (robust sd 0.542)
+=== 2026-12-18 14:05:18 ensemble M1_sarsubset_nosar
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 14:19:19,338 pyogrio._io INFO Created 1 records
+2026-12-18 14:19:19,844 ensemble INFO M1_sarsubset_nosar 2017: 2 scenes (outliers []), median-mask area 100.767 km2, scene areas [103.05, 96.35] (robust sd 4.732)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 14:35:12,005 pyogrio._io INFO Created 1 records
+2026-12-18 14:35:12,514 ensemble INFO M1_sarsubset_nosar 2019: 1 scenes (outliers []), median-mask area 109.566 km2, scene areas [109.57] (robust sd None)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 14:57:48,625 pyogrio._io INFO Created 1 records
+2026-12-18 14:57:49,140 ensemble INFO M1_sarsubset_nosar 2021: 3 scenes (outliers []), median-mask area 105.965 km2, scene areas [108.43, 99.47, 104.76] (robust sd 5.446)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 15:24:52,579 pyogrio._io INFO Created 1 records
+2026-12-18 15:24:53,079 ensemble INFO M1_sarsubset_nosar 2023: 4 scenes (outliers []), median-mask area 103.793 km2, scene areas [102.4, 104.43, 102.34, 103.57] (robust sd 0.911)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 15:46:21,769 pyogrio._io INFO Created 1 records
+2026-12-18 15:46:22,262 ensemble INFO M1_sarsubset_nosar 2025: 2 scenes (outliers []), median-mask area 100.009 km2, scene areas [100.24, 99.57] (robust sd 0.478)
+=== 2026-12-18 15:46:22 ensemble M1_sarsubset_optonly
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 15:59:29,473 pyogrio._io INFO Created 1 records
+2026-12-18 15:59:29,985 ensemble INFO M1_sarsubset_optonly 2017: 2 scenes (outliers []), median-mask area 80.136 km2, scene areas [88.57, 75.76] (robust sd 9.058)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 16:14:11,267 pyogrio._io INFO Created 1 records
+2026-12-18 16:14:11,766 ensemble INFO M1_sarsubset_optonly 2019: 1 scenes (outliers []), median-mask area 83.492 km2, scene areas [83.49] (robust sd None)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 16:34:22,322 pyogrio._io INFO Created 1 records
+2026-12-18 16:34:22,823 ensemble INFO M1_sarsubset_optonly 2021: 2 scenes (outliers ['2021-09-01']), median-mask area 80.275 km2, scene areas [81.63, 78.63] (robust sd 2.12)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 16:59:05,950 pyogrio._io INFO Created 1 records
+2026-12-18 16:59:06,453 ensemble INFO M1_sarsubset_optonly 2023: 3 scenes (outliers ['2023-08-27']), median-mask area 78.567 km2, scene areas [79.03, 78.18, 77.77] (robust sd 0.602)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 17:19:05,708 pyogrio._io INFO Created 1 records
+2026-12-18 17:19:06,223 ensemble INFO M1_sarsubset_optonly 2025: 2 scenes (outliers []), median-mask area 75.203 km2, scene areas [73.95, 75.62] (robust sd 1.182)
+=== 2026-12-18 17:19:06 ensemble M0_global full window
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 17:27:30,325 pyogrio._io INFO Created 1 records
+2026-12-18 17:27:30,823 ensemble INFO M0_global 2017: 2 scenes (outliers []), median-mask area 81.337 km2, scene areas [88.41, 72.45] (robust sd 11.282)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 17:35:57,102 pyogrio._io INFO Created 1 records
+2026-12-18 17:35:57,601 ensemble INFO M0_global 2019: 3 scenes (outliers []), median-mask area 90.473 km2, scene areas [95.81, 88.04, 80.35] (robust sd 11.415)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 17:44:34,719 pyogrio._io INFO Created 1 records
+2026-12-18 17:44:35,215 ensemble INFO M0_global 2021: 3 scenes (outliers ['2021-08-17', '2021-09-06']), median-mask area 75.986 km2, scene areas [72.84, 76.59, 76.02] (robust sd 0.853)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 17:53:15,231 pyogrio._io INFO Created 1 records
+2026-12-18 17:53:15,735 ensemble INFO M0_global 2023: 7 scenes (outliers []), median-mask area 82.682 km2, scene areas [84.92, 89.26, 81.14, 89.17, 79.72, 79.74, 68.89] (robust sd 5.613)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 18:01:49,726 pyogrio._io INFO Created 1 records
+2026-12-18 18:01:50,216 ensemble INFO M0_global 2025: 5 scenes (outliers []), median-mask area 80.080 km2, scene areas [83.46, 82.91, 79.23, 79.67, 80.03] (robust sd 1.189)
+=== 2026-12-18 18:01:50 ensemble M1_hma_official full window
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 18:10:11,635 pyogrio._io INFO Created 1 records
+2026-12-18 18:10:12,155 ensemble INFO M1_hma_official 2017: 2 scenes (outliers []), median-mask area 92.456 km2, scene areas [95.84, 84.6] (robust sd 7.95)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 18:18:30,247 pyogrio._io INFO Created 1 records
+2026-12-18 18:18:30,751 ensemble INFO M1_hma_official 2019: 2 scenes (outliers ['2019-09-22']), median-mask area 98.790 km2, scene areas [100.39, 97.28] (robust sd 2.203)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 18:27:02,510 pyogrio._io INFO Created 1 records
+2026-12-18 18:27:03,014 ensemble INFO M1_hma_official 2021: 5 scenes (outliers []), median-mask area 92.253 km2, scene areas [99.25, 85.21, 95.3, 88.16, 83.9] (robust sd 6.316)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 18:35:32,278 pyogrio._io INFO Created 1 records
+2026-12-18 18:35:32,766 ensemble INFO M1_hma_official 2023: 6 scenes (outliers ['2023-10-06']), median-mask area 93.701 km2, scene areas [95.58, 95.3, 92.78, 94.83, 89.22, 90.01] (robust sd 2.413)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 18:44:12,393 pyogrio._io INFO Created 1 records
+2026-12-18 18:44:12,926 ensemble INFO M1_hma_official 2025: 5 scenes (outliers []), median-mask area 91.187 km2, scene areas [91.69, 91.78, 90.61, 90.4, 90.93] (robust sd 0.777)
+=== 2026-12-18 18:44:13 ensemble M0_global even years
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 18:59:42,431 pyogrio._io INFO Created 1 records
+2026-12-18 18:59:42,938 ensemble INFO M0_global 2018: 3 scenes (outliers []), median-mask area 83.138 km2, scene areas [75.66, 89.25, 80.71] (robust sd 7.483)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 19:19:22,181 pyogrio._io INFO Created 1 records
+2026-12-18 19:19:22,701 ensemble INFO M0_global 2020: 3 scenes (outliers []), median-mask area 89.731 km2, scene areas [91.41, 86.47, 89.6] (robust sd 2.679)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 19:40:57,200 pyogrio._io INFO Created 1 records
+2026-12-18 19:40:57,780 ensemble INFO M0_global 2022: 5 scenes (outliers []), median-mask area 87.716 km2, scene areas [87.2, 88.74, 88.39, 84.33, 86.42] (robust sd 1.763)
+2026-12-18 19:50:45,097 ensemble WARNING 2024: dropping empty scenes ['2024-08-31']
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 20:04:00,239 pyogrio._io INFO Created 1 records
+2026-12-18 20:04:00,747 ensemble INFO M0_global 2024: 3 scenes (outliers []), median-mask area 82.644 km2, scene areas [87.2, 75.97, 81.07] (robust sd 7.566)
+=== 2026-12-18 20:04:01 ensemble M1_hma_official even years
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 20:12:29,496 pyogrio._io INFO Created 1 records
+2026-12-18 20:12:30,047 ensemble INFO M1_hma_official 2018: 2 scenes (outliers ['2018-08-28']), median-mask area 91.595 km2, scene areas [91.16, 91.41] (robust sd 0.177)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 20:25:57,203 pyogrio._io INFO Created 1 records
+2026-12-18 20:25:57,733 ensemble INFO M1_hma_official 2020: 3 scenes (outliers []), median-mask area 97.716 km2, scene areas [98.79, 93.34, 97.69] (robust sd 1.631)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 20:34:23,080 pyogrio._io INFO Created 1 records
+2026-12-18 20:34:23,632 ensemble INFO M1_hma_official 2022: 4 scenes (outliers ['2022-09-06']), median-mask area 96.542 km2, scene areas [96.48, 97.25, 96.23, 95.86] (robust sd 0.458)
+2026-12-18 20:34:23,862 ensemble WARNING 2024: dropping empty scenes ['2024-08-31']
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 20:48:04,956 pyogrio._io INFO Created 1 records
+2026-12-18 20:48:05,516 ensemble INFO M1_hma_official 2024: 3 scenes (outliers []), median-mask area 92.409 km2, scene areas [96.58, 88.32, 90.22] (robust sd 2.819)
+=== 2026-12-18 20:48:06 ensemble M2_bs_selftrain even years
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 21:03:52,305 pyogrio._io INFO Created 1 records
+2026-12-18 21:03:52,867 ensemble INFO M2_bs_selftrain 2018: 2 scenes (outliers ['2018-08-28']), median-mask area 98.369 km2, scene areas [98.05, 98.37] (robust sd 0.227)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 21:24:15,078 pyogrio._io INFO Created 1 records
+2026-12-18 21:24:15,621 ensemble INFO M2_bs_selftrain 2020: 3 scenes (outliers []), median-mask area 103.595 km2, scene areas [104.32, 102.97, 102.3] (robust sd 0.989)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 21:45:02,505 pyogrio._io INFO Created 1 records
+2026-12-18 21:45:03,020 ensemble INFO M2_bs_selftrain 2022: 5 scenes (outliers []), median-mask area 100.788 km2, scene areas [100.77, 101.71, 101.15, 98.17, 99.05] (robust sd 1.395)
+2026-12-18 21:55:02,046 ensemble WARNING 2024: dropping empty scenes ['2024-08-31']
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 22:08:18,706 pyogrio._io INFO Created 1 records
+2026-12-18 22:08:19,216 ensemble INFO M2_bs_selftrain 2024: 3 scenes (outliers []), median-mask area 99.043 km2, scene areas [101.05, 96.48, 97.64] (robust sd 1.718)
+=== 2026-12-18 22:08:19 ensemble M3 even years 2018 2020 2024
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+2026-12-18 22:24:45,989 pyogrio._io INFO Created 1 records
+2026-12-18 22:24:46,540 ensemble INFO M3_hma_sar 2018: 3 scenes (outliers []), median-mask area 101.386 km2, scene areas [98.93, 103.63, 100.7] (robust sd 2.622)
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 22:45:35,617 pyogrio._io INFO Created 1 records
+2026-12-18 22:45:36,163 ensemble INFO M3_hma_sar 2020: 2 scenes (outliers ['2020-08-22']), median-mask area 107.505 km2, scene areas [107.53, 107.57] (robust sd 0.033)
+2026-12-18 22:55:37,409 ensemble WARNING 2024: dropping empty scenes ['2024-08-31']
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:117: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(P, 0)
+/Users/sunny/Apsit/GLOF/.env/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+/Users/sunny/Apsit/GLOF/src/inference/ensemble.py:131: RuntimeWarning: All-NaN slice encountered
+  me = np.nanmedian(Pe, 0)
+2026-12-18 23:09:18,707 pyogrio._io INFO Created 1 records
+2026-12-18 23:09:19,220 ensemble INFO M3_hma_sar 2024: 3 scenes (outliers []), median-mask area 100.036 km2, scene areas [103.5, 95.66, 98.64] (robust sd 4.429)
+=== 2026-12-18 23:09:19 change M0_global
+2026-12-18 23:09:27,783 centerline INFO centerline length 31618 m, 86 head candidates, terminus at 3914 m a.s.l.
+2026-12-18 23:09:27,791 pyogrio._io INFO Created 1 records
+2026-12-18 23:09:28,191 pyogrio._io INFO Created 5 records
+2026-12-18 23:09:28,198 pyogrio._io INFO Created 1 records
+ year       date  n_scenes  area_km2  sigma_area_km2  dA_cum_km2  sigma_dA_cum_km2  loss_cum_pct  rate_cum_km2_per_yr
+ 2017 2017-09-12         2    81.337          13.340       0.000               NaN         0.000                  NaN
+ 2019 2019-09-07         1    95.812           7.284      14.475            11.543       -17.797                7.288
+ 2021 2021-09-01         3    87.934           9.971       6.597            13.131        -8.111                1.662
+ 2023 2023-09-06         4    86.846           8.499       5.510            11.929        -6.774                0.921
+ 2025 2025-08-21         2    83.366           5.691       2.029            11.605        -2.495                0.256
+ year  terminus_s_m  retreat_cum_centerline_m  retreat_cum_box_m  sigma_retreat_cum_m
+ 2017       14490.0                      -0.0               -0.0                 14.3
+ 2019       18820.0                   -4330.0               -0.0                 14.3
+ 2021       17020.0                   -2530.0               -0.0                 14.2
+ 2023       17150.0                   -2660.0               -0.0                 14.2
+ 2025       16750.0                   -2260.0               -0.0                 14.2
+year-of-loss km2: {-2025: 1.1637, -2023: 0.4838, -2021: 0.0441, -2019: 3.6492, 1: 76.33, 2: 12.9703, 2019: 0.4719, 2021: 0.242, 2023: 0.5592, 2025: 2.0382}
+area summary: {
+ "wls_trend_km2_per_yr": -1.9599050504540938,
+ "wls_trend_se_km2_per_yr": 0.3825336380529077,
+ "wls_trend_ci95": [
+  -3.177297813522305,
+  -0.7425122873858825
+ ],
+ "wls_trend_pct_per_yr_of_mean_area": -2.2512366900141485
+}
+2026-12-18 23:09:29,941 patterns INFO baseline 81.337 km2, lost 3.311 km2, retained 76.330 km2, unstable 1.695 km2
+--- loss by elevation
+      cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+4200-4300             0.0030         0.0030         1.0000          24.0514
+4300-4400             0.0268         0.0191         0.7127          17.1411
+4400-4500             0.0677         0.0363         0.5362          12.8961
+4500-4600             0.1834         0.0784         0.4275          10.2815
+4600-4700             0.6477         0.4413         0.6813          16.3870
+4700-4800             1.0843         0.2255         0.2080           5.0019
+4800-4900             2.9919         0.0853         0.0285           0.6857
+4900-5000             6.0987         0.0702         0.0115           0.2768
+5000-5100             6.6135         0.0920         0.0139           0.3346
+5100-5200             7.4834         0.1406         0.0188           0.4519
+5200-5300             8.8592         0.1677         0.0189           0.4553
+5300-5400            10.1232         0.2650         0.0262           0.6296
+5400-5500             9.9757         0.3048         0.0306           0.7349
+5500-5600            10.7372         0.4328         0.0403           0.9695
+5600-5700             6.1151         0.3665         0.0599           1.4415
+5700-5800             3.9651         0.3010         0.0759           1.8258
+5800-5900             2.6474         0.1454         0.0549           1.3209
+5900-6000             1.2833         0.0692         0.0539           1.2969
+6000-6100             0.5628         0.0380         0.0675           1.6239
+6100-6200             0.1509         0.0185         0.1226           2.9486
+6200-6300             0.0210         0.0107         0.5095          12.2547
+--- loss by slope
+  cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  0-5            21.3867         0.1304         0.0061           0.1466
+ 5-10            26.7506         0.6116         0.0229           0.5499
+10-15            11.0971         0.4568         0.0412           0.9900
+15-20             6.5561         0.3553         0.0542           1.3034
+20-25             4.8253         0.4257         0.0882           2.1219
+25-30             3.4873         0.4586         0.1315           3.1629
+30-40             3.9139         0.5732         0.1465           3.5224
+  >40             1.6243         0.2997         0.1845           4.4377
+--- loss by aspect
+cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  N             3.8983         0.3585         0.0920           2.2118
+ NE             5.3841         0.2048         0.0380           0.9149
+  E             7.9720         0.2678         0.0336           0.8079
+ SE            11.9405         0.4527         0.0379           0.9119
+  S            18.4955         0.6412         0.0347           0.8338
+ SW            16.4063         0.5542         0.0338           0.8124
+  W            10.1276         0.4692         0.0463           1.1143
+ NW             5.4170         0.3629         0.0670           1.6113
+--- loss by terminus_distance
+     cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+   0-250             0.1163         0.0000         0.0000           0.0000
+ 250-500             0.3825         0.0000         0.0000           0.0000
+500-1000             1.0975         0.0015         0.0014           0.0329
+  1-2 km             2.8549         0.0131         0.0046           0.1104
+  2-4 km            12.7214         0.3016         0.0237           0.5702
+  4-8 km            42.5577         2.0773         0.0488           1.1740
+   >8 km            19.9110         0.9178         0.0461           1.1087
+{
+ "n_pixels": 796413,
+ "n_lost": 33113,
+ "pseudo_r2": 0.4029048700187583,
+ "spatial_block_cv_auc_mean": 0.934087163961346,
+ "spatial_block_cv_auc_folds": [
+  0.9321128852741691,
+  0.9128021632674836,
+  0.9463076911443263,
+  0.9491567495815344,
+  0.9300563305392159
+ ],
+ "block_m": 1000,
+ "note": "Descriptive model of observed loss between epochs; not a forecast. Pixel-level p-values and CIs ignore spatial autocorrelation (overconfident); use the spatial-block CV AUC for skill. dist_margin is near-tautological (loss occurs at margins); interpret the other terms."
+}
+{
+ "elevation": {
+  "beta_std": -0.3997724114611456,
+  "ci_low": -0.41176707447923444,
+  "ci_high": -0.3877777484430568,
+  "p": 0.0
+ },
+ "slope": {
+  "beta_std": 0.3450799146871112,
+  "ci_low": 0.3329622413521981,
+  "ci_high": 0.3571975880220243,
+  "p": 0.0
+ },
+ "aspect_sin": {
+  "beta_std": -0.04455624758400587,
+  "ci_low": -0.05776700499734329,
+  "ci_high": -0.031345490170668455,
+  "p": 3.832340105473591e-11
+ },
+ "aspect_cos": {
+  "beta_std": 0.3170074450289004,
+  "ci_low": 0.3046121771507937,
+  "ci_high": 0.32940271290700707,
+  "p": 0.0
+ },
+ "dist_terminus": {
+  "beta_std": 0.2862773367685429,
+  "ci_low": 0.27460780387873845,
+  "ci_high": 0.2979468696583473,
+  "p": 0.0
+ },
+ "dist_margin": {
+  "beta_std": -5.436249660453834,
+  "ci_low": -5.5032735422420425,
+  "ci_high": -5.3692257786656254,
+  "p": 0.0
+ }
+}
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/study_area.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_area_timeseries.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_terminus_retreat.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_yearly_outlines.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_terminus_zoom.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_year_of_loss.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_patterns.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_hotspots.png
+=== 2026-12-18 23:09:49 change M1_hma_official
+2026-12-18 23:09:56,763 pyogrio._io INFO Created 5 records
+2026-12-18 23:09:56,767 pyogrio._io INFO Created 1 records
+ year       date  n_scenes  area_km2  sigma_area_km2  dA_cum_km2  sigma_dA_cum_km2  loss_cum_pct  rate_cum_km2_per_yr
+ 2017 2017-09-12         2    92.456           9.822       0.000               NaN         0.000                  NaN
+ 2019 2019-09-07         1   100.296           5.325       7.839             8.327        -8.479                3.947
+ 2021 2021-09-01         3    96.224           8.091       3.767            10.174        -4.075                0.949
+ 2023 2023-09-01         3    95.153           5.277       2.697             8.345        -2.917                0.452
+ 2025 2025-08-21         2    91.570           5.176      -0.886             8.324         0.959               -0.112
+ year  terminus_s_m  retreat_cum_centerline_m  retreat_cum_box_m  sigma_retreat_cum_m
+ 2017       23040.0                      -0.0               -0.0                 14.3
+ 2019       24330.0                   -1290.0               -0.0                 14.3
+ 2021       24310.0                   -1270.0               -0.0                 14.2
+ 2023       24330.0                   -1290.0               -0.0                 14.2
+ 2025       23030.0                      10.0               -0.0                 14.2
+year-of-loss km2: {-2025: 1.2535, -2023: 0.5198, -2021: 0.0624, -2019: 1.6721, 1: 85.9378, 2: 9.2875, 2019: 0.2813, 2021: 0.6635, 2023: 0.7139, 2025: 2.7355}
+area summary: {
+ "wls_trend_km2_per_yr": -1.3178348969347602,
+ "wls_trend_se_km2_per_yr": 0.2883204777683374,
+ "wls_trend_ci95": [
+  -2.235399336146239,
+  -0.4002704577232814
+ ],
+ "wls_trend_pct_per_yr_of_mean_area": -1.3851577174773098,
+ "high_confidence_period": {
+  "years": [
+   2019,
+   2025
+  ],
+  "dA_km2": -8.7256,
+  "sigma_dA_km2": 2.341625960203721,
+  "rate_km2_per_yr": -1.4656438104003693,
+  "loss_pct": 8.699891819672866,
+  "significant_2sigma": true
+ }
+}
+2026-12-18 23:09:58,390 patterns INFO baseline 92.456 km2, lost 4.394 km2, retained 85.938 km2, unstable 2.124 km2
+--- loss by elevation
+      cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+4200-4300             0.0159         0.0108         0.6792          13.9633
+4300-4400             0.3053         0.1716         0.5621          11.5545
+4400-4500             0.7919         0.5293         0.6684          13.7402
+4500-4600             1.8432         0.5920         0.3212           6.6025
+4600-4700             2.8066         0.5480         0.1953           4.0139
+4700-4800             3.3932         0.1352         0.0398           0.8191
+4800-4900             4.3851         0.0771         0.0176           0.3614
+4900-5000             6.6824         0.0540         0.0081           0.1661
+5000-5100             6.8796         0.1240         0.0180           0.3705
+5100-5200             7.9186         0.1534         0.0194           0.3982
+5200-5300             9.0616         0.2504         0.0276           0.5681
+5300-5400            10.2622         0.2674         0.0261           0.5357
+5400-5500            10.0099         0.3495         0.0349           0.7178
+5500-5600            10.7720         0.4092         0.0380           0.7809
+5600-5700             6.1896         0.3184         0.0514           1.0575
+5700-5800             4.0169         0.2482         0.0618           1.2702
+5800-5900             2.6257         0.0980         0.0373           0.7673
+5900-6000             1.2983         0.0390         0.0300           0.6175
+6000-6100             0.6905         0.0111         0.0161           0.3305
+6100-6200             0.2598         0.0045         0.0173           0.3561
+6200-6300             0.0744         0.0031         0.0417           0.8565
+6300-6400             0.0493         0.0000         0.0000           0.0000
+--- loss by slope
+  cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  0-5            23.2260         0.3674         0.0158           0.3252
+ 5-10            31.3518         1.1883         0.0379           0.7792
+10-15            13.4605         0.6379         0.0474           0.9742
+15-20             7.4610         0.3520         0.0472           0.9699
+20-25             5.1095         0.3738         0.0732           1.5039
+25-30             3.6135         0.4552         0.1260           2.5896
+30-40             4.1547         0.6582         0.1584           3.2567
+  >40             1.9550         0.3614         0.1849           3.8002
+--- loss by aspect
+cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  N             4.1923         0.3650         0.0871           1.7898
+ NE             7.3018         0.2943         0.0403           0.8286
+  E             9.8571         0.4659         0.0473           0.9716
+ SE            13.6583         0.6635         0.0486           0.9986
+  S            20.8682         0.9767         0.0468           0.9621
+ SW            18.3323         0.8177         0.0446           0.9169
+  W            10.5080         0.4497         0.0428           0.8798
+ NW             5.6140         0.3614         0.0644           1.3234
+--- loss by terminus_distance
+     cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+   0-250             0.1083         0.0110         0.1016           2.0880
+ 250-500             0.4062         0.2165         0.5330          10.9567
+500-1000             0.7693         0.5117         0.6652          13.6736
+  1-2 km             1.7775         0.6750         0.3797           7.8065
+  2-4 km             5.3415         0.4806         0.0900           1.8496
+  4-8 km            26.1084         1.1047         0.0423           0.8698
+   >8 km            55.8208         1.3947         0.0250           0.5136
+{
+ "n_pixels": 903320,
+ "n_lost": 43942,
+ "pseudo_r2": 0.43882447373925115,
+ "spatial_block_cv_auc_mean": 0.9364462633512168,
+ "spatial_block_cv_auc_folds": [
+  0.9190842993282623,
+  0.9443487366705464,
+  0.9405196024100548,
+  0.9417044666552072,
+  0.9365742116920135
+ ],
+ "block_m": 1000,
+ "note": "Descriptive model of observed loss between epochs; not a forecast. Pixel-level p-values and CIs ignore spatial autocorrelation (overconfident); use the spatial-block CV AUC for skill. dist_margin is near-tautological (loss occurs at margins); interpret the other terms."
+}
+{
+ "elevation": {
+  "beta_std": -0.6985009942215661,
+  "ci_low": -0.7178889720036948,
+  "ci_high": -0.6791130164394373,
+  "p": 0.0
+ },
+ "slope": {
+  "beta_std": 0.55845724363367,
+  "ci_low": 0.5466010921937086,
+  "ci_high": 0.5703133950736314,
+  "p": 0.0
+ },
+ "aspect_sin": {
+  "beta_std": 0.03447645458619156,
+  "ci_low": 0.022334967336595242,
+  "ci_high": 0.04661794183578787,
+  "p": 2.6150527306328018e-08
+ },
+ "aspect_cos": {
+  "beta_std": 0.21448819694464932,
+  "ci_low": 0.20297582276236636,
+  "ci_high": 0.22600057112693228,
+  "p": 6.116559094584142e-292
+ },
+ "dist_terminus": {
+  "beta_std": -0.4082472426293766,
+  "ci_low": -0.4285914965212538,
+  "ci_high": -0.38790298873749945,
+  "p": 0.0
+ },
+ "dist_margin": {
+  "beta_std": -4.378849989521595,
+  "ci_low": -4.426804421156456,
+  "ci_high": -4.330895557886734,
+  "p": 0.0
+ }
+}
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/study_area.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_area_timeseries.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_terminus_retreat.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_yearly_outlines.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_terminus_zoom.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_year_of_loss.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_patterns.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_hotspots.png
+=== 2026-12-18 23:10:18 change M1_hma_local
+2026-12-18 23:10:24,930 pyogrio._io INFO Created 5 records
+2026-12-18 23:10:24,935 pyogrio._io INFO Created 1 records
+ year       date  n_scenes  area_km2  sigma_area_km2  dA_cum_km2  sigma_dA_cum_km2  loss_cum_pct  rate_cum_km2_per_yr
+ 2017 2017-09-12         2    97.142           5.691       0.000               NaN         0.000                  NaN
+ 2019 2019-09-07         1   106.116           4.474       8.974             4.289        -9.238                4.518
+ 2021 2021-09-01         3   102.500           6.609       5.358             6.550        -5.516                1.350
+ 2023 2023-09-06         4   101.080           3.880       3.938             4.488        -4.054                0.658
+ 2025 2025-08-21         2    96.399           4.159      -0.743             4.267         0.765               -0.094
+ year  terminus_s_m  retreat_cum_centerline_m  retreat_cum_box_m  sigma_retreat_cum_m
+ 2017       29370.0                      -0.0               -0.0                 14.3
+ 2019       31440.0                   -2070.0             -666.5                 14.3
+ 2021       31440.0                   -2070.0             -698.8                 14.2
+ 2023       31440.0                   -2070.0             -530.1                 14.2
+ 2025       31440.0                   -2070.0             -696.0                 14.2
+year-of-loss km2: {-2025: 0.7597, -2023: 0.3843, -2021: 0.0602, -2019: 1.6056, 1: 92.4891, 2: 9.4863, 2019: 0.2355, 2021: 0.3411, 2023: 0.6319, 2025: 2.344}
+area summary: {
+ "wls_trend_km2_per_yr": -1.0156056434870737,
+ "wls_trend_se_km2_per_yr": 0.5933467406181934,
+ "wls_trend_ci95": [
+  -2.903899785919574,
+  0.8726884989454262
+ ],
+ "wls_trend_pct_per_yr_of_mean_area": -1.0090733065299216,
+ "high_confidence_period": {
+  "years": [
+   2019,
+   2025
+  ],
+  "dA_km2": -9.716399999999993,
+  "sigma_dA_km2": 2.6207313397217957,
+  "rate_km2_per_yr": -1.6320690289921767,
+  "loss_pct": 9.156438032144214,
+  "significant_2sigma": true
+ }
+}
+2026-12-18 23:10:26,574 patterns INFO baseline 97.142 km2, lost 3.553 km2, retained 92.489 km2, unstable 1.100 km2
+--- loss by elevation
+      cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+4000-4100             0.2738         0.0000         0.0000           0.0000
+4100-4200             0.5546         0.0023         0.0041           0.1121
+4200-4300             0.7193         0.0100         0.0139           0.3759
+4300-4400             1.2347         0.0563         0.0456           1.2327
+4400-4500             1.6412         0.2212         0.1348           3.6438
+4500-4600             2.2215         0.2076         0.0935           2.5264
+4600-4700             2.8338         0.1080         0.0381           1.0303
+4700-4800             3.4550         0.1375         0.0398           1.0759
+4800-4900             4.7587         0.1755         0.0369           0.9970
+4900-5000             6.8328         0.2044         0.0299           0.8087
+5000-5100             7.0272         0.2007         0.0286           0.7721
+5100-5200             8.0163         0.1738         0.0217           0.5861
+5200-5300             9.0231         0.2992         0.0332           0.8965
+5300-5400            10.2466         0.2648         0.0258           0.6987
+5400-5500            10.2208         0.3717         0.0364           0.9832
+5500-5600            10.9171         0.3787         0.0347           0.9378
+5600-5700             6.3182         0.3099         0.0490           1.3260
+5700-5800             4.1723         0.2335         0.0560           1.5130
+5800-5900             2.8076         0.1200         0.0427           1.1555
+5900-6000             1.4237         0.0584         0.0410           1.1090
+6000-6100             0.7779         0.0154         0.0198           0.5352
+6100-6200             0.3790         0.0028         0.0074           0.1997
+6200-6300             0.1243         0.0008         0.0064           0.1740
+6300-6400             0.0621         0.0000         0.0000           0.0000
+--- loss by slope
+  cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  0-5            24.4570         0.3469         0.0142           0.3835
+ 5-10            33.6863         0.6400         0.0190           0.5136
+10-15            14.4460         0.4355         0.0301           0.8150
+15-20             7.6539         0.3086         0.0403           1.0900
+20-25             5.1776         0.3914         0.0756           2.0437
+25-30             3.6302         0.4107         0.1131           3.0586
+30-40             4.3894         0.5661         0.1290           3.4867
+  >40             2.6012         0.4533         0.1743           4.7113
+--- loss by aspect
+cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  N             4.4338         0.2865         0.0646           1.7469
+ NE             8.0783         0.2470         0.0306           0.8266
+  E            11.1746         0.4550         0.0407           1.1008
+ SE            14.8591         0.4904         0.0330           0.8922
+  S            22.2434         0.7838         0.0352           0.9526
+ SW            18.9603         0.6108         0.0322           0.8709
+  W            10.5848         0.3471         0.0328           0.8865
+ NW             5.7073         0.3319         0.0582           1.5722
+--- loss by terminus_distance
+     cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+   0-250             0.0819         0.0000         0.0000           0.0000
+ 250-500             0.1076         0.0000         0.0000           0.0000
+500-1000             0.2797         0.0018         0.0064           0.1605
+  1-2 km             0.5822         0.0000         0.0000           0.0000
+  2-4 km             3.0524         0.2420         0.0793           1.9778
+  4-8 km            10.7353         0.8329         0.0776           1.9354
+   >8 km            59.3829         1.8986         0.0320           0.7976
+{
+ "n_pixels": 960416,
+ "n_lost": 35525,
+ "pseudo_r2": 0.37780949647131357,
+ "spatial_block_cv_auc_mean": 0.9391006096245917,
+ "spatial_block_cv_auc_folds": [
+  0.9295501592778659,
+  0.9627301855465196,
+  0.9557805057943932,
+  0.892088976473875,
+  0.9553532210303051
+ ],
+ "block_m": 1000,
+ "note": "Descriptive model of observed loss between epochs; not a forecast. Pixel-level p-values and CIs ignore spatial autocorrelation (overconfident); use the spatial-block CV AUC for skill. dist_margin is near-tautological (loss occurs at margins); interpret the other terms."
+}
+{
+ "elevation": {
+  "beta_std": -0.3012991439009752,
+  "ci_low": -0.32158230729259274,
+  "ci_high": -0.2810159805093576,
+  "p": 2.3482856497470592e-186
+ },
+ "slope": {
+  "beta_std": 0.3967383412516486,
+  "ci_low": 0.3848953018727956,
+  "ci_high": 0.4085813806305016,
+  "p": 0.0
+ },
+ "aspect_sin": {
+  "beta_std": 0.019675725289314976,
+  "ci_low": 0.00715824163728346,
+  "ci_high": 0.032193208941346495,
+  "p": 0.0020645361396000577
+ },
+ "aspect_cos": {
+  "beta_std": 0.1961462987547807,
+  "ci_low": 0.18414429256328185,
+  "ci_high": 0.20814830494627956,
+  "p": 4.0010580440457955e-225
+ },
+ "dist_terminus": {
+  "beta_std": -0.09536300853999946,
+  "ci_low": -0.11417593058596814,
+  "ci_high": -0.07655008649403078,
+  "p": 2.929131189911297e-23
+ },
+ "dist_margin": {
+  "beta_std": -4.901269522844717,
+  "ci_low": -4.959128456395625,
+  "ci_high": -4.843410589293809,
+  "p": 0.0
+ }
+}
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/study_area.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_local_area_timeseries.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_local_terminus_retreat.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_local_yearly_outlines.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_local_terminus_zoom.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_local_year_of_loss.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_local_patterns.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_local_hotspots.png
+=== 2026-12-18 23:10:46 change M2_bs_selftrain
+2026-12-18 23:10:53,332 pyogrio._io INFO Created 5 records
+2026-12-18 23:10:53,336 pyogrio._io INFO Created 1 records
+ year       date  n_scenes  area_km2  sigma_area_km2  dA_cum_km2  sigma_dA_cum_km2  loss_cum_pct  rate_cum_km2_per_yr
+ 2017 2017-09-12         2    98.835           5.074       0.000               NaN         0.000                  NaN
+ 2019 2019-09-07         1   104.471           4.503       5.636             3.470        -5.703                2.838
+ 2021 2021-09-01         3   101.569           7.144       2.734             6.533        -2.766                0.689
+ 2023 2023-09-06         4   100.044           4.250       1.209             3.505        -1.223                0.202
+ 2025 2025-08-21         2    97.320           4.218      -1.515             3.532         1.533               -0.191
+ year  terminus_s_m  retreat_cum_centerline_m  retreat_cum_box_m  sigma_retreat_cum_m
+ 2017       24320.0                      -0.0               -0.0                 14.3
+ 2019       29370.0                   -5050.0               -0.0                 14.3
+ 2021       29350.0                   -5030.0               -0.0                 14.2
+ 2023       29290.0                   -4970.0               -0.0                 14.2
+ 2025       24330.0                     -10.0             -850.9                 14.2
+year-of-loss km2: {-2025: 1.2814, -2023: 0.4233, -2021: 0.0534, -2019: 1.0451, 1: 92.791, 2: 8.0979, 2019: 0.4473, 2021: 0.4624, 2023: 0.7114, 2025: 2.6974}
+area summary: {
+ "wls_trend_km2_per_yr": -0.6754532846978861,
+ "wls_trend_se_km2_per_yr": 0.4220988565087572,
+ "wls_trend_ci95": [
+  -2.0187602310586583,
+  0.6678536616628862
+ ],
+ "wls_trend_pct_per_yr_of_mean_area": -0.6724430262465907
+}
+2026-12-18 23:10:54,970 patterns INFO baseline 98.835 km2, lost 4.319 km2, retained 92.791 km2, unstable 1.725 km2
+--- loss by elevation
+      cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+4000-4100             0.0029         0.0000         0.0000           0.0000
+4100-4200             0.3082         0.0105         0.0341           0.7661
+4200-4300             0.4901         0.0125         0.0255           0.5735
+4300-4400             1.0547         0.1417         0.1344           3.0211
+4400-4500             1.3542         0.3985         0.2943           6.6172
+4500-4600             2.1615         0.3805         0.1760           3.9585
+4600-4700             2.8457         0.1829         0.0643           1.4453
+4700-4800             3.5205         0.1147         0.0326           0.7326
+4800-4900             4.9596         0.1261         0.0254           0.5717
+4900-5000             7.0230         0.1480         0.0211           0.4739
+5000-5100             7.2289         0.2428         0.0336           0.7553
+5100-5200             8.3637         0.1739         0.0208           0.4676
+5200-5300             9.3544         0.2824         0.0302           0.6789
+5300-5400            10.5504         0.2943         0.0279           0.6273
+5400-5500            10.4978         0.3838         0.0366           0.8221
+5500-5600            11.0082         0.4260         0.0387           0.8702
+5600-5700             6.4479         0.4184         0.0649           1.4592
+5700-5800             4.2781         0.3054         0.0714           1.6053
+5800-5900             2.8808         0.1880         0.0653           1.4675
+5900-6000             1.4427         0.0739         0.0512           1.1519
+6000-6100             0.7719         0.0097         0.0126           0.2826
+6100-6200             0.3782         0.0033         0.0087           0.1962
+6200-6300             0.1318         0.0009         0.0068           0.1536
+6300-6400             0.0543         0.0003         0.0055           0.1242
+--- loss by slope
+  cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  0-5            24.5944         0.3330         0.0135           0.3045
+ 5-10            33.6405         0.8913         0.0265           0.5958
+10-15            14.4323         0.5165         0.0358           0.8048
+15-20             7.7713         0.2885         0.0371           0.8348
+20-25             5.3532         0.3525         0.0658           1.4807
+25-30             3.7858         0.4305         0.1137           2.5571
+30-40             4.5971         0.7076         0.1539           3.4612
+  >40             2.9349         0.7986         0.2721           6.1188
+--- loss by aspect
+cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  N             4.6233         0.3404         0.0736           1.6556
+ NE             8.1943         0.3020         0.0369           0.8288
+  E            11.0690         0.4498         0.0406           0.9138
+ SE            14.8718         0.5971         0.0401           0.9028
+  S            22.4852         1.1330         0.0504           1.1331
+ SW            19.3208         0.9035         0.0468           1.0516
+  W            10.7410         0.2861         0.0266           0.5990
+ NW             5.8041         0.3066         0.0528           1.1879
+--- loss by terminus_distance
+     cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+   0-250             0.1027         0.0117         0.1139           2.5618
+ 250-500             0.3384         0.0633         0.1871           4.2063
+500-1000             0.6747         0.1043         0.1546           3.4762
+  1-2 km             1.8317         0.4833         0.2639           5.9332
+  2-4 km             6.7520         0.5782         0.0856           1.9256
+  4-8 km            22.2876         1.2939         0.0581           1.3055
+   >8 km            65.1224         1.7838         0.0274           0.6159
+{
+ "n_pixels": 971095,
+ "n_lost": 43185,
+ "pseudo_r2": 0.4295484532874114,
+ "spatial_block_cv_auc_mean": 0.9425524477789013,
+ "spatial_block_cv_auc_folds": [
+  0.9502371705006507,
+  0.9648067566483679,
+  0.9186191791957139,
+  0.9571821311680833,
+  0.9219170013816909
+ ],
+ "block_m": 1000,
+ "note": "Descriptive model of observed loss between epochs; not a forecast. Pixel-level p-values and CIs ignore spatial autocorrelation (overconfident); use the spatial-block CV AUC for skill. dist_margin is near-tautological (loss occurs at margins); interpret the other terms."
+}
+{
+ "elevation": {
+  "beta_std": -0.1557443573336639,
+  "ci_low": -0.17338586434117656,
+  "ci_high": -0.13810285032615124,
+  "p": 4.45494459724679e-67
+ },
+ "slope": {
+  "beta_std": 0.5298554315120481,
+  "ci_low": 0.5182354366828487,
+  "ci_high": 0.5414754263412475,
+  "p": 0.0
+ },
+ "aspect_sin": {
+  "beta_std": 0.1490535089211076,
+  "ci_low": 0.136869747494015,
+  "ci_high": 0.1612372703482002,
+  "p": 4.743482792500549e-127
+ },
+ "aspect_cos": {
+  "beta_std": 0.08800349976785574,
+  "ci_low": 0.07631230656349382,
+  "ci_high": 0.09969469297221766,
+  "p": 2.9297772563354805e-49
+ },
+ "dist_terminus": {
+  "beta_std": -0.6285254804979513,
+  "ci_low": -0.6467546185552281,
+  "ci_high": -0.6102963424406745,
+  "p": 0.0
+ },
+ "dist_margin": {
+  "beta_std": -4.805179673154145,
+  "ci_low": -4.858465101250825,
+  "ci_high": -4.751894245057464,
+  "p": 0.0
+ }
+}
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/study_area.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M2_bs_selftrain_area_timeseries.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M2_bs_selftrain_terminus_retreat.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M2_bs_selftrain_yearly_outlines.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M2_bs_selftrain_terminus_zoom.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M2_bs_selftrain_year_of_loss.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M2_bs_selftrain_patterns.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M2_bs_selftrain_hotspots.png
+=== 2026-12-18 23:11:15 change M3_hma_sar
+2026-12-18 23:11:22,281 pyogrio._io INFO Created 5 records
+2026-12-18 23:11:22,287 pyogrio._io INFO Created 1 records
+ year       date  n_scenes  area_km2  sigma_area_km2  dA_cum_km2  sigma_dA_cum_km2  loss_cum_pct  rate_cum_km2_per_yr
+ 2017 2017-09-12         2   101.964           6.078       0.000               NaN         0.000                  NaN
+ 2019 2019-09-07         1   109.841           4.563       7.877             4.520        -7.726                3.966
+ 2021 2021-09-01         3   106.822           6.005       4.858             5.860        -4.765                1.224
+ 2023 2023-09-06         4   104.923           4.567       2.959             4.689        -2.902                0.495
+ 2025 2025-08-21         2    98.167           5.159      -3.797             4.475         3.724               -0.478
+ year  terminus_s_m  retreat_cum_centerline_m  retreat_cum_box_m  sigma_retreat_cum_m
+ 2017       31440.0                      -0.0               -0.0                 14.3
+ 2019       31610.0                    -170.0             -207.3                 14.3
+ 2021       31440.0                      -0.0              -41.4                 14.2
+ 2023       31440.0                      -0.0              -42.2                 14.2
+ 2025       31600.0                    -160.0             -136.8                 14.2
+year-of-loss km2: {-2025: 0.5294, -2023: 0.1208, -2021: 0.034, -2019: 0.8489, 1: 95.5996, 2: 9.6478, 2019: 0.2643, 2021: 0.3157, 2023: 0.9713, 2025: 3.779}
+area summary: {
+ "wls_trend_km2_per_yr": -1.310146334918022,
+ "wls_trend_se_km2_per_yr": 0.630380805067337,
+ "wls_trend_ci95": [
+  -3.316299398926338,
+  0.6960067290902938
+ ],
+ "wls_trend_pct_per_yr_of_mean_area": -1.2556106444320196
+}
+2026-12-18 23:11:23,958 patterns INFO baseline 101.964 km2, lost 5.330 km2, retained 95.600 km2, unstable 1.034 km2
+--- loss by elevation
+      cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+3900-4000             0.1141         0.0033         0.0289           0.5476
+4000-4100             0.6807         0.0372         0.0546           1.0348
+4100-4200             0.7663         0.0273         0.0356           0.6746
+4200-4300             0.8930         0.0142         0.0159           0.3011
+4300-4400             1.4278         0.0293         0.0205           0.3886
+4400-4500             1.8130         0.0746         0.0411           0.7791
+4500-4600             2.3065         0.1059         0.0459           0.8694
+4600-4700             2.9486         0.1258         0.0427           0.8079
+4700-4800             3.4633         0.1180         0.0341           0.6451
+4800-4900             4.8581         0.1820         0.0375           0.7094
+4900-5000             6.8941         0.3323         0.0482           0.9127
+5000-5100             7.0827         0.3488         0.0492           0.9325
+5100-5200             8.2182         0.3289         0.0400           0.7578
+5200-5300             9.1353         0.4167         0.0456           0.8637
+5300-5400            10.4489         0.3958         0.0379           0.7173
+5400-5500            10.6206         0.5032         0.0474           0.8971
+5500-5600            11.2958         0.4857         0.0430           0.8142
+5600-5700             6.6327         0.3894         0.0587           1.1117
+5700-5800             4.4370         0.3255         0.0734           1.3891
+5800-5900             3.1121         0.2486         0.0799           1.5126
+5900-6000             1.6615         0.1963         0.1181           2.2371
+6000-6100             0.9952         0.1740         0.1748           3.3106
+6100-6200             0.5835         0.1408         0.2413           4.5691
+6200-6300             0.2783         0.1394         0.5009           9.4846
+6300-6400             0.1761         0.1012         0.5747          10.8815
+6400-6500             0.0701         0.0697         0.9943          18.8271
+6500-6600             0.0164         0.0164         1.0000          18.9351
+--- loss by slope
+  cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  0-5            24.8575         0.2838         0.0114           0.2162
+ 5-10            34.6423         0.7620         0.0220           0.4165
+10-15            14.9866         0.6074         0.0405           0.7674
+15-20             7.9457         0.4792         0.0603           1.1420
+20-25             5.3734         0.5185         0.0965           1.8271
+25-30             3.7955         0.5242         0.1381           2.6151
+30-40             4.8705         0.7975         0.1637           3.1005
+  >40             4.4584         1.3577         0.3045           5.7662
+--- loss by aspect
+cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  N             4.5658         0.3588         0.0786           1.4880
+ NE             8.3628         0.3484         0.0417           0.7889
+  E            11.6784         0.5430         0.0465           0.8804
+ SE            15.6200         0.7492         0.0480           0.9082
+  S            24.0496         1.5912         0.0662           1.2528
+ SW            19.9423         0.8583         0.0430           0.8150
+  W            10.8760         0.4897         0.0450           0.8526
+ NW             5.8350         0.3917         0.0671           1.2711
+--- loss by terminus_distance
+     cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+   0-250             0.0544         0.0000         0.0000           0.0000
+ 250-500             0.0558         0.0033         0.0591           1.2897
+500-1000             0.1774         0.0018         0.0101           0.2213
+  1-2 km             0.4365         0.0294         0.0674           1.4688
+  2-4 km             1.2003         0.0375         0.0312           0.6813
+  4-8 km             7.6777         0.4554         0.0593           1.2935
+   >8 km            57.3058         2.5407         0.0443           0.9669
+{
+ "n_pixels": 1009299,
+ "n_lost": 53303,
+ "pseudo_r2": 0.40336368253162413,
+ "spatial_block_cv_auc_mean": 0.9335990047124184,
+ "spatial_block_cv_auc_folds": [
+  0.9482966676687471,
+  0.9119496186955024,
+  0.9037465379655802,
+  0.9441590445483028,
+  0.9598431546839595
+ ],
+ "block_m": 1000,
+ "note": "Descriptive model of observed loss between epochs; not a forecast. Pixel-level p-values and CIs ignore spatial autocorrelation (overconfident); use the spatial-block CV AUC for skill. dist_margin is near-tautological (loss occurs at margins); interpret the other terms."
+}
+{
+ "elevation": {
+  "beta_std": -0.24443649856726962,
+  "ci_low": -0.26216132554528193,
+  "ci_high": -0.22671167158925729,
+  "p": 6.719886193908175e-161
+ },
+ "slope": {
+  "beta_std": 0.5569716023170618,
+  "ci_low": 0.5465558278049962,
+  "ci_high": 0.5673873768291273,
+  "p": 0.0
+ },
+ "aspect_sin": {
+  "beta_std": 0.05121658044318198,
+  "ci_low": 0.040380324599164026,
+  "ci_high": 0.06205283628719994,
+  "p": 1.9766796495647608e-20
+ },
+ "aspect_cos": {
+  "beta_std": 0.11979737256929461,
+  "ci_low": 0.10897317068841479,
+  "ci_high": 0.13062157445017442,
+  "p": 2.441645577242404e-104
+ },
+ "dist_terminus": {
+  "beta_std": 0.23656933452329984,
+  "ci_low": 0.22081711115641894,
+  "ci_high": 0.25232155789018074,
+  "p": 1.9564958774950025e-190
+ },
+ "dist_margin": {
+  "beta_std": -4.5102967913489165,
+  "ci_low": -4.555781596684891,
+  "ci_high": -4.464811986012942,
+  "p": 0.0
+ }
+}
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/study_area.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M3_hma_sar_area_timeseries.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M3_hma_sar_terminus_retreat.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M3_hma_sar_yearly_outlines.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M3_hma_sar_terminus_zoom.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M3_hma_sar_year_of_loss.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M3_hma_sar_patterns.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M3_hma_sar_hotspots.png
+=== 2026-12-18 23:11:44 change M1_hma_official_fullwindow
+2026-12-18 23:11:51,079 pyogrio._io INFO Created 5 records
+2026-12-18 23:11:51,084 pyogrio._io INFO Created 1 records
+ year       date  n_scenes  area_km2  sigma_area_km2  dA_cum_km2  sigma_dA_cum_km2  loss_cum_pct  rate_cum_km2_per_yr
+ 2017 2017-09-12         2    92.456           9.822       0.000               NaN         0.000                  NaN
+ 2019 2019-09-17         2    98.790           5.819       6.334             8.603        -6.851                3.145
+ 2021 2021-09-06         5    92.253           8.239      -0.203            10.468         0.220               -0.051
+ 2023 2023-09-11         6    93.701           5.704       1.245             8.675        -1.347                0.208
+ 2025 2025-09-25         5    91.187           5.120      -1.269             8.389         1.373               -0.158
+ year  terminus_s_m  retreat_cum_centerline_m  retreat_cum_box_m  sigma_retreat_cum_m
+ 2017       23040.0                      -0.0               -0.0                 14.3
+ 2019       24330.0                   -1290.0               -0.0                 14.3
+ 2021         200.0                   22840.0               -0.0                 14.2
+ 2023       24330.0                   -1290.0               -0.0                 14.2
+ 2025         230.0                   22810.0               -0.0                 14.2
+year-of-loss km2: {-2025: 1.3554, -2023: 0.911, -2021: 0.0414, -2019: 1.6557, 1: 83.5589, 2: 9.0417, 2019: 0.418, 2021: 0.7632, 2023: 0.7417, 2025: 3.3101}
+area summary: {
+ "wls_trend_km2_per_yr": -1.0174903551150294,
+ "wls_trend_se_km2_per_yr": 0.3251282292306012,
+ "wls_trend_ci95": [
+  -2.0521934869733904,
+  0.01721277674333188
+ ],
+ "wls_trend_pct_per_yr_of_mean_area": -1.0861627796242144
+}
+2026-12-18 23:11:52,708 patterns INFO baseline 92.456 km2, lost 5.233 km2, retained 83.559 km2, unstable 3.664 km2
+--- loss by elevation
+      cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+4200-4300             0.0187         0.0141         0.7540          12.7938
+4300-4400             0.2568         0.0398         0.1550           2.6297
+4400-4500             0.5413         0.1043         0.1927           3.2694
+4500-4600             1.7432         0.2762         0.1584           2.6884
+4600-4700             2.8023         0.5334         0.1903           3.2297
+4700-4800             3.3859         0.1592         0.0470           0.7978
+4800-4900             3.6067         0.1621         0.0449           0.7626
+4900-5000             6.3667         0.1107         0.0174           0.2950
+5000-5100             6.7249         0.3668         0.0545           0.9255
+5100-5200             7.9194         0.3340         0.0422           0.7156
+5200-5300             9.0036         0.3265         0.0363           0.6153
+5300-5400            10.1746         0.3886         0.0382           0.6480
+5400-5500            10.0566         0.3745         0.0372           0.6319
+5500-5600            10.7608         0.4302         0.0400           0.6783
+5600-5700             6.1971         0.4146         0.0669           1.1352
+5700-5800             4.0639         0.3617         0.0890           1.5102
+5800-5900             2.7095         0.2519         0.0930           1.5775
+5900-6000             1.3760         0.2194         0.1594           2.7055
+6000-6100             0.7032         0.1995         0.2837           4.8138
+6100-6200             0.2685         0.1253         0.4667           7.9183
+6200-6300             0.0701         0.0343         0.4893           8.3023
+6300-6400             0.0421         0.0059         0.1401           2.3779
+--- loss by slope
+  cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  0-5            22.8331         0.3435         0.0150           0.2553
+ 5-10            30.6184         0.6762         0.0221           0.3747
+10-15            13.0844         0.5321         0.0407           0.6900
+15-20             7.3060         0.3809         0.0521           0.8846
+20-25             5.0530         0.4719         0.0934           1.5846
+25-30             3.6280         0.5457         0.1504           2.5522
+30-40             4.1615         1.0063         0.2418           4.1030
+  >40             2.1075         1.2764         0.6056          10.2764
+--- loss by aspect
+cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  N             4.1990         0.4729         0.1126           1.9109
+ NE             6.9289         0.2501         0.0361           0.6125
+  E             9.5756         0.3366         0.0352           0.5964
+ SE            13.5099         0.8397         0.0622           1.0546
+  S            20.5879         1.6141         0.0784           1.3303
+ SW            17.9629         0.8306         0.0462           0.7846
+  W            10.4354         0.4798         0.0460           0.7801
+ NW             5.5923         0.4092         0.0732           1.2416
+--- loss by terminus_distance
+     cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+   0-250             0.1083         0.0000         0.0000           0.0000
+ 250-500             0.2780         0.0064         0.0230           0.3906
+500-1000             0.5860         0.0916         0.1563           2.6523
+  1-2 km             1.7312         0.3769         0.2177           3.6940
+  2-4 km             5.2372         0.4851         0.0926           1.5716
+  4-8 km            25.3716         1.5895         0.0626           1.0630
+   >8 km            55.4796         2.6835         0.0484           0.8207
+{
+ "n_pixels": 887919,
+ "n_lost": 52330,
+ "pseudo_r2": 0.3672747178680954,
+ "spatial_block_cv_auc_mean": 0.9065466372040746,
+ "spatial_block_cv_auc_folds": [
+  0.8956253037132924,
+  0.8668252602252526,
+  0.8950706555778898,
+  0.9332821865669851,
+  0.9419297799369528
+ ],
+ "block_m": 1000,
+ "note": "Descriptive model of observed loss between epochs; not a forecast. Pixel-level p-values and CIs ignore spatial autocorrelation (overconfident); use the spatial-block CV AUC for skill. dist_margin is near-tautological (loss occurs at margins); interpret the other terms."
+}
+{
+ "elevation": {
+  "beta_std": -0.5849660561014391,
+  "ci_low": -0.6018181249233985,
+  "ci_high": -0.5681139872794798,
+  "p": 0.0
+ },
+ "slope": {
+  "beta_std": 1.10905213683448,
+  "ci_low": 1.0983413492981386,
+  "ci_high": 1.1197629243708211,
+  "p": 0.0
+ },
+ "aspect_sin": {
+  "beta_std": 0.1429241285835614,
+  "ci_low": 0.13173008921708132,
+  "ci_high": 0.1541181679500415,
+  "p": 3.302487328382113e-138
+ },
+ "aspect_cos": {
+  "beta_std": 0.18447087804268897,
+  "ci_low": 0.17396761025859822,
+  "ci_high": 0.19497414582677972,
+  "p": 1.1333795087692592e-259
+ },
+ "dist_terminus": {
+  "beta_std": 0.0004464290880949879,
+  "ci_low": -0.016868841665608966,
+  "ci_high": 0.017761699841798942,
+  "p": 0.9596980045145104
+ },
+ "dist_margin": {
+  "beta_std": -1.9547195070516956,
+  "ci_low": -1.9794501727192673,
+  "ci_high": -1.929988841384124,
+  "p": 0.0
+ }
+}
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/study_area.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_fullwindow_area_timeseries.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_fullwindow_terminus_retreat.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_fullwindow_yearly_outlines.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_fullwindow_terminus_zoom.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_fullwindow_year_of_loss.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_fullwindow_patterns.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M1_hma_official_fullwindow_hotspots.png
+=== 2026-12-18 23:12:12 change M0_global_fullwindow
+2026-12-18 23:12:19,345 pyogrio._io INFO Created 5 records
+2026-12-18 23:12:19,350 pyogrio._io INFO Created 1 records
+ year       date  n_scenes  area_km2  sigma_area_km2  dA_cum_km2  sigma_dA_cum_km2  loss_cum_pct  rate_cum_km2_per_yr
+ 2017 2017-09-12         2    81.337          13.340       0.000               NaN         0.000                  NaN
+ 2019 2019-09-17         3    90.473          14.333       9.136            16.301       -11.233                4.537
+ 2021 2021-09-26         3    75.986           7.150      -5.350            11.554         6.578               -1.325
+ 2023 2023-09-11         7    82.682           9.642       1.345            12.832        -1.654                0.224
+ 2025 2025-09-25         5    80.080           6.410      -1.256            11.598         1.544               -0.156
+ year  terminus_s_m  retreat_cum_centerline_m  retreat_cum_box_m  sigma_retreat_cum_m
+ 2017       14490.0                      -0.0               -0.0                 14.3
+ 2019       16730.0                   -2240.0               -0.0                 14.3
+ 2021       14410.0                      80.0               -0.0                 14.2
+ 2023       16540.0                   -2050.0               -0.0                 14.2
+ 2025       16220.0                   -1730.0               -0.0                 14.2
+year-of-loss km2: {-2025: 0.908, -2023: 1.819, -2021: 0.025, -2019: 0.7263, 1: 71.0686, 2: 13.6775, 2019: 0.8315, 2021: 1.1814, 2023: 0.3064, 2025: 2.4152}
+area summary: {
+ "wls_trend_km2_per_yr": 0.682077643894715,
+ "wls_trend_se_km2_per_yr": 0.6155855966308101,
+ "wls_trend_ci95": [
+  -1.2769904636888736,
+  2.6411457514783034
+ ],
+ "wls_trend_pct_per_yr_of_mean_area": 0.8306710764694447
+}
+2026-12-18 23:12:21,039 patterns INFO baseline 81.337 km2, lost 4.735 km2, retained 71.069 km2, unstable 5.534 km2
+--- loss by elevation
+      cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+4200-4300             0.0030         0.0030         1.0000          16.0108
+4300-4400             0.0282         0.0282         1.0000          16.0108
+4400-4500             0.0639         0.0639         1.0000          16.0108
+4500-4600             0.1047         0.1047         1.0000          16.0108
+4600-4700             0.5804         0.4320         0.7443          11.9171
+4700-4800             0.9929         0.2330         0.2347           3.7572
+4800-4900             2.6376         0.1142         0.0433           0.6932
+4900-5000             5.4441         0.1069         0.0196           0.3144
+5000-5100             6.3411         0.3454         0.0545           0.8721
+5100-5200             7.1372         0.3065         0.0429           0.6876
+5200-5300             8.2162         0.2397         0.0292           0.4671
+5300-5400             9.8706         0.3403         0.0345           0.5520
+5400-5500             9.8796         0.3241         0.0328           0.5252
+5500-5600            10.5434         0.4530         0.0430           0.6879
+5600-5700             5.9250         0.4298         0.0725           1.1614
+5700-5800             3.7970         0.3912         0.1030           1.6496
+5800-5900             2.5108         0.2572         0.1024           1.6401
+5900-6000             1.0691         0.2188         0.2047           3.2767
+6000-6100             0.4644         0.1864         0.4014           6.4264
+6100-6200             0.1515         0.1138         0.7512          12.0266
+6200-6300             0.0424         0.0424         1.0000          16.0108
+--- loss by slope
+  cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  0-5            20.6590         0.2038         0.0099           0.1579
+ 5-10            25.6915         0.7060         0.0275           0.4400
+10-15            10.5974         0.5141         0.0485           0.7767
+15-20             6.2893         0.3848         0.0612           0.9796
+20-25             4.6131         0.4877         0.1057           1.6927
+25-30             3.2809         0.5215         0.1590           2.5449
+30-40             3.3139         0.9334         0.2817           4.5096
+  >40             1.3580         0.9832         0.7240          11.5919
+--- loss by aspect
+cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+  N             3.5687         0.4343         0.1217           1.9485
+ NE             4.7664         0.2418         0.0507           0.8122
+  E             7.4676         0.2856         0.0382           0.6123
+ SE            11.5259         0.8005         0.0695           1.1120
+  S            17.5464         1.3712         0.0781           1.2512
+ SW            15.8314         0.7185         0.0454           0.7266
+  W             9.9221         0.4872         0.0491           0.7862
+ NW             5.1746         0.3954         0.0764           1.2234
+--- loss by terminus_distance
+     cls  baseline_area_km2  lost_area_km2  loss_fraction  loss_enrichment
+   0-250             0.0821         0.0000         0.0000           0.0000
+ 250-500             0.2091         0.0000         0.0000           0.0000
+500-1000             0.7322         0.0009         0.0012           0.0197
+  1-2 km             2.4511         0.0032         0.0013           0.0209
+  2-4 km            11.6482         0.5583         0.0479           0.7674
+  4-8 km            41.3659         2.7574         0.0667           1.0673
+   >8 km            19.3145         1.4147         0.0732           1.1727
+{
+ "n_pixels": 758031,
+ "n_lost": 47345,
+ "pseudo_r2": 0.4726751460772892,
+ "spatial_block_cv_auc_mean": 0.9440880510443066,
+ "spatial_block_cv_auc_folds": [
+  0.9227543236537837,
+  0.93937500736023,
+  0.9427984294393167,
+  0.9608885641175493,
+  0.9546239306506531
+ ],
+ "block_m": 1000,
+ "note": "Descriptive model of observed loss between epochs; not a forecast. Pixel-level p-values and CIs ignore spatial autocorrelation (overconfident); use the spatial-block CV AUC for skill. dist_margin is near-tautological (loss occurs at margins); interpret the other terms."
+}
+{
+ "elevation": {
+  "beta_std": -0.4713750641255474,
+  "ci_low": -0.4825990244404878,
+  "ci_high": -0.46015110381060703,
+  "p": 0.0
+ },
+ "slope": {
+  "beta_std": 0.8559393349434721,
+  "ci_low": 0.8443320084109257,
+  "ci_high": 0.8675466614760184,
+  "p": 0.0
+ },
+ "aspect_sin": {
+  "beta_std": 0.2370574002933388,
+  "ci_low": 0.22460340618920166,
+  "ci_high": 0.24951139439747594,
+  "p": 1.253117160743125e-304
+ },
+ "aspect_cos": {
+  "beta_std": 0.18278136131777756,
+  "ci_low": 0.1710671150703245,
+  "ci_high": 0.19449560756523063,
+  "p": 2.125099158315148e-205
+ },
+ "dist_terminus": {
+  "beta_std": 0.16876186239545413,
+  "ci_low": 0.15767044259553586,
+  "ci_high": 0.1798532821953724,
+  "p": 2.0323342323499542e-195
+ },
+ "dist_margin": {
+  "beta_std": -4.34656290783121,
+  "ci_low": -4.3956604459674,
+  "ci_high": -4.297465369695019,
+  "p": 0.0
+ }
+}
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/study_area.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_fullwindow_area_timeseries.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_fullwindow_terminus_retreat.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_fullwindow_yearly_outlines.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_fullwindow_terminus_zoom.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_fullwindow_year_of_loss.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_fullwindow_patterns.png
+/Users/sunny/Apsit/GLOF/sites/bara_shigri/outputs/figures/M0_global_fullwindow_hotspots.png
+=== 2026-12-18 23:12:40 validation
+                     model  year  area_km2  iou_vs_rgi7_2002  recall_vs_rgi7_2002  precision_vs_rgi7_2002  upper_zone_iou  upper_zone_recall  mean_boundary_dist_m  invalid_px_in_domain  diff_vs_112.36km2
+                 M0_global  2017    81.337             0.710                0.715                   0.989           0.831              0.840               164.955                     0            -31.023
+                 M0_global  2019    95.812             0.805                0.826                   0.969           0.885              0.913                87.242                     0            -16.548
+                 M0_global  2021    87.934             0.756                0.767                   0.981           0.865              0.881               141.056                     0            -24.426
+                 M0_global  2023    86.846             0.752                0.761                   0.985           0.856              0.868               144.391                     0            -25.514
+                 M0_global  2025    83.366             0.728                0.734                   0.990           0.845              0.854               167.067                     0            -28.994
+           M1_hma_official  2017    92.456             0.803                0.811                   0.987           0.850              0.861               124.394                     0            -19.904
+           M1_hma_official  2019   100.296             0.845                0.867                   0.972           0.876              0.901                88.834                     0            -12.064
+           M1_hma_official  2021    96.224             0.823                0.838                   0.979           0.864              0.881               108.609                     0            -16.136
+           M1_hma_official  2023    95.153             0.820                0.832                   0.983           0.856              0.870               111.057                     0            -17.207
+           M1_hma_official  2025    91.570             0.795                0.804                   0.987           0.853              0.865               115.700                     0            -20.790
+              M1_hma_local  2017    97.142             0.844                0.853                   0.987           0.853              0.865                76.289                     0            -15.218
+              M1_hma_local  2019   106.116             0.876                0.908                   0.962           0.881              0.921                58.623                     0             -6.245
+              M1_hma_local  2021   102.500             0.868                0.888                   0.974           0.877              0.903                62.199                     0             -9.860
+              M1_hma_local  2023   101.080             0.860                0.878                   0.977           0.872              0.895                66.650                     0            -11.280
+              M1_hma_local  2025    96.399             0.835                0.845                   0.986           0.846              0.859                76.110                     0            -15.961
+           M2_bs_selftrain  2017    98.835             0.852                0.864                   0.983           0.874              0.890                76.044                     0            -13.525
+           M2_bs_selftrain  2019   104.471             0.872                0.899                   0.967           0.885              0.916                68.249                     0             -7.889
+           M2_bs_selftrain  2021   101.569             0.863                0.882                   0.976           0.886              0.909                68.883                     0            -10.791
+           M2_bs_selftrain  2023   100.044             0.855                0.871                   0.979           0.877              0.898                73.632                     0            -12.316
+           M2_bs_selftrain  2025    97.320             0.834                0.848                   0.980           0.858              0.877                75.482                     0            -15.040
+                M3_hma_sar  2017   101.964             0.866                0.885                   0.976           0.865              0.889                65.270                     0            -10.396
+                M3_hma_sar  2019   109.841             0.890                0.931                   0.953           0.889              0.938                49.941                     0             -2.519
+                M3_hma_sar  2021   106.822             0.883                0.915                   0.963           0.884              0.923                54.997                     0             -5.538
+                M3_hma_sar  2023   104.923             0.881                0.906                   0.970           0.885              0.914                55.621                     0             -7.437
+                M3_hma_sar  2025    98.167             0.852                0.862                   0.987           0.855              0.866                65.775                     0            -14.193
+        M1_sarsubset_nosar  2017   100.767             0.869                0.882                   0.984           0.868              0.883                61.470                     0            -11.593
+        M1_sarsubset_nosar  2019   109.566             0.898                0.934                   0.959           0.900              0.943                43.742                     0             -2.794
+        M1_sarsubset_nosar  2021   105.965             0.883                0.911                   0.966           0.884              0.917                57.036                     0             -6.395
+        M1_sarsubset_nosar  2023   103.793             0.877                0.899                   0.973           0.879              0.905                58.027                     0             -8.567
+        M1_sarsubset_nosar  2025   100.009             0.856                0.871                   0.980           0.856              0.875                65.804                     0            -12.351
+      M1_sarsubset_optonly  2017    80.136             0.673                0.689                   0.967           0.809              0.836               188.136                     0            -32.224
+      M1_sarsubset_optonly  2019    83.492             0.707                0.722                   0.972           0.843              0.867               176.774                     0            -28.868
+      M1_sarsubset_optonly  2021    80.274             0.691                0.701                   0.981           0.828              0.843               185.336                     0            -32.085
+      M1_sarsubset_optonly  2023    78.566             0.681                0.688                   0.985           0.817              0.829               191.792                     0            -33.793
+      M1_sarsubset_optonly  2025    75.203             0.658                0.662                   0.990           0.787              0.795               203.183                     0            -37.157
+M1_hma_official_fullwindow  2017    92.456             0.803                0.811                   0.987           0.850              0.861               124.394                     0            -19.904
+M1_hma_official_fullwindow  2019    98.790             0.838                0.856                   0.975           0.870              0.892               105.069                     0            -13.570
+M1_hma_official_fullwindow  2021    92.253             0.797                0.807                   0.984           0.845              0.858               112.217                     0            -20.107
+M1_hma_official_fullwindow  2023    93.701             0.811                0.821                   0.985           0.846              0.857               116.607                     0            -18.659
+M1_hma_official_fullwindow  2025    91.187             0.793                0.801                   0.988           0.827              0.837               111.027                     0            -21.173
+{
+ "M0_global": {
+  "years": [
+   2017,
+   2019,
+   2021,
+   2023,
+   2025
+  ],
+  "consecutive_iou": [
+   0.8291339867256454,
+   0.8998885375673893,
+   0.9347726940635226,
+   0.9150982457087823
+  ],
+  "mean_consecutive_iou": 0.8947233660163348,
+  "unstable_frac_of_ever_glacier": 0.1324143155246834,
+  "unstable_area_km2": 12.9703,
+  "significant_area_gains": 0,
+  "significant_terminus_advances": 2
+ },
+ "M1_hma_official": {
+  "years": [
+   2017,
+   2019,
+   2021,
+   2023,
+   2025
+  ],
+  "consecutive_iou": [
+   0.9036274751864105,
+   0.9371813575695443,
+   0.9378261111701778,
+   0.9116030414000187
+  ],
+  "mean_consecutive_iou": 0.9225594963315378,
+  "unstable_frac_of_ever_glacier": 0.09005859748097739,
+  "unstable_area_km2": 9.2875,
+  "significant_area_gains": 0,
+  "significant_terminus_advances": 1
+ },
+ "M1_hma_local": {
+  "years": [
+   2017,
+   2019,
+   2021,
+   2023,
+   2025
+  ],
+  "consecutive_iou": [
+   0.9029105762452265,
+   0.9472217788567893,
+   0.9437833523179174,
+   0.9262279411477821
+  ],
+  "mean_consecutive_iou": 0.9300359121419288,
+  "unstable_frac_of_ever_glacier": 0.0875623167189261,
+  "unstable_area_km2": 9.4863,
+  "significant_area_gains": 0,
+  "significant_terminus_advances": 1
+ },
+ "M2_bs_selftrain": {
+  "years": [
+   2017,
+   2019,
+   2021,
+   2023,
+   2025
+  ],
+  "consecutive_iou": [
+   0.9173290982976552,
+   0.9493633161488456,
+   0.9472441842271488,
+   0.9242153025986611
+  ],
+  "mean_consecutive_iou": 0.9345379753180776,
+  "unstable_frac_of_ever_glacier": 0.07497319707510189,
+  "unstable_area_km2": 8.0979,
+  "significant_area_gains": 0,
+  "significant_terminus_advances": 1
+ },
+ "M3_hma_sar": {
+  "years": [
+   2017,
+   2019,
+   2021,
+   2023,
+   2025
+  ],
+  "consecutive_iou": [
+   0.9114603638726446,
+   0.94810003434702,
+   0.9456152102462605,
+   0.9143349722119583
+  ],
+  "mean_consecutive_iou": 0.9298776451694708,
+  "unstable_frac_of_ever_glacier": 0.08605593751895446,
+  "unstable_area_km2": 9.6478,
+  "significant_area_gains": 0,
+  "significant_terminus_advances": 2
+ },
+ "M1_sarsubset_nosar": {
+  "years": [
+   2017,
+   2019,
+   2021,
+   2023,
+   2025
+  ],
+  "consecutive_iou": [
+   0.9049374766222251,
+   0.9438868646055052,
+   0.9501060781575683,
+   0.925758955906476
+  ],
+  "mean_consecutive_iou": 0.9311723438229436
+ },
+ "M1_sarsubset_optonly": {
+  "years": [
+   2017,
+   2019,
+   2021,
+   2023,
+   2025
+  ],
+  "consecutive_iou": [
+   0.8856324991587574,
+   0.9285514090229283,
+   0.9264966822598232,
+   0.8950430598894787
+  ],
+  "mean_consecutive_iou": 0.9089309125827469
+ },
+ "M1_hma_official_fullwindow": {
+  "years": [
+   2017,
+   2019,
+   2021,
+   2023,
+   2025
+  ],
+  "consecutive_iou": [
+   0.9111243018643931,
+   0.9103441241702882,
+   0.9153003072441854,
+   0.9140803178675214
+  ],
+  "mean_consecutive_iou": 0.912712262786597,
+  "unstable_frac_of_ever_glacier": 0.08882080137842827,
+  "unstable_area_km2": 9.0417,
+  "significant_area_gains": 0,
+  "significant_terminus_advances": 2
+ }
+}
+   period  median_centerline_m  min_centerline_m  max_centerline_m  median_box_m  min_box_m  max_box_m  median_box_m_per_yr  all_models_retreat_box
+2017-2019              -2070.0           -5050.0            -170.0           0.0     -666.5        0.0                  0.0                   False
+2019-2021                 20.0               0.0            1800.0           0.0      -32.3      165.9                  0.0                   False
+2021-2023                  0.0            -130.0              60.0           0.0       -0.8      168.7                  0.0                   False
+2023-2025                400.0            -160.0            4960.0         -94.6     -850.9        0.0                -48.4                   False
+2021-2025                270.0            -160.0            5020.0           0.0     -850.9        2.8                  0.0                   False
+2019-2025               1300.0               0.0            5040.0           0.0     -850.9       70.5                  0.0                   False
+2017-2025               -160.0           -2260.0              10.0        -136.8     -850.9        0.0                -17.2                   False
+      M0_global  M1_hma_official  M1_hma_local  M2_bs_selftrain  M3_hma_sar  median_km2  range_km2  M2_bs_selftrain_sigma_km2
+year                                                                                                                         
+2017      81.34            92.46         97.14            98.83      101.96       97.14      20.63                       5.07
+2019      95.81           100.30        106.12           104.47      109.84      104.47      14.03                       4.50
+2021      87.93            96.22        102.50           101.57      106.82      101.57      18.89                       7.14
+2023      86.85            95.15        101.08           100.04      104.92      100.04      18.08                       4.25
+2025      83.37            91.57         96.40            97.32       98.17       96.40      14.80                       4.22
+{
+ "M0_global": [
+  -1.9599050504540938,
+  [
+   -3.177297813522305,
+   -0.7425122873858825
+  ]
+ ],
+ "M1_hma_official": [
+  -1.3178348969347602,
+  [
+   -2.235399336146239,
+   -0.4002704577232814
+  ]
+ ],
+ "M1_hma_local": [
+  -1.0156056434870737,
+  [
+   -2.903899785919574,
+   0.8726884989454262
+  ]
+ ],
+ "M2_bs_selftrain": [
+  -0.6754532846978861,
+  [
+   -2.0187602310586583,
+   0.6678536616628862
+  ]
+ ],
+ "M3_hma_sar": [
+  -1.310146334918022,
+  [
+   -3.316299398926338,
+   0.6960067290902938
+  ]
+ ]
+}
+=== 2026-12-18 23:13:35 demo
+NOT RUN: M3_hma_sar 2022
+crop 2673 2106 zoom 750 750
+=== 2026-12-18 23:14:12 done

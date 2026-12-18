@@ -1,0 +1,77 @@
+{
+  "year": 2017,
+  "window": [
+    "08-15",
+    "09-15"
+  ],
+  "quantity": "sigma0 ~ gamma0_T*cos(inc), linear",
+  "band_order": [
+    "ascending",
+    "descending"
+  ],
+  "scenes": [
+    {
+      "id": "S1A_IW_GRDH_1SDV_20170909T125606_20170909T125631_018299_01EC6F_rtc",
+      "date": "2017-09-09",
+      "orbit_state": "ascending",
+      "relative_orbit": 27,
+      "incidence_mean_deg": 45.71013641357422,
+      "incidence_from_annotation": true,
+      "valid_frac": 0.6409723021690097
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20170905T005108_20170905T005133_018233_01EA6F_rtc",
+      "date": "2017-09-05",
+      "orbit_state": "descending",
+      "relative_orbit": 136,
+      "incidence_mean_deg": 36.84905242919922,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20170904T124756_20170904T124821_018226_01EA3C_rtc",
+      "date": "2017-09-04",
+      "orbit_state": "ascending",
+      "relative_orbit": 129,
+      "incidence_mean_deg": 35.19596862792969,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20170828T125606_20170828T125631_018124_01E70E_rtc",
+      "date": "2017-08-28",
+      "orbit_state": "ascending",
+      "relative_orbit": 27,
+      "incidence_mean_deg": 45.712364196777344,
+      "incidence_from_annotation": true,
+      "valid_frac": 0.6392494489001453
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20170824T005107_20170824T005132_018058_01E522_rtc",
+      "date": "2017-08-24",
+      "orbit_state": "descending",
+      "relative_orbit": 136,
+      "incidence_mean_deg": 36.84716033935547,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20170823T124756_20170823T124821_018051_01E4F2_rtc",
+      "date": "2017-08-23",
+      "orbit_state": "ascending",
+      "relative_orbit": 129,
+      "incidence_mean_deg": 35.19682312011719,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20170816T125605_20170816T125630_017949_01E1C3_rtc",
+      "date": "2017-08-16",
+      "orbit_state": "ascending",
+      "relative_orbit": 27,
+      "incidence_mean_deg": 45.71278381347656,
+      "incidence_from_annotation": true,
+      "valid_frac": 0.6365986799186462
+    }
+  ]
+}

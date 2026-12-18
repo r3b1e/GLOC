@@ -1,0 +1,20 @@
+{
+  "wls_trend_km2_per_yr": -1.0156056434870737,
+  "wls_trend_se_km2_per_yr": 0.5933467406181934,
+  "wls_trend_ci95": [
+    -2.903899785919574,
+    0.8726884989454262
+  ],
+  "wls_trend_pct_per_yr_of_mean_area": -1.0090733065299216,
+  "high_confidence_period": {
+    "years": [
+      2019,
+      2025
+    ],
+    "dA_km2": -9.716399999999993,
+    "sigma_dA_km2": 2.6207313397217957,
+    "rate_km2_per_yr": -1.6320690289921767,
+    "loss_pct": 9.156438032144214,
+    "significant_2sigma": true
+  }
+}

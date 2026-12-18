@@ -1,0 +1,53 @@
+{
+  "n_pixels": 887919,
+  "n_lost": 52330,
+  "coefficients": {
+    "elevation": {
+      "beta_std": -0.5849660561014391,
+      "ci_low": -0.6018181249233985,
+      "ci_high": -0.5681139872794798,
+      "p": 0.0
+    },
+    "slope": {
+      "beta_std": 1.10905213683448,
+      "ci_low": 1.0983413492981386,
+      "ci_high": 1.1197629243708211,
+      "p": 0.0
+    },
+    "aspect_sin": {
+      "beta_std": 0.1429241285835614,
+      "ci_low": 0.13173008921708132,
+      "ci_high": 0.1541181679500415,
+      "p": 3.302487328382113e-138
+    },
+    "aspect_cos": {
+      "beta_std": 0.18447087804268897,
+      "ci_low": 0.17396761025859822,
+      "ci_high": 0.19497414582677972,
+      "p": 1.1333795087692592e-259
+    },
+    "dist_terminus": {
+      "beta_std": 0.0004464290880949879,
+      "ci_low": -0.016868841665608966,
+      "ci_high": 0.017761699841798942,
+      "p": 0.9596980045145104
+    },
+    "dist_margin": {
+      "beta_std": -1.9547195070516956,
+      "ci_low": -1.9794501727192673,
+      "ci_high": -1.929988841384124,
+      "p": 0.0
+    }
+  },
+  "pseudo_r2": 0.3672747178680954,
+  "spatial_block_cv_auc_mean": 0.9065466372040746,
+  "spatial_block_cv_auc_folds": [
+    0.8956253037132924,
+    0.8668252602252526,
+    0.8950706555778898,
+    0.9332821865669851,
+    0.9419297799369528
+  ],
+  "block_m": 1000,
+  "note": "Descriptive model of observed loss between epochs; not a forecast. Pixel-level p-values and CIs ignore spatial autocorrelation (overconfident); use the spatial-block CV AUC for skill. dist_margin is near-tautological (loss occurs at margins); interpret the other terms."
+}

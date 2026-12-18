@@ -1,0 +1,9 @@
+{
+  "wls_trend_km2_per_yr": 0.682077643894715,
+  "wls_trend_se_km2_per_yr": 0.6155855966308101,
+  "wls_trend_ci95": [
+    -1.2769904636888736,
+    2.6411457514783034
+  ],
+  "wls_trend_pct_per_yr_of_mean_area": 0.8306710764694447
+}

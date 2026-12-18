@@ -1,0 +1,86 @@
+{
+  "model": "M0_global",
+  "weights": "models/pretrained/glavitu_global_weights.h5",
+  "year": 2021,
+  "mode": "multi-date ensemble",
+  "scene": {
+    "date": "2021-09-26",
+    "dates": [
+      "2021-08-17",
+      "2021-09-01",
+      "2021-09-06",
+      "2021-09-26",
+      "2021-10-01"
+    ],
+    "l1c_products": [
+      "S2A_MSIL1C_20210817T052651_N0500_R105_T43SGR_20230215T204501.SAFE",
+      "S2B_MSIL1C_20210901T052639_N0301_R105_T43SGR_20210901T073649.SAFE",
+      "S2A_MSIL1C_20210906T052651_N0301_R105_T43SGR_20210906T074550.SAFE",
+      "S2A_MSIL1C_20210926T052651_N0500_R105_T43SGR_20230114T142434.SAFE",
+      "S2B_MSIL1C_20211001T052649_N0301_R105_T43SGR_20211001T073925.SAFE"
+    ],
+    "window": [
+      "08-15",
+      "10-15"
+    ]
+  },
+  "area_km2": 75.9864,
+  "topology": {
+    "is_valid": true,
+    "n_parts": 14,
+    "n_holes": 7,
+    "raster_area_km2": 75.9864,
+    "vector_area_km2": 75.9864,
+    "raster_vector_area_diff_pct": 0.0
+  },
+  "inference_seconds": 517.1,
+  "ensemble": {
+    "n_scenes": 3,
+    "scenes_used": [
+      "2021-09-01",
+      "2021-09-26",
+      "2021-10-01"
+    ],
+    "outlier_scenes": [
+      "2021-08-17",
+      "2021-09-06"
+    ],
+    "outlier_tolerance_km2": 7.231678020000006,
+    "all_scene_areas_km2": {
+      "2021-08-17": 91.3282,
+      "2021-09-01": 75.736,
+      "2021-09-06": 87.1054,
+      "2021-09-26": 77.3619,
+      "2021-10-01": 77.0977
+    },
+    "scene_areas_km2": {
+      "2021-09-01": 72.8384,
+      "2021-09-26": 76.5909,
+      "2021-10-01": 76.0157
+    },
+    "area_std_km2": 0.852791520000014,
+    "area_sd_plain_km2": 2.021028887307985,
+    "area_range_km2": 3.752500000000012,
+    "invalid_frac_domain": 0.009358985695818226,
+    "gap_filled_km2_domain": 0.0,
+    "unobserved_km2_domain": 2.2226,
+    "single_obs_km2_domain": 27.0572,
+    "mean_valid_obs_domain": 2.312912503210756
+  },
+  "mean_confidence_in_domain": 0.11059609055519104,
+  "frac_uncertain_in_domain": 0.9906410143041817,
+  "agreement_vs_rgi7_2002": {
+    "iou": 0.6618705987778891,
+    "f1": 0.7965368654630719,
+    "precision": 0.9875622479812177,
+    "recall": 0.6674342383207702,
+    "area_pred_km2": 75.9864,
+    "area_ref_km2": 112.4325,
+    "area_error_km2": -36.4461,
+    "rel_area_error": -0.32415982923087183,
+    "boundary_f1": 0.2505846694883112,
+    "mean_boundary_dist_m": 203.82873924390555,
+    "p95_boundary_dist_m": 881.1157658486267,
+    "hausdorff_m": 4935.271015861236
+  }
+}

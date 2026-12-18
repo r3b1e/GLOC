@@ -1,0 +1,95 @@
+{
+  "year": 2025,
+  "window": [
+    "08-15",
+    "09-15"
+  ],
+  "quantity": "sigma0 ~ gamma0_T*cos(inc), linear",
+  "band_order": [
+    "ascending",
+    "descending"
+  ],
+  "scenes": [
+    {
+      "id": "S1A_IW_GRDH_1SDV_20250915T125629_20250915T125654_060999_0799A3_rtc",
+      "date": "2025-09-15",
+      "orbit_state": "ascending",
+      "relative_orbit": 27,
+      "incidence_mean_deg": 45.99886703491211,
+      "incidence_from_annotation": true,
+      "valid_frac": 0.567490678204587
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20250911T005133_20250911T005158_060933_0796F5_rtc",
+      "date": "2025-09-11",
+      "orbit_state": "descending",
+      "relative_orbit": 136,
+      "incidence_mean_deg": 36.842472076416016,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20250910T124820_20250910T124845_060926_0796B4_rtc",
+      "date": "2025-09-10",
+      "orbit_state": "ascending",
+      "relative_orbit": 129,
+      "incidence_mean_deg": 35.21965408325195,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20250903T125629_20250903T125654_060824_07929E_rtc",
+      "date": "2025-09-03",
+      "orbit_state": "ascending",
+      "relative_orbit": 27,
+      "incidence_mean_deg": 45.99563980102539,
+      "incidence_from_annotation": true,
+      "valid_frac": 0.5713494431439767
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20250830T005133_20250830T005158_060758_078FF8_rtc",
+      "date": "2025-08-30",
+      "orbit_state": "descending",
+      "relative_orbit": 136,
+      "incidence_mean_deg": 36.84941101074219,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20250829T124819_20250829T124844_060751_078FBB_rtc",
+      "date": "2025-08-29",
+      "orbit_state": "ascending",
+      "relative_orbit": 129,
+      "incidence_mean_deg": 35.21560287475586,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20250822T125629_20250822T125654_060649_078BB6_rtc",
+      "date": "2025-08-22",
+      "orbit_state": "ascending",
+      "relative_orbit": 27,
+      "incidence_mean_deg": 45.99383544921875,
+      "incidence_from_annotation": true,
+      "valid_frac": 0.5733363873006128
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20250818T005132_20250818T005157_060583_078917_rtc",
+      "date": "2025-08-18",
+      "orbit_state": "descending",
+      "relative_orbit": 136,
+      "incidence_mean_deg": 36.84492874145508,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20250817T124819_20250817T124844_060576_0788D7_rtc",
+      "date": "2025-08-17",
+      "orbit_state": "ascending",
+      "relative_orbit": 129,
+      "incidence_mean_deg": 35.21546936035156,
+      "incidence_from_annotation": true,
+      "valid_frac": 1.0
+    }
+  ]
+}

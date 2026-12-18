@@ -1,0 +1,72 @@
+{
+  "model": "M0_global",
+  "weights": "models/pretrained/glavitu_global_weights.h5",
+  "year": 2017,
+  "mode": "multi-date ensemble",
+  "scene": {
+    "date": "2017-09-12",
+    "dates": [
+      "2017-08-23",
+      "2017-09-12"
+    ],
+    "l1c_products": [
+      "S2B_MSIL1C_20170823T052639_N0205_R105_T43SGR_20170823T053051.SAFE",
+      "S2B_MSIL1C_20170912T052639_N0500_R105_T43SGR_20230928T035844.SAFE"
+    ],
+    "window": [
+      "08-15",
+      "10-15"
+    ]
+  },
+  "area_km2": 81.3366,
+  "topology": {
+    "is_valid": true,
+    "n_parts": 8,
+    "n_holes": 12,
+    "raster_area_km2": 81.3366,
+    "vector_area_km2": 81.3366,
+    "raster_vector_area_diff_pct": 0.0
+  },
+  "inference_seconds": 497.6,
+  "ensemble": {
+    "n_scenes": 2,
+    "scenes_used": [
+      "2017-08-23",
+      "2017-09-12"
+    ],
+    "outlier_scenes": [],
+    "outlier_tolerance_km2": 35.483214059999995,
+    "all_scene_areas_km2": {
+      "2017-08-23": 88.4065,
+      "2017-09-12": 72.4511
+    },
+    "scene_areas_km2": {
+      "2017-08-23": 88.4065,
+      "2017-09-12": 72.4511
+    },
+    "area_std_km2": 11.282171536543839,
+    "area_sd_plain_km2": 11.282171536543839,
+    "area_range_km2": 15.955399999999997,
+    "invalid_frac_domain": 0.03381757852140995,
+    "gap_filled_km2_domain": 0.0,
+    "unobserved_km2_domain": 8.0311,
+    "single_obs_km2_domain": 59.5851,
+    "mean_valid_obs_domain": 1.6814622520348825
+  },
+  "mean_confidence_in_domain": 0.13764408230781555,
+  "frac_uncertain_in_domain": 0.96618242147859,
+  "agreement_vs_rgi7_2002": {
+    "iou": 0.7096252782554453,
+    "f1": 0.8301530016911881,
+    "precision": 0.9888414317785598,
+    "recall": 0.7153536566384275,
+    "area_pred_km2": 81.3366,
+    "area_ref_km2": 112.4325,
+    "area_error_km2": -31.0959,
+    "rel_area_error": -0.27657394436662,
+    "boundary_f1": 0.30268906213639285,
+    "mean_boundary_dist_m": 164.9546628475024,
+    "p95_boundary_dist_m": 816.9944622971877,
+    "hausdorff_m": 4471.207890492233
+  }
+}

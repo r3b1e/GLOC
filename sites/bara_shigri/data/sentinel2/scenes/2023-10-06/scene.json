@@ -1,0 +1,21 @@
+{
+  "date": "2023-10-06",
+  "l2a_id": "S2A_MSIL2A_20231006T052701_R105_T43SGR_20241101T122003",
+  "l1c_product": "S2A_MSIL1C_20231006T052701_N0509_R105_T43SGR_20231006T071838.SAFE",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12"
+  ],
+  "units": "TOA reflectance",
+  "sun_elevation": 50.526150578689,
+  "domain_cloud_frac": NaN,
+  "offglacier_snow_frac": 0.3973266800212714,
+  "window": "08-15..10-15",
+  "quantification": 10000.0,
+  "offset": -1000.0,
+  "processing_baseline": "05.09"
+}
