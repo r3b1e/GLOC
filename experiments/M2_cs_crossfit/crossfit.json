@@ -1,0 +1,15 @@
+{
+  "even_model": "M2_cs_selftrain",
+  "odd_model": "M2_cs_oddtrain",
+  "source_by_year": {
+    "2017": "M2_cs_selftrain",
+    "2018": "M2_cs_oddtrain",
+    "2019": "M2_cs_selftrain",
+    "2020": "M2_cs_oddtrain",
+    "2021": "M2_cs_selftrain",
+    "2022": "M2_cs_oddtrain",
+    "2023": "M2_cs_selftrain",
+    "2024": "M2_cs_oddtrain",
+    "2025": "M2_cs_selftrain"
+  }
+}
