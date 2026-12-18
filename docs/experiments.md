@@ -86,3 +86,33 @@ even-year scenes. Every analysis epoch (2017, 2019, 2021, 2023, 2025) is tempora
 12. **Process interruptions** at the user's request (2026-09-30, 10-02, 10-03). All stages resume
     from per-scene caches, per-tile files and per-epoch checkpoints, so no result depends on an
     interrupted run.
+13. **Even-year runs for the demo (2026-10-11).** M0, M1-official, M2 and M3 ensembles were run on
+    2018/2020/2022/2024 for display in `demo/` only. These years are M2's training years, so they
+    are not independent and are excluded from all change statistics. While doing this, the empty
+    2024-08-31 extraction was found (see `docs/datasets.md`); empty scenes are now dropped from
+    ensembles. Odd-year results are unchanged (no empty scenes). M3 2022: NOT RUN (no descending
+    Sentinel-1 pass).
+14. **Multi-site refactor and fixes (2026-12-17).** All site paths now follow `GEOAI_SITE`
+    (`src/common.py`; Chhota Shigri layout unchanged). Verified: Chhota Shigri `change.py` re-run gives
+    byte-identical area/terminus tables, and the demo data are identical. Fixes found on the way:
+    * `change`, `patterns`, `plots` and `site_validation` took every year folder present, so after the
+      even-year demo runs (incident 13) a re-run would have mixed M2 training years into the change
+      statistics. They now use the config's analysis years (or a model's `years.json`). The published
+      statistics (written 2026-10-03, before incident 13) were not affected.
+    * Model weights are resolved by exact name first (`<model>_weights.h5`), so a model whose name
+      extends another (e.g. `M2_cs_oddtrain`) can never be picked up by prefix.
+    * Invalid RGI polygons are repaired with `make_valid` before the neighbour union (a Bara Shigri
+      neighbour broke it). The Chhota Shigri domain is unchanged (47.914 km², zero difference).
+    * WFS downloads are atomic; empty scenes are skipped in pseudo-labels; `train_with_retry.sh`
+      waits for any other training run, so two trainings never share the Metal GPU.
+15. **Cross-fitting (item 2) and Bara Shigri started (2026-12-17).** See `docs/methodology.md`
+    section 11 and `run_site.sh`. Results are added to `docs/results.md` when the runs finish.
+16. **Bara Shigri complete (2026-12-18, `docs/results.md` section 9).** `./run_site.sh bara_shigri`
+    ran end to end (23.4 h on the M4, 2026-12-17 23:48 → 12-18 23:14, CPU inference: ~3.5 min per scene on the 3036 × 2472 grid;
+    gap filling maps all 22 analysis-year scenes per model). The terminus detector was found to be
+    unstable on the debris-covered tongue (stalls at a mask break at s = 24.3 km, or jumps to detached
+    patches beyond the tongue). Terminus retreat is therefore not reported for this site
+    (`site.terminus_reliable: false`). The demo hides terminus distances for such sites and centres
+    its close-ups on the median terminus position. Chhota Shigri is unchanged (demo data identical
+    apart from the two new keys and the shared benchmark list). M3 2022 NOT RUN (no Sentinel-1
+    descending pass). Bara Shigri cross-fit NOT RUN.

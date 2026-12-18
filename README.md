@@ -1,8 +1,9 @@
-# Himalayan Glacier GeoAI — Chhota Shigri
+# Himalayan Glacier GeoAI — Chhota Shigri and Bara Shigri
 
 **Automated multi-temporal glacier delineation, retreat detection and spatial pattern analysis of
 Chhota Shigri Glacier (Himachal Pradesh, India) using GeoAI, Sentinel-2, Copernicus DEM,
-Sentinel-1 and deep learning (GlaViTU).**
+Sentinel-1 and deep learning (GlaViTU).** The same code and parameters are then applied to a second,
+much larger, debris-covered glacier, **Bara Shigri** ([results](#16b-second-glacier-bara-shigri)).
 
 No glacier boundary, tie point or centerline in this project was drawn by hand. Every outline is
 produced by a model from satellite data, and every number below comes from files in
@@ -14,14 +15,23 @@ produced by a model from satellite data, and every number below comes from files
 ## Interactive demo
 
 Open **`demo/index.html`** in any browser (double-click; no server needed). It shows the real
-Sentinel-2 images of every analysis year with the automated boundaries:
+Sentinel-2 images of all nine years 2017–2025 with the automated boundaries:
 * a year player with layer toggles (AI boundary, AI confidence, all years, 2002 RGI, terminus),
-* snout close-ups,
+* snout close-ups for every year,
 * a 2021 vs 2025 before/after slider,
 * the model comparison with benchmark accuracy,
 * year-of-loss and hotspot maps.
 
-Rebuild it from the pipeline outputs with `python -m src.visualization.demo_assets`. An offline
+Odd years are the held-out analysis epochs. Even years (2018/2020/2022/2024, dashed buttons) were
+M2's pseudo-label training years: they are shown for continuity only and never enter the change
+statistics, year-of-loss or hotspot maps.
+
+The buttons at the top switch between **Chhota Shigri** and **Bara Shigri** (`demo/index.html#bara-shigri`,
+or open `demo/bara_shigri/index.html`). For Bara Shigri the page shows yearly areas and explains why no
+terminus distances are given (see [16b](#16b-second-glacier-bara-shigri)).
+
+Rebuild it from the pipeline outputs with `python -m src.visualization.demo_assets` (add
+`GEOAI_SITE=bara_shigri` for the second glacier). An offline
 animation for slides is at `outputs/figures/demo_retreat_2017_2025.gif`. Fonts come from Google
 Fonts when online; offline the page falls back to system fonts.
 
@@ -49,6 +59,29 @@ open demo/index.html        # results demo works immediately, no data needed
 
 Do not commit large rasters, `.hdf5` files or weights. The `.gitignore` already excludes them,
 and GitHub rejects files over 100 MB.
+
+## Other glaciers (multi-site)
+
+The same procedure runs on any glacier with a config file. The site is chosen with the
+`GEOAI_SITE` environment variable (default `chhota_shigri`):
+
+```bash
+./run_site.sh bara_shigri                  # configs/bara_shigri.yaml -> sites/bara_shigri/{data,experiments,outputs}
+open demo/bara_shigri/index.html           # opens demo/index.html#bara-shigri (same page, that glacier's data)
+GEOAI_SITE=bara_shigri ./.env/bin/python -m src.change_detection.change --model M2_bs_selftrain   # any single step
+```
+
+* Chhota Shigri keeps the original top-level layout (`data/`, `experiments/`, `outputs/`). Every
+  other site lives under `sites/<name>/` with the same layout.
+* Shared across sites: the HMA benchmark, all pretrained and trained weights (`models/`), the
+  calibrations and the benchmark evaluations. Only the site-adapted M2 is retrained per glacier
+  (`site.m2_model` in the config), on that glacier's own even-year pseudo-labels.
+* To add a glacier, copy `configs/bara_shigri.yaml` and change `site` (RGI 6/7 and GLIMS ids,
+  display name, M2 name, published areas) and `inventories.bbox_lonlat` (must contain the glacier,
+  the 2.5 km ROI buffer and its neighbours).
+* `./run_crossfit.sh <site> <M2 prefix>` builds the cross-fitted 2017–2025 annual series (see
+  `docs/methodology.md`, section 11).
+* Bara Shigri results: [section 16b](#16b-second-glacier-bara-shigri) and `docs/results.md`, section 9.
 
 ## 1. Abstract
 
@@ -271,6 +304,73 @@ dominated by the weak 2017/2019 epochs.
 ![M2 patterns](outputs/figures/M2_cs_selftrain_patterns.png)
 ![M2 hotspots](outputs/figures/M2_cs_selftrain_hotspots.png)
 
+## 16b. Second glacier: Bara Shigri
+
+Same code, same parameters, same models; only the glacier and the site-adapted model
+(`M2_bs_selftrain`, trained on Bara Shigri's own even-year pseudo-labels) change. Bara Shigri
+(RGI7: 112.4 km² in 2002) is about seven times larger than Chhota Shigri, and its ~30 km trunk is
+largely covered by rock debris. Full write-up: [`docs/results.md`](docs/results.md), section 9.
+Outputs: `sites/bara_shigri/outputs/`.
+
+**Benchmark.** M2_bs_selftrain keeps HMA test IoU **0.780** (+0.102 vs M0 [0.066, 0.149]), so
+adapting to Bara Shigri does not degrade it elsewhere.
+
+**Debris-covered tongue.** The global model misses almost the whole lower glacier; site adaptation
+recovers most of it.
+
+| 2017, below 4800 m (16.8 km² in the 2002 outline) | Missed |
+|---|---|
+| M0 global | 14.8 km² |
+| **M2_bs** | **5.0 km²** |
+
+![Bara Shigri debris tongue, M0 vs M2](sites/bara_shigri/outputs/figures/debris_M0_vs_M2_2017.png)
+
+**DEM input, on a real debris-covered glacier** (equal-budget ablation models, same training data):
+optical only maps 75–84 km², optical + DEM 100–110 km², **+20.6 to +26.1 km² every year**.
+Agreement with the 2002 outline rises from IoU 0.66–0.71 to 0.86–0.90.
+
+**Area** (km², 15 Aug–15 Sep multi-date ensembles; M2 ± total σ).
+
+| Year | 2017 | 2019 | 2021 | 2023 | 2025 |
+|---|---|---|---|---|---|
+| M0 | 81.3 | 95.8 | 87.9 | 86.8 | 83.4 |
+| M1 | 92.5 | 100.3 | 96.2 | 95.2 | 91.6 |
+| **M2_bs** | **98.8 ± 5.1** | **104.5 ± 4.5** | **101.6 ± 7.1** | **100.0 ± 4.2** | **97.3 ± 4.2** |
+| M3 (+SAR) | 102.0 | 109.8 | 106.8 | 104.9 | 98.2 |
+| cross-model range | 20.6 | 14.0 | 18.9 | 18.1 | 14.8 |
+
+* M2 trend **−0.68 km² a⁻¹ [−2.02, +0.67]: not significant.** Only M0 and M1 give significant
+  declines, and they are the models that miss the most debris ice, so their trend mixes real change
+  with debris detection. **No significant area change is claimed.**
+* The cross-model range (14–21 km²) is far larger than on Chhota Shigri (≈ 1–2 km²): on a
+  debris-covered glacier the choice of model matters more than the year.
+* Agreement with the 2002 outline (not contemporaneous): M2 IoU 0.83–0.87, precision 0.97–0.98,
+  mean boundary distance 68–76 m.
+
+![Bara Shigri M2 area](sites/bara_shigri/outputs/figures/M2_bs_selftrain_area_timeseries.png)
+![Bara Shigri M2 outlines](sites/bara_shigri/outputs/figures/M2_bs_selftrain_yearly_outlines.png)
+
+**Terminus: not reported.** The automatic terminus (first > 100 m mask gap along the flow line)
+is unstable on this tongue: it stalls at a mask break at 24.3 km in 2017 and 2025, and larger
+tolerances jump to detached patches beyond the tongue. Checked along the flow line, the main tongue
+ends at 29.2–29.4 km in all nine years, so no snout change larger than about 100 m can be measured
+with this method. The `*_terminus.csv` files are kept but must not be read as retreat
+(`site.terminus_reliable: false`).
+
+**Loss pattern (M2, descriptive).** Persistent loss is concentrated on steep slopes (> 40°: 6.1×
+the glacier average), at 4300–4600 m on the lower tongue (3–6.6×) and 1–2 km behind the terminus
+(5.9×). Unstable (flickering) pixels: 8.1 km², which is large compared with the persistent loss.
+
+**NOT RUN:** M3 2022 (no Sentinel-1 descending pass); the cross-fitted series for Bara Shigri.
+
+| Question | Chhota Shigri | Bara Shigri |
+|---|---|---|
+| Automatic delineation | Yes (inventory IoU 0.84) | Yes (inventory IoU 0.83–0.87) |
+| Site adaptation helps | Partly (no forgetting, better inventory agreement) | Yes, on debris (+16.8 km² of the 2002 outline vs M0) |
+| DEM helps | +0.149 IoU (benchmark) | +20–26 km² of debris ice |
+| Significant area change 2017–2025 | No | No |
+| Terminus retreat 2021–2025 | 70–160 m, all models | Not measurable with this method |
+
 ## 17. Ablation studies
 
 | Experiment | Comparison | Result (held-out tiles) |
@@ -308,7 +408,10 @@ dominated by the weak 2017/2019 epochs.
    consistency.
 9. **M2's gain on HMA** also reflects extra HMA replay training. It shows no forgetting, but it
    is not proof of site benefit.
-10. **Hardware.** Apple Metal instability forced CPU inference and resumable training. Calibration
+10. **Bara Shigri (second glacier).** The debris-covered tongue makes area depend strongly on the
+    model (14–21 km² range), and the flow-line terminus detector is unreliable there, so terminus
+    retreat is not reported for that glacier.
+11. **Hardware.** Apple Metal instability forced CPU inference and resumable training. Calibration
     for M0/M1-local/M2/M3 used 10 val tiles (M1-official used 20).
 
 ## 19. Future work
@@ -321,6 +424,8 @@ dominated by the weak 2017/2019 epochs.
 * An expert-traced validation subset (outside the core pipeline) to quantify site accuracy.
 * The official RGI7 centerlines (Earthdata).
 * Iterative self-training rounds.
+* A terminus method for debris-covered tongues (connected-trunk or flow-line-buffer based), so
+  retreat can also be measured on glaciers like Bara Shigri.
 
 ## 20. Reproducibility instructions
 

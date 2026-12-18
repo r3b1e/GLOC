@@ -155,3 +155,17 @@ All residuals are ≤ 1.6 m. The per-year maximum residual enters the terminus e
 * **Susceptibility:** logistic regression on standardised elevation, slope, aspect sin/cos,
   distance to terminus and distance to margin. Validated with 5-fold spatial-block CV (1 km
   blocks); coefficients with 95 % CI. It is descriptive only, not a forecast.
+
+## 11. Cross-fitted annual series (`run_crossfit.sh`, `src/change_detection/crossfit.py`)
+
+M2 is trained on even-year pseudo-labels, so only the odd years are held out for it. To use all nine
+years 2017–2025 without leakage, a twin `M2_<site>_oddtrain` is trained with the identical recipe
+(same teacher M1-official, same calibrated label rule, same HMA replay, same budget and seed) on
+odd-year pseudo-labels, and maps the even years. The cross-fitted series `M2_<site>_crossfit` takes
+odd years from M2 and even years from the twin, so every epoch is mapped by a model that never saw
+it. Its `years.json` declares the nine epochs for the change, pattern and plotting steps; each year
+is calibrated with the calibrator of the model that mapped it.
+
+Caveat: two models alternate between consecutive years, so part of a year-to-year difference can be
+a model difference rather than a glacier change. The odd-only M2 series stays the primary result;
+the cross-fitted series is a denser-in-time consistency check.

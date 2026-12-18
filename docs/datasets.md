@@ -56,6 +56,16 @@ product can replace it.
   Chhota Shigri (e.g. 2019-09-17: SCL 11 % vs s2cloudless 2.3 % over the domain).
 * Scene IDs, dates, radiometric offsets and per-candidate statistics are written to
   `data/sentinel2/selection_<year>.csv` and `data/sentinel2/<year>/scene.json`.
+* **Known bad extraction:** `scenes/2024-08-31/optical_toa.tif` is entirely NaN (an empty L1C
+  read; s2cloudless therefore scored it 0 % cloud). It contributed 0 labelled pixels to the M2
+  pseudo-labels. `src.inference.ensemble` now drops scenes without any clear domain pixel and
+  `maps.clearest_scene` skips empty stacks. No odd (analysis) year contains an empty scene.
+
+## Sentinel-1 (M3 only)
+
+Planetary Computer `sentinel-1-rtc`, VV, ascending + descending median composites per year
+(`data/sentinel1/<year>/scenes.json`). **2022 has no descending acquisition** over the ROI in the
+window (Sentinel-1B failed in Dec 2021), so no 2022 composite exists and M3 2022 is NOT RUN.
 
 ## DEM
 
