@@ -26,12 +26,12 @@ import scipy.ndimage as ndi
 from rasterio.features import rasterize
 from skimage.registration import phase_cross_correlation
 
-from src.common import ROOT, Grid, get_logger, load_config, read_raster
+from src.common import ROOT, Grid, get_logger, load_config, read_raster, SITE_DATA, SITE_EXP, SITE_OUT
 from src.inference.ensemble import in_window, scene_cloud_mask
 from src.postprocessing.mask import reference_masks
 
 log = get_logger("coreg")
-S2 = ROOT / "data" / "sentinel2"
+S2 = SITE_DATA / "sentinel2"
 
 
 def grad(img):
@@ -91,7 +91,7 @@ def apply_corrections(df, grid, cfg):
         df.loc[i, "residual_px"] = float(np.hypot(*res))
         df.loc[i, "residual_m"] = float(np.hypot(*res) * grid.res)
         df.loc[i, "corrected"] = True
-        for cache in (ROOT / "experiments").glob(f"*/scene_probs/{r.scene}.tif"):
+        for cache in (SITE_EXP).glob(f"*/scene_probs/{r.scene}.tif"):
             cache.unlink()
         log.info("corrected %s by (%.2f, %.2f) px; residual %.2f px", r.scene, *shift, df.loc[i, "residual_px"])
     return df
@@ -99,10 +99,10 @@ def apply_corrections(df, grid, cfg):
 
 def main(apply_threshold_px=0.25, apply=False):
     cfg = load_config()
-    grid = Grid.load(ROOT / "data" / "inventories" / "grid.json")
+    grid = Grid.load(SITE_DATA / "inventories" / "grid.json")
     domain, _, _ = reference_masks(grid)
-    slope = read_raster(ROOT / "data" / "dem" / "slope.tif")
-    allg = gpd.read_file(ROOT / "data" / "inventories" / "rgi7_bbox.geojson").to_crs(grid.crs)
+    slope = read_raster(SITE_DATA / "dem" / "slope.tif")
+    allg = gpd.read_file(SITE_DATA / "inventories" / "rgi7_bbox.geojson").to_crs(grid.crs)
     G = rasterize(allg.geometry.buffer(150), out_shape=(grid.height, grid.width), transform=grid.transform).astype(bool)
     terrain = ~ndi.binary_dilation(domain, iterations=30) & ~G & (slope < 35)
     global STABLE
@@ -133,13 +133,13 @@ def main(apply_threshold_px=0.25, apply=False):
     df["residual_m"] = df.shift_m
     if apply and df.needs_correction.any():
         df = apply_corrections(df, grid, cfg)
-    out = ROOT / "outputs" / "statistics" / "coregistration.csv"
+    out = SITE_OUT / "statistics" / "coregistration.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False)
     # per-year registration uncertainty used for terminus error budgets: max shift of the year's scenes
     per_year = df.groupby("year").agg(residual_m=("residual_m", "max"), max_shift_before_m=("shift_m", "max"), mean_shift_m=("shift_m", "mean"),
                                       n_scenes=("scene", "count"), any_needs_correction=("needs_correction", "any"))
-    per_year.to_csv(ROOT / "outputs" / "statistics" / "coregistration_by_year.csv")
+    per_year.to_csv(SITE_OUT / "statistics" / "coregistration_by_year.csv")
     print(per_year.round(2).to_string())
     return df
 

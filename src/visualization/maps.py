@@ -10,10 +10,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.common import ROOT, Grid, read_raster
+from src.common import ROOT, Grid, read_raster, SITE_DATA, SITE_EXP, SITE_OUT, SITE_GPKG
 
-FIG = ROOT / "outputs" / "figures"
-INV = ROOT / "data" / "inventories"
+FIG = SITE_OUT / "figures"
+INV = SITE_DATA / "inventories"
 
 
 def clearest_scene(year):
@@ -23,16 +23,16 @@ def clearest_scene(year):
     from src.inference.ensemble import in_window
     cfg = load_config()
     win = cfg["ensemble"].get("window_core", cfg["ensemble"]["window"])
-    d = pd.read_csv(ROOT / "data" / "sentinel2" / f"ensemble_{year}.csv")
+    d = pd.read_csv(SITE_DATA / "sentinel2" / f"ensemble_{year}.csv")
     d = d[d.kept & d.date.apply(lambda x: in_window(x, win))].sort_values("s2cloudless_cloud")
     for date in d.date:  # skip empty extractions (all-NaN stack scores 0 % cloud, e.g. 2024-08-31)
-        if np.isfinite(read_raster(ROOT / "data" / "sentinel2" / "scenes" / date / "optical_toa.tif")[0]).any():
+        if np.isfinite(read_raster(SITE_DATA / "sentinel2" / "scenes" / date / "optical_toa.tif")[0]).any():
             return date
     raise ValueError(f"no usable scene for {year}")
 
 
 def rgb(year, bands=(2, 1, 0), stretch=(1, 99)):
-    opt = read_raster(ROOT / "data" / "sentinel2" / "scenes" / clearest_scene(year) / "optical_toa.tif")
+    opt = read_raster(SITE_DATA / "sentinel2" / "scenes" / clearest_scene(year) / "optical_toa.tif")
     img = np.moveaxis(opt[list(bands)], 0, -1)
     lo, hi = np.nanpercentile(img, stretch)
     return np.clip((img - lo) / (hi - lo), 0, 1)
@@ -49,7 +49,7 @@ def plot_outline(ax, gdf, **kw):
 
 def qc_figure(year, models, out=None):
     grid = Grid.load(INV / "grid.json")
-    rgi = gpd.read_file(INV / "chhota_shigri.gpkg", layer="rgi7")
+    rgi = gpd.read_file(SITE_GPKG, layer="rgi7")
     ext = extent(grid)
     n = 2 + len(models)
     fig, axes = plt.subplots(1, n, figsize=(5.2 * n, 5.4), constrained_layout=True)
@@ -60,7 +60,7 @@ def qc_figure(year, models, out=None):
     axes[1].set_title("False colour SWIR1/NIR/G")
     colors = ["cyan", "magenta", "orange", "lime", "red"]
     for ax, m, c in zip(axes[2:], models, colors):
-        exp = ROOT / "experiments" / m / str(year)
+        exp = SITE_EXP / m / str(year)
         p = read_raster(exp / "prob_glacier.tif")
         im = ax.imshow(p, extent=ext, cmap="Blues", vmin=0, vmax=1)
         plot_outline(ax, gpd.read_file(exp / "outline.gpkg"), color="red", lw=0.8)

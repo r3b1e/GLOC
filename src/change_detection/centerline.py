@@ -22,16 +22,16 @@ from rasterio.features import rasterize
 from shapely.geometry import LineString, Point
 from skimage.graph import MCP_Geometric
 
-from src.common import ROOT, Grid, get_logger, read_raster
+from src.common import ROOT, Grid, get_logger, read_raster, SITE_DATA, SITE_GPKG
 
 log = get_logger("centerline")
-INV = ROOT / "data" / "inventories"
+INV = SITE_DATA / "inventories"
 
 
 def build_centerline(grid: Grid, extra_mask=None):
-    gpkg = INV / "chhota_shigri.gpkg"
+    gpkg = SITE_GPKG
     rgi = gpd.read_file(gpkg, layer="rgi7")
-    elev = read_raster(ROOT / "data" / "dem" / "elevation.tif")
+    elev = read_raster(SITE_DATA / "dem" / "elevation.tif")
     G = rasterize(rgi.geometry, out_shape=(grid.height, grid.width), transform=grid.transform).astype(bool)
     if extra_mask is not None:
         G |= extra_mask
@@ -81,6 +81,6 @@ def build_centerline(grid: Grid, extra_mask=None):
 
 def load_centerline(grid: Grid):
     try:
-        return gpd.read_file(INV / "chhota_shigri.gpkg", layer="centerline").geometry.iloc[0]
+        return gpd.read_file(SITE_GPKG, layer="centerline").geometry.iloc[0]
     except Exception:
         return build_centerline(grid)

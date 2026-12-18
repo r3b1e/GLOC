@@ -1,0 +1,95 @@
+# Study-site configuration for Bara Shigri Glacier (Lahaul, Himachal Pradesh, India).
+# Same procedure and parameters as configs/chhota_shigri.yaml; only the glacier, the inventory search
+# box and the site-adapted model name differ. Run any step with GEOAI_SITE=bara_shigri.
+# Every processing step reads its parameters from here; nothing is hard-coded per year.
+
+site:
+  name: bara_shigri
+  rgi6_id: RGI60-14.15447
+  rgi7_id: RGI2000-v7.0-G-14-32495
+  glims_ids: [G077695E32166N, G077683E32169N]   # RGI6 and RGI7 GLIMS ids for the same glacier
+  display_name: Bara Shigri
+  m2_model: M2_bs_selftrain      # site-adapted (pseudo-label self-training) model of this site
+  published_areas:               # inventory values only; literature areas not yet verified -> not listed
+    - {source: "RGI 7.0 (GLIMS G077683E32169N, anlys 863557)", area_km2: 112.36, epoch: "2002-08-02", note: "inventory outline"}
+    - {source: "RGI 6.0 (RGI60-14.15447)", area_km2: 112.36, epoch: "2002-08-02", note: "same source outline as RGI 7.0"}
+  # RGI7: 112.4 km2, 2002-08-02, terminus 32.274N 77.585E, extent lon 77.545-77.813, lat 32.094-32.274
+  # The automatic terminus (first >100 m mask gap along the flow line) is unstable on this debris-covered
+  # tongue: it stalls at a ~310 m mask break at s=24.3 km (2017, 2025) and larger gap tolerances jump to
+  # detached patches at s=30.5-31.0 km. With gaps bridged, the main tongue ends at s=29.2-29.4 km in all
+  # 9 years (docs/results.md section 9.4). Terminus retreat is therefore NOT reported for this site.
+  terminus_reliable: false
+  terminus_note: >-
+    The automatic terminus detector is not reliable on Bara Shigri's debris-covered tongue: it stops
+    early at a tributary junction in some years and jumps to detached debris patches in others. Checked
+    along the flow line, the main tongue ends at about the same place in all nine years, so no snout
+    retreat larger than about 100 m can be measured with this method. Terminus distances are not shown.
+
+grid:
+  crs: EPSG:32643          # UTM 43N, native CRS of Sentinel-2 tile 43SGR
+  resolution: 10           # metres; S2 20 m bands (B11, B12) are resampled to 10 m
+  roi_buffer_m: 2500       # buffer around the RGI7 outline that defines the raster ROI
+  domain_buffer_m: 1000    # buffer around RGI7 outline in which glacier pixels are counted
+
+inventories:
+  wfs: https://www.glims.org/geoserver/ows
+  bbox_lonlat: [77.45, 32.00, 77.95, 32.37]   # glacier + 2.5 km ROI buffer + neighbours
+
+sentinel2:
+  stac: https://planetarycomputer.microsoft.com/api/stac/v1
+  l2a_collection: sentinel-2-l2a     # used for scene discovery and SCL-based ROI screening only
+  l1c_bucket: https://storage.googleapis.com/gcp-public-data-sentinel-2   # TOA source (model domain)
+  mgrs_tile: 43SGR
+  years: [2017, 2019, 2021, 2023, 2025]
+  window: ["09-01", "10-15"]         # end of ablation season
+  window_fallback: ["08-15", "10-31"]
+  bands: [B02, B03, B04, B08, B11, B12]
+  max_roi_cloud_frac: 0.02           # max cloud + shadow fraction over the glacier domain
+  max_roi_nodata_frac: 0.0
+  s2cloudless_threshold: 0.4         # s2cloudless default probability threshold
+  cloud_dilation_px: 0          # s2cloudless mask already includes 2 px (40 m) dilation
+
+ensemble:
+  # Option A: multi-date ensemble per year. Surface-condition variability (snow dusting vs exposed
+  # debris on margins) changes single-scene area by ~1 km2 (2023-09-11 vs 2025-08-21), so every
+  # usable scene is mapped and combined per pixel.
+  window: ["08-15", "10-15"]        # scene discovery window (same for every year)
+  # Primary ensemble window. Revised after diagnostics (docs/methodology.md, 2026-10-01): scenes after
+  # mid-September (autumn snowfall, low sun) map 1.5-4.6 km2 too little glacier in 2019-2023; scenes
+  # 15 Aug-15 Sep agree within ~0.7 km2. The full window is kept as a sensitivity run ("_fullwindow").
+  window_core: ["08-15", "09-15"]
+  max_scl_cloud_prescreen: 0.6      # cheap SCL prescreen (SCL over-flags bright ice as cloud)
+  max_cloud: 0.5                    # s2cloudless cloud fraction over the domain
+  max_offglacier_snow: 0.45         # exclude fresh-snowfall scenes
+  min_valid_obs: 1                  # per-pixel min clear core-window obs (was 2: forced cloudy pixels of
+                                    # 2-scene years to non-glacier, -0.7 km2 bias in 2017); 0-obs -> same-year gap fill
+  combine: median
+  outlier_k: 3.0                    # reject scenes with |A - median| > max(k * 1.4826 MAD, floor)
+  outlier_floor_km2: 0.5
+
+dem:
+  collection: cop-dem-glo-30
+  resampling: bilinear
+
+model:
+  repo: third_party/glavitu
+  patch_size: 384
+  batch_size: 4
+  weights:
+    M0_global: models/pretrained/glavitu_global_weights.h5
+    M1_hma_official: models/pretrained/glavitu_finetuning_HMA_weights.h5
+    M1_hma_regional_official: models/pretrained/glavitu_regional_HMA_weights.h5
+
+postprocessing:
+  prob_threshold: 0.5
+  median_smoothing: 3
+  min_object_px: 100        # 0.01 km2 at 10 m
+  min_hole_px: 50
+
+pseudo_labels:
+  confident_glacier: 0.95
+  confident_background: 0.05
+  min_temporal_agreement: 3   # training years whose median P must agree
+  scene_agreement: 0.6        # fraction of clear scenes that must be confident
+
+seed: 42

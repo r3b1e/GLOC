@@ -27,14 +27,14 @@ import geopandas as gpd
 import numpy as np
 from s2cloudless import S2PixelCloudDetector
 
-from src.common import ROOT, Grid, get_logger, load_config, read_raster, write_raster
+from src.common import ROOT, Grid, get_logger, load_config, read_raster, write_raster, SITE_DATA, SITE_EXP, SITE_OUT
 from src.inference import glavitu
 from src.inference.run import ndsi_baseline, resolve_weights
 from src.postprocessing.mask import clean_mask, polygonise, reference_masks
 from src.validation.metrics import binary_metrics
 
 log = get_logger("ensemble")
-S2 = ROOT / "data" / "sentinel2"
+S2 = SITE_DATA / "sentinel2"
 
 
 def scene_cloud_mask(sdir, grid, cfg):
@@ -77,10 +77,10 @@ def run(model_key, years, model=None, window=None, tag=""):
     """window: restrict ensemble scenes to MM-DD range (default: config ensemble.window_core).
     tag: suffix of the experiment folder (e.g. '_fullwindow' for the sensitivity run)."""
     cfg = load_config()
-    grid = Grid.load(ROOT / "data" / "inventories" / "grid.json")
+    grid = Grid.load(SITE_DATA / "inventories" / "grid.json")
     domain, rgi_mask, core = reference_masks(grid)
-    elev = read_raster(ROOT / "data" / "dem" / "elevation.tif")
-    slope = read_raster(ROOT / "data" / "dem" / "slope.tif")
+    elev = read_raster(SITE_DATA / "dem" / "elevation.tif")
+    slope = read_raster(SITE_DATA / "dem" / "slope.tif")
     weights = resolve_weights(cfg, model_key)
     from src.validation.benchmark_eval import model_features
     features = model_features(model_key)
@@ -99,9 +99,9 @@ def run(model_key, years, model=None, window=None, tag=""):
         t = time.time()
         sar = None
         if "co_pol_sar" in features:
-            sar = glavitu.normalise_sar(read_raster(ROOT / "data" / "sentinel1" / str(year) / "co_pol_sar.tif"))
+            sar = glavitu.normalise_sar(read_raster(SITE_DATA / "sentinel1" / str(year) / "co_pol_sar.tif"))
         P_all = scene_probs(model, dates, grid, cfg, elev, slope, sar=sar,
-                            cache_dir=ROOT / "experiments" / model_key / "scene_probs")
+                            cache_dir=SITE_EXP / model_key / "scene_probs")
         # drop scenes without a single clear pixel in the domain (e.g. an empty L1C extraction,
         # 2024-08-31); they carry no information and would only shrink the between-scene spread
         has_data = np.array([np.isfinite(p[domain]).any() for p in P_all])
@@ -126,7 +126,7 @@ def run(model_key, years, model=None, window=None, tag=""):
             filled = np.zeros(med.shape, bool)
             if invalid.any() and extra:
                 Pe = scene_probs(model, extra, grid, cfg, elev, slope, sar=sar,
-                                 cache_dir=ROOT / "experiments" / model_key / "scene_probs")
+                                 cache_dir=SITE_EXP / model_key / "scene_probs")
                 with np.errstate(all="ignore"):
                     me = np.nanmedian(Pe, 0)
                 filled = invalid & np.isfinite(me)
@@ -159,7 +159,7 @@ def run(model_key, years, model=None, window=None, tag=""):
         prob2 = np.stack([1 - med, med], -1)
         conf = glavitu.shannon_confidence(prob2)
 
-        out = ROOT / "experiments" / f"{model_key}{tag}" / str(year)
+        out = SITE_EXP / f"{model_key}{tag}" / str(year)
         out.mkdir(parents=True, exist_ok=True)
         write_raster(out / "prob_glacier.tif", med, grid, "float32")
         write_raster(out / "prob_iqr.tif", np.nan_to_num(iqr), grid, "float32")
@@ -195,7 +195,7 @@ def run(model_key, years, model=None, window=None, tag=""):
         )
         (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
         for sub, f in (("masks", "mask.tif"), ("polygons", "outline.gpkg"), ("confidence", "confidence.tif")):
-            dst = ROOT / "outputs" / sub / f"{model_key}{tag}_{year}_{f}"
+            dst = SITE_OUT / sub / f"{model_key}{tag}_{year}_{f}"
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(out / f, dst)
         log.info("%s %d: %d scenes (outliers %s), median-mask area %.3f km2, scene areas %s (robust sd %s)", model_key, year, len(dates_used), outliers,

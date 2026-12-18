@@ -30,19 +30,24 @@ import pandas as pd
 from shapely.geometry import Point
 
 from src.change_detection.centerline import load_centerline
-from src.common import ROOT, Grid, get_logger, load_config, read_raster, write_raster
+from src.common import ROOT, Grid, analysis_years, get_logger, load_config, read_raster, write_raster, SITE_DATA, SITE_EXP, SITE_OUT, SITE_GPKG
 from src.postprocessing.mask import clean_mask, polygonise, reference_masks
 
 log = get_logger("change")
-STATS = ROOT / "outputs" / "statistics"
+STATS = SITE_OUT / "statistics"
 
 
 def load_series(model):
-    exp = ROOT / "experiments" / model
-    years = sorted(int(p.name) for p in exp.iterdir() if p.is_dir() and p.name.isdigit() and (p / "mask.tif").exists())
+    exp = SITE_EXP / model
+    # analysis epochs only (config sentinel2.years): other year folders, e.g. the even M2 training
+    # years run for the demo, must never enter the change statistics
+    analysis = set(analysis_years(model))
+    years = sorted(int(p.name) for p in exp.iterdir() if p.is_dir() and p.name.isdigit() and int(p.name) in analysis
+                   and (p / "mask.tif").exists())
     masks = {y: read_raster(exp / str(y) / "mask.tif").astype(bool) for y in years}
     probs = {y: read_raster(exp / str(y) / "prob_glacier.tif") for y in years}
     summ = {y: json.loads((exp / str(y) / "summary.json").read_text()) for y in years}
+    load_series.src_model = {y: summ[y].get("model", model) for y in years}   # model that mapped each year
     dates = {y: summ[y]["scene"]["date"] for y in years}
     # surface-condition (between-scene) area spread from the multi-date ensemble, if available
     surface_sd = {y: (summ[y].get("ensemble") or {}).get("area_std_km2") or 0.0 for y in years}
@@ -71,9 +76,10 @@ def load_calibrator(model):
 
 def area_table(model, years, masks, probs, dates, grid, cfg):
     domain, _, core = reference_masks(grid)
-    iso, cal_name = load_calibrator(model)
     rows = []
     for y in years:
+        # calibrator of the model that mapped this year (differs per year only in the cross-fitted series)
+        iso, cal_name = load_calibrator(getattr(load_series, "src_model", {}).get(y, model))
         geom, _ = polygonise(masks[y], grid)
         A = masks[y].sum() * grid.res ** 2 / 1e6
         sig_buf = geom.length * 0.5 * grid.res / 1e6
@@ -172,7 +178,7 @@ def box_method(line, masks, grid, length_m=2000):
     from shapely.ops import substring
     L = line.length
     seg = substring(line, max(L - length_m, 0), L)
-    rgi = gpd.read_file(ROOT / "data" / "inventories" / "chhota_shigri.gpkg", layer="rgi7").geometry.iloc[0]
+    rgi = gpd.read_file(SITE_GPKG, layer="rgi7").geometry.iloc[0]
     reach = seg.buffer(1500, cap_style=2).intersection(rgi)
     tongue_width = reach.area / seg.length
     width_m = max(0.5 * tongue_width, 4 * grid.res)
@@ -211,10 +217,10 @@ def terminus_table(model, years, masks, dates, grid):
     df["sigma_retreat_cum_m"] = np.sqrt(df.sigma_terminus_m ** 2 + df.sigma_terminus_m.iloc[0] ** 2)
     df["box_width_m"] = box_method.width_m
     df.to_csv(STATS / f"{model}_terminus.csv", index=False)
-    gpd.GeoDataFrame(pts, crs=grid.crs).to_file(ROOT / "outputs" / "polygons" / f"{model}_terminus_points.gpkg")
+    gpd.GeoDataFrame(pts, crs=grid.crs).to_file(SITE_OUT / "polygons" / f"{model}_terminus_points.gpkg")
     df["box_width_m"] = box_method.width_m
     gpd.GeoDataFrame(dict(name=["tongue_box"], width_m=[box_method.width_m]), geometry=[box], crs=grid.crs).to_file(
-        ROOT / "outputs" / "polygons" / f"{model}_terminus_box.gpkg")
+        SITE_OUT / "polygons" / f"{model}_terminus_box.gpkg")
     return df
 
 
@@ -230,7 +236,7 @@ def year_of_loss(model, years, masks, grid):
         out[gained & (out == 0)] = -y
     unstable = (out == 0) & stack.any(0)
     out[unstable] = 2
-    write_raster(ROOT / "outputs" / "change_maps" / f"{model}_year_of_loss.tif", out, grid, "int16")
+    write_raster(SITE_OUT / "change_maps" / f"{model}_year_of_loss.tif", out, grid, "int16")
     vals, counts = np.unique(out, return_counts=True)
     summary = {int(v): float(c * grid.res ** 2 / 1e6) for v, c in zip(vals, counts) if v != 0}
     (STATS / f"{model}_year_of_loss_km2.json").write_text(json.dumps(summary, indent=2))
@@ -243,7 +249,7 @@ def main():
     a = ap.parse_args()
     cfg = load_config()
     STATS.mkdir(parents=True, exist_ok=True)
-    grid = Grid.load(ROOT / "data" / "inventories" / "grid.json")
+    grid = Grid.load(SITE_DATA / "inventories" / "grid.json")
     years, masks, probs, dates = load_series(a.model)
     at = area_table(a.model, years, masks, probs, dates, grid, cfg)
     tt = terminus_table(a.model, years, masks, dates, grid)

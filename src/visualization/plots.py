@@ -16,13 +16,13 @@ import numpy as np
 import pandas as pd
 from matplotlib.colors import BoundaryNorm, ListedColormap
 
-from src.common import ROOT, Grid, read_raster
+from src.common import ROOT, Grid, analysis_years, load_config, read_raster, SITE_DATA, SITE_EXP, SITE_OUT, SITE_GPKG
 from src.visualization.maps import extent, rgb
 
-FIG = ROOT / "outputs" / "figures"
-STATS = ROOT / "outputs" / "statistics"
-CM = ROOT / "outputs" / "change_maps"
-INV = ROOT / "data" / "inventories"
+FIG = SITE_OUT / "figures"
+STATS = SITE_OUT / "statistics"
+CM = SITE_OUT / "change_maps"
+INV = SITE_DATA / "inventories"
 
 
 def save(fig, name):
@@ -33,7 +33,7 @@ def save(fig, name):
 
 
 def zoom_bounds(grid, pad=600):
-    rgi = gpd.read_file(INV / "chhota_shigri.gpkg", layer="rgi7")
+    rgi = gpd.read_file(SITE_GPKG, layer="rgi7")
     b = rgi.total_bounds
     return b[0] - pad, b[2] + pad, b[1] - pad, b[3] + pad
 
@@ -66,15 +66,15 @@ def terminus_plot(model):
 
 def outlines_map(model):
     grid = Grid.load(INV / "grid.json")
-    exp = ROOT / "experiments" / model
-    years = sorted(int(p.name) for p in exp.iterdir() if p.name.isdigit())
+    exp = SITE_EXP / model
+    years = sorted(int(p.name) for p in exp.iterdir() if p.name.isdigit() and int(p.name) in analysis_years(model))
     fig, ax = plt.subplots(figsize=(8, 8))
     ax.imshow(rgb(years[-1]), extent=extent(grid))
     cmap = plt.get_cmap("plasma", len(years))
     for i, y in enumerate(years):
         gpd.read_file(exp / str(y) / "outline.gpkg").boundary.plot(ax=ax, color=cmap(i), lw=1.0, label=str(y))
-    gpd.read_file(INV / "chhota_shigri.gpkg", layer="centerline").plot(ax=ax, color="white", lw=0.8, ls=":")
-    tp = ROOT / "outputs" / "polygons" / f"{model}_terminus_points.gpkg"
+    gpd.read_file(SITE_GPKG, layer="centerline").plot(ax=ax, color="white", lw=0.8, ls=":")
+    tp = SITE_OUT / "polygons" / f"{model}_terminus_points.gpkg"
     if tp.exists():
         t = gpd.read_file(tp)
         ax.scatter(t.geometry.x, t.geometry.y, c=[cmap(years.index(y)) for y in t.year], s=25, edgecolor="k", zorder=5)
@@ -88,12 +88,12 @@ def outlines_map(model):
 
 def terminus_zoom(model):
     grid = Grid.load(INV / "grid.json")
-    exp = ROOT / "experiments" / model
-    years = sorted(int(p.name) for p in exp.iterdir() if p.name.isdigit())
-    t = gpd.read_file(ROOT / "outputs" / "polygons" / f"{model}_terminus_points.gpkg")
+    exp = SITE_EXP / model
+    years = sorted(int(p.name) for p in exp.iterdir() if p.name.isdigit() and int(p.name) in analysis_years(model))
+    t = gpd.read_file(SITE_OUT / "polygons" / f"{model}_terminus_points.gpkg")
     cx, cy = t.geometry.x.mean(), t.geometry.y.mean()
     fig, axes = plt.subplots(1, len(years), figsize=(3.2 * len(years), 3.6))
-    cl = gpd.read_file(INV / "chhota_shigri.gpkg", layer="centerline")
+    cl = gpd.read_file(SITE_GPKG, layer="centerline")
     for ax, y in zip(np.atleast_1d(axes), years):
         ax.imshow(rgb(y), extent=extent(grid))
         gpd.read_file(exp / str(y) / "outline.gpkg").boundary.plot(ax=ax, color="cyan", lw=1)
@@ -116,7 +116,7 @@ def year_of_loss_map(model):
         idx[yol == c] = i
     gain = yol < 0
     fig, ax = plt.subplots(figsize=(8, 8))
-    ax.imshow(read_raster(ROOT / "data" / "dem" / "hillshade.tif"), cmap="gray", extent=extent(grid))
+    ax.imshow(read_raster(SITE_DATA / "dem" / "hillshade.tif"), cmap="gray", extent=extent(grid))
     ax.imshow(idx, cmap=ListedColormap(colors), norm=BoundaryNorm(np.arange(len(codes) + 1) - 0.5, len(codes)),
               extent=extent(grid), interpolation="nearest")
     if gain.any():
@@ -157,7 +157,7 @@ def hotspot_maps(model):
     p = read_raster(CM / f"{model}_susceptibility.tif")
     fig, ax = plt.subplots(1, 2, figsize=(14, 7))
     for a in ax:
-        a.imshow(read_raster(ROOT / "data" / "dem" / "hillshade.tif"), cmap="gray", extent=extent(grid))
+        a.imshow(read_raster(SITE_DATA / "dem" / "hillshade.tif"), cmap="gray", extent=extent(grid))
     im0 = ax[0].imshow(np.ma.masked_invalid(z), cmap="RdBu_r", vmin=-4, vmax=4, extent=extent(grid), alpha=0.85)
     im1 = ax[1].imshow(np.ma.masked_invalid(p), cmap="magma", vmin=0, vmax=np.nanpercentile(p, 99), extent=extent(grid))
     fig.colorbar(im0, ax=ax[0], shrink=0.6, label="Gi* z-score (>1.96: loss hotspot)")
@@ -172,10 +172,10 @@ def hotspot_maps(model):
 
 def study_area():
     grid = Grid.load(INV / "grid.json")
-    gpkg = INV / "chhota_shigri.gpkg"
+    gpkg = SITE_GPKG
     fig, ax = plt.subplots(figsize=(8, 7.5))
-    ax.imshow(read_raster(ROOT / "data" / "dem" / "hillshade.tif"), cmap="gray", extent=extent(grid))
-    im = ax.imshow(read_raster(ROOT / "data" / "dem" / "elevation.tif"), cmap="terrain", alpha=0.45, extent=extent(grid))
+    ax.imshow(read_raster(SITE_DATA / "dem" / "hillshade.tif"), cmap="gray", extent=extent(grid))
+    im = ax.imshow(read_raster(SITE_DATA / "dem" / "elevation.tif"), cmap="terrain", alpha=0.45, extent=extent(grid))
     gpd.read_file(gpkg, layer="neighbours_rgi7").boundary.plot(ax=ax, color="0.3", lw=0.5)
     gpd.read_file(gpkg, layer="domain").boundary.plot(ax=ax, color="orange", lw=1, ls="--", label="analysis domain")
     gpd.read_file(gpkg, layer="rgi7").boundary.plot(ax=ax, color="blue", lw=1.2, label="RGI7 (2002)")
@@ -185,7 +185,7 @@ def study_area():
         pass
     fig.colorbar(im, ax=ax, shrink=0.6, label="elevation (m, COP-DEM GLO-30)")
     ax.legend(loc="lower left")
-    ax.set_title("Chhota Shigri study area (UTM 43N)")
+    ax.set_title(f"{load_config()['site']['display_name']} study area (UTM 43N)")
     return save(fig, "study_area.png")
 
 

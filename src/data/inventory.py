@@ -17,10 +17,10 @@ import urllib.request
 
 import geopandas as gpd
 
-from src.common import ROOT, Grid, get_logger, load_config
+from src.common import ROOT, Grid, get_logger, load_config, SITE_DATA, SITE_GPKG
 
 log = get_logger("inventory")
-INV = ROOT / "data" / "inventories"
+INV = SITE_DATA / "inventories"
 
 LAYERS = {
     "rgi6": "GLIMS:RGI_SouthAsiaWest",
@@ -39,7 +39,9 @@ def fetch_wfs(cfg, key):
              bbox=f"{b[0]},{b[1]},{b[2]},{b[3]},EPSG:4326")
     url = cfg["inventories"]["wfs"] + "?" + urllib.parse.urlencode(q)
     log.info("WFS %s", key)
-    urllib.request.urlretrieve(url, out)
+    tmp = out.with_suffix(".tmp")   # atomic: an interrupted download never looks like a cached file
+    urllib.request.urlretrieve(url, tmp)
+    tmp.rename(out)
     return out
 
 
@@ -50,10 +52,17 @@ def main():
     rgi6 = gpd.read_file(fetch_wfs(cfg, "rgi6")).to_crs(crs)
     rgi7 = gpd.read_file(fetch_wfs(cfg, "rgi7")).to_crs(crs)
     glims = gpd.read_file(fetch_wfs(cfg, "glims")).to_crs(crs)
+    # repair invalid inventory polygons (e.g. a self-touching RGI7 neighbour of Bara Shigri breaks the
+    # union below); valid geometries are left untouched
+    for g in (rgi6, rgi7):
+        bad = ~g.is_valid
+        if bad.any():
+            log.warning("repairing %d invalid outlines: %s", bad.sum(), list(g.loc[bad].iloc[:, 1])[:5])
+            g.loc[bad, "geometry"] = g.loc[bad].geometry.make_valid()
 
     cs6 = rgi6[rgi6.RGIID == site["rgi6_id"]]
     cs7 = rgi7[rgi7.rgi_id == site["rgi7_id"]]
-    assert len(cs6) == 1 and len(cs7) == 1, "Chhota Shigri not found in inventory extract"
+    assert len(cs6) == 1 and len(cs7) == 1, f"{site['name']} not found in inventory extract"
     cs_glims = glims[glims.glac_id.isin(site["glims_ids"]) & (glims.line_type == "glac_bound")].copy()
     cs_glims["area_km2"] = cs_glims.area / 1e6
     # GLIMS rows are split per polygon part; keep largest part per analysis as the main outline
@@ -67,7 +76,7 @@ def main():
     grid = Grid.from_bounds(crs, roi.bounds, cfg["grid"]["resolution"])
     grid.save(INV / "grid.json")
 
-    gpkg = INV / "chhota_shigri.gpkg"
+    gpkg = SITE_GPKG
     cs6.to_file(gpkg, layer="rgi6")
     cs7.to_file(gpkg, layer="rgi7")
     cs_glims.to_file(gpkg, layer="glims")

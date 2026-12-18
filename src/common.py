@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -12,10 +13,30 @@ from rasterio.transform import from_origin
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Study site, chosen with the GEOAI_SITE environment variable (default: chhota_shigri).
+# Chhota Shigri, the first site, keeps the original top-level layout (data/, experiments/, outputs/);
+# every other site lives under sites/<name>/ with the same layout. Shared across sites: the HMA
+# benchmark (data/benchmark), all model weights and calibrations (models/), training runs and
+# benchmark evaluations (experiments/M*/, experiments/benchmark_eval_*, experiments/calibration_*).
+SITE = os.environ.get("GEOAI_SITE", "chhota_shigri")
+SITE_ROOT = ROOT if SITE == "chhota_shigri" else ROOT / "sites" / SITE
+SITE_DATA = SITE_ROOT / "data"
+SITE_EXP = SITE_ROOT / "experiments"
+SITE_OUT = SITE_ROOT / "outputs"
+SITE_GPKG = SITE_DATA / "inventories" / f"{SITE}.gpkg"
 
-def load_config(name: str = "chhota_shigri") -> dict:
-    with open(ROOT / "configs" / f"{name}.yaml") as f:
+
+def load_config(name: str | None = None) -> dict:
+    with open(ROOT / "configs" / f"{name or SITE}.yaml") as f:
         return yaml.safe_load(f)
+
+
+def analysis_years(model: str) -> list:
+    """Epochs that enter the change statistics of a model: config sentinel2.years (the held-out odd
+    years), unless the experiment folder declares its own in years.json (e.g. the cross-fitted 9-year
+    series). Other year folders, such as the even M2 training years run for the demo, are ignored."""
+    f = SITE_EXP / model / "years.json"
+    return json.loads(f.read_text()) if f.exists() else load_config()["sentinel2"]["years"]
 
 
 def get_logger(name: str) -> logging.Logger:

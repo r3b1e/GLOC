@@ -6,6 +6,13 @@ site:
   rgi6_id: RGI60-14.15990
   rgi7_id: RGI2000-v7.0-G-14-30579
   glims_ids: [G077508E32224N, G077513E32227N]   # RGI6 and RGI7 GLIMS ids for the same glacier
+  display_name: Chhota Shigri
+  m2_model: M2_cs_selftrain      # site-adapted (pseudo-label self-training) model of this site
+  published_areas:               # literature reference areas (site validation); first two = primary
+    - {source: "Wagnon et al. 2007, J. Glaciol. 53(183) 603-611", area_km2: 15.7, epoch: "c. 2003", note: "including tributaries"}
+    - {source: "Mandal et al. 2020, J. Glaciol. 66(259) 727-741", area_km2: 15.5, epoch: "2002-2019 study period", note: "glacier-wide area used for mass balance"}
+    - {source: "RGI 7.0 / GAMDAM (GLIMS 860910)", area_km2: 16.77, epoch: "2002-08-02", note: "inventory outline"}
+    - {source: "ICIMOD (GLIMS 154108)", area_km2: 11.65, epoch: "2009-10-25", note: "different divides/tributaries"}
   # NB: the commonly quoted "32.28N 77.58E" lies at the Bara Shigri terminus in RGI7;
   # the ROI is therefore derived from the inventory polygon, never from a point buffer.
 

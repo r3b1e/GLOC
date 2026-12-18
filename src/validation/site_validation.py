@@ -20,29 +20,24 @@ import json
 import numpy as np
 import pandas as pd
 
-from src.common import ROOT, Grid, read_raster
+from src.common import ROOT, Grid, analysis_years, load_config, read_raster, SITE_DATA, SITE_EXP, SITE_OUT
 from src.postprocessing.mask import reference_masks
 from src.validation.metrics import binary_metrics
 
-STATS = ROOT / "outputs" / "statistics"
+STATS = SITE_OUT / "statistics"
 
-PUBLISHED = [
-    dict(source="Wagnon et al. 2007, J. Glaciol. 53(183) 603-611", area_km2=15.7, epoch="c. 2003",
-         note="including tributaries"),
-    dict(source="Mandal et al. 2020, J. Glaciol. 66(259) 727-741", area_km2=15.5, epoch="2002-2019 study period",
-         note="glacier-wide area used for mass balance"),
-    dict(source="RGI 7.0 / GAMDAM (GLIMS 860910)", area_km2=16.77, epoch="2002-08-02", note="inventory outline"),
-    dict(source="ICIMOD (GLIMS 154108)", area_km2=11.65, epoch="2009-10-25", note="different divides/tributaries"),
-]
+# published reference areas of the site (configs/<site>.yaml: site.published_areas)
+PUBLISHED = load_config()["site"].get("published_areas", [])
 
 
 def temporal_consistency(model, grid):
-    exp = ROOT / "experiments" / model
-    years = sorted(int(p.name) for p in exp.iterdir() if p.name.isdigit())
+    exp = SITE_EXP / model
+    analysis = set(analysis_years(model))   # analysis epochs only (not demo-only years)
+    years = sorted(int(p.name) for p in exp.iterdir() if p.name.isdigit() and int(p.name) in analysis)
     masks = [read_raster(exp / str(y) / "mask.tif").astype(bool) for y in years]
     ious = [binary_metrics(a, b)["iou"] for a, b in zip(masks[:-1], masks[1:])]
     out = dict(years=years, consecutive_iou=ious, mean_consecutive_iou=float(np.mean(ious)) if ious else None)
-    yol_f = ROOT / "outputs" / "change_maps" / f"{model}_year_of_loss.tif"
+    yol_f = SITE_OUT / "change_maps" / f"{model}_year_of_loss.tif"
     if yol_f.exists():
         yol = read_raster(yol_f)
         ever = (yol != 0)
@@ -65,28 +60,29 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["M0_global", "M1_hma_official", "M2_cs_selftrain"])
     a = ap.parse_args()
-    grid = Grid.load(ROOT / "data" / "inventories" / "grid.json")
+    grid = Grid.load(SITE_DATA / "inventories" / "grid.json")
     domain, rgi, _ = reference_masks(grid)
-    elev = read_raster(ROOT / "data" / "dem" / "elevation.tif")
+    elev = read_raster(SITE_DATA / "dem" / "elevation.tif")
     upper = domain & (elev > 5000)
     rows, report = [], {"published_reference_areas": PUBLISHED, "models": {}}
     for m in a.models:
-        exp = ROOT / "experiments" / m
+        exp = SITE_EXP / m
         if not exp.exists():
             continue
-        for yd in sorted(p for p in exp.iterdir() if p.name.isdigit()):
+        analysis = set(analysis_years(m))
+        for yd in sorted(p for p in exp.iterdir() if p.name.isdigit() and int(p.name) in analysis):
             y = int(yd.name)
             mask = read_raster(yd / "mask.tif").astype(bool)
             full = binary_metrics(mask, rgi, domain)
             up = binary_metrics(mask, rgi, upper)
-            invalid_f = ROOT / "data" / "sentinel2" / str(y) / "invalid.tif"
+            invalid_f = SITE_DATA / "sentinel2" / str(y) / "invalid.tif"
             inv = read_raster(invalid_f).astype(bool) if invalid_f.exists() else np.zeros_like(mask)
             rows.append(dict(model=m, year=y, area_km2=mask.sum() * grid.res ** 2 / 1e6,
                              iou_vs_rgi7_2002=full["iou"], recall_vs_rgi7_2002=full["recall"],
                              precision_vs_rgi7_2002=full["precision"], upper_zone_iou=up["iou"],
                              upper_zone_recall=up["recall"], mean_boundary_dist_m=full["mean_boundary_dist_m"],
                              invalid_px_in_domain=int((inv & domain).sum()),
-                             **{f"diff_vs_{p['area_km2']}km2": mask.sum() * grid.res ** 2 / 1e6 - p["area_km2"] for p in PUBLISHED[:2]}))
+                             **{f"diff_vs_{p['area_km2']}km2": mask.sum() * grid.res ** 2 / 1e6 - p["area_km2"] for p in PUBLISHED[:2]}))   # first two = primary literature values
         report["models"][m] = temporal_consistency(m, grid)
     df = pd.DataFrame(rows)
     STATS.mkdir(parents=True, exist_ok=True)

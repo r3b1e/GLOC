@@ -63,3 +63,22 @@ scratch_models/
 
 # ---- third-party competition guidelines (not project work) ----
 docs/Aavishkar_2026-27.pptx
+
+# ---- further study sites (GEOAI_SITE=<name>): same rules under sites/<name>/ ----
+sites/*/data/**
+!sites/*/data/**/
+!sites/*/data/inventories/*.geojson
+!sites/*/data/inventories/*.gpkg
+!sites/*/data/inventories/grid.json
+!sites/*/data/sentinel2/selection_*.csv
+!sites/*/data/sentinel2/ensemble_*.csv
+!sites/*/data/sentinel2/ensemble_*.json
+!sites/*/data/sentinel2/scenes/*/scene.json
+!sites/*/data/sentinel1/*/scenes.json
+!sites/*/data/labels/pseudolabel_stats.json
+!sites/*/data/dem/dem_source.txt
+sites/*/experiments/**/*.tif
+sites/*/experiments/**/*.gpkg
+sites/*/experiments/**/scene_probs/
+sites/*/outputs/confidence/
+sites/*/outputs/masks/

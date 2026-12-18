@@ -35,13 +35,13 @@ import json
 import h5py
 import numpy as np
 
-from src.common import ROOT, Grid, get_logger, load_config, read_raster, write_raster
+from src.common import ROOT, Grid, get_logger, load_config, read_raster, write_raster, SITE_DATA, SITE_EXP
 from src.inference import glavitu
 from src.inference.ensemble import in_window, scene_probs
 from src.inference.run import resolve_weights
 
 log = get_logger("pseudo")
-S2 = ROOT / "data" / "sentinel2"
+S2 = SITE_DATA / "sentinel2"
 
 
 def main():
@@ -52,12 +52,13 @@ def main():
     ap.add_argument("--replay_tiles", type=int, default=40)
     ap.add_argument("--cs_repeats", type=int, default=2, help="hard-link repeats of each CS scene tile")
     ap.add_argument("--out", default="data/labels/cs_pseudolabels.hdf5")
+    ap.add_argument("--tag", default="", help="suffix of the consensus/stats files (e.g. '_odd' for cross-fitting)")
     a = ap.parse_args()
     cfg = load_config()
     pl = cfg["pseudo_labels"]
-    grid = Grid.load(ROOT / "data" / "inventories" / "grid.json")
-    elev = read_raster(ROOT / "data" / "dem" / "elevation.tif")
-    slope = read_raster(ROOT / "data" / "dem" / "slope.tif")
+    grid = Grid.load(SITE_DATA / "inventories" / "grid.json")
+    elev = read_raster(SITE_DATA / "dem" / "elevation.tif")
+    slope = read_raster(SITE_DATA / "dem" / "slope.tif")
     model = glavitu.build_model(resolve_weights(cfg, a.teacher), cfg["model"]["patch_size"])
 
     scenes, P_all, year_of = [], [], []
@@ -66,7 +67,7 @@ def main():
         win = cfg["ensemble"].get("window_core", cfg["ensemble"]["window"])
         dates = [d for d in json.loads((S2 / f"ensemble_{y}.json").read_text())["dates"] if in_window(d, win)]
         P = scene_probs(model, dates, grid, cfg, elev, slope,
-                        cache_dir=ROOT / "experiments" / a.teacher / "scene_probs")
+                        cache_dir=SITE_EXP / a.teacher / "scene_probs")
         with np.errstate(all="ignore"):
             year_median.append(np.nanmedian(P, 0))
         scenes += dates; P_all.append(P); year_of += [y] * len(dates)
@@ -98,9 +99,9 @@ def main():
 
     out = ROOT / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
-    lab_dir = ROOT / "data" / "labels"
+    lab_dir = SITE_DATA / "labels"
     code = np.where(glacier, 2, np.where(background, 1, 0)).astype(np.uint8)
-    write_raster(lab_dir / "pseudolabel_consensus.tif", code, grid, "uint8")
+    write_raster(lab_dir / f"pseudolabel_consensus{a.tag}.tif", code, grid, "uint8")
     stats = dict(teacher=a.teacher, years=a.years, scenes=scenes, thresholds=pl, calibrated=True,
                  glacier_px=int(glacier.sum()), background_px=int(background.sum()),
                  ignored_frac=float(1 - (glacier | background).mean()),
@@ -111,6 +112,10 @@ def main():
             optical = np.moveaxis(read_raster(sdir / "optical_toa.tif"), 0, -1)
             f = glavitu.normalise(optical, elev, slope)
             clear = valid[i]
+            if not clear.any():   # empty extraction (e.g. 2024-08-31): no labels, no imagery -> skip
+                log.warning("%s: no clear pixel, scene skipped", d)
+                stats["per_scene"][d] = dict(year=year_of[i], labelled_px=0, clear_frac=0.0, skipped=True)
+                continue
             lab = np.zeros(glacier.shape + (2,), np.uint8)
             lab[..., 0] = background & clear
             lab[..., 1] = glacier & clear
@@ -134,7 +139,7 @@ def main():
                 tile_file = ROOT / "data" / "benchmark" / "tiles" / "train" / f"{kk}.hdf5"
                 h[kk] = h5py.ExternalLink(str(tile_file.resolve()), kk)
             stats["replay_tiles"] = keys
-    (lab_dir / "pseudolabel_stats.json").write_text(json.dumps(stats, indent=2, default=str))
+    (lab_dir / f"pseudolabel_stats{a.tag}.json").write_text(json.dumps(stats, indent=2, default=str))
     log.info("pseudo-labels: glacier %d px, background %d px, ignored %.1f %%, %d scenes -> %s",
              stats["glacier_px"], stats["background_px"], 100 * stats["ignored_frac"], len(scenes), out)
 

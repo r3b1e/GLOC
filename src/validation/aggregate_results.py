@@ -15,11 +15,11 @@ import json
 import numpy as np
 import pandas as pd
 
-from src.common import ROOT
+from src.common import ROOT, SITE_OUT, load_config
 
-STATS = ROOT / "outputs" / "statistics"
-MODELS = ["M0_global", "M1_hma_official", "M1_hma_local", "M2_cs_selftrain", "M3_hma_sar"]
-PRIMARY = "M2_cs_selftrain"
+STATS = SITE_OUT / "statistics"
+PRIMARY = load_config()["site"]["m2_model"]
+MODELS = ["M0_global", "M1_hma_official", "M1_hma_local", PRIMARY, "M3_hma_sar"]
 PERIODS = [(2017, 2019), (2019, 2021), (2021, 2023), (2023, 2025), (2021, 2025), (2019, 2025), (2017, 2025)]
 
 

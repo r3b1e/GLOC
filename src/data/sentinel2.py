@@ -37,18 +37,18 @@ from rasterio.features import rasterize
 from rasterio.warp import reproject
 from rasterio.windows import from_bounds
 
-from src.common import ROOT, Grid, get_logger, load_config, write_raster
+from src.common import ROOT, Grid, get_logger, load_config, write_raster, SITE_DATA, SITE_GPKG
 
 log = get_logger("sentinel2")
-S2DIR = ROOT / "data" / "sentinel2"
-INV = ROOT / "data" / "inventories"
+S2DIR = SITE_DATA / "sentinel2"
+INV = SITE_DATA / "inventories"
 GDAL_ENV = dict(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".jp2,.tif,.xml",
                 GDAL_HTTP_MULTIRANGE="YES", GDAL_HTTP_MAX_RETRY="5", GDAL_HTTP_RETRY_DELAY="3")
 S2CLOUDLESS_BANDS = ["B01", "B02", "B04", "B05", "B08", "B8A", "B09", "B10", "B11", "B12"]
 
 
 def domain_masks(grid: Grid):
-    gpkg = INV / "chhota_shigri.gpkg"
+    gpkg = SITE_GPKG
     dom = gpd.read_file(gpkg, layer="domain").geometry
     rgi = gpd.read_file(gpkg, layer="rgi7").geometry
     shape = (grid.height, grid.width)
@@ -74,7 +74,7 @@ def read_to_grid(href, grid: Grid, resampling=Resampling.nearest, res=None):
 # ---------------------------------------------------------------- discovery / screening (L2A)
 def search_l2a(cfg, year, window):
     cat = pystac_client.Client.open(cfg["sentinel2"]["stac"], modifier=pc.sign_inplace)
-    roi = gpd.read_file(INV / "chhota_shigri.gpkg", layer="roi").to_crs(4326).geometry.iloc[0]
+    roi = gpd.read_file(SITE_GPKG, layer="roi").to_crs(4326).geometry.iloc[0]
     items = cat.search(collections=[cfg["sentinel2"]["l2a_collection"]], intersects=roi,
                        datetime=f"{year}-{window[0]}/{year}-{window[1]}").item_collection()
     items = [i for i in items if i.properties.get("s2:mgrs_tile") == cfg["sentinel2"]["mgrs_tile"]]

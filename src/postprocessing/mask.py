@@ -21,13 +21,13 @@ from shapely.ops import unary_union
 from shapely.validation import make_valid
 from skimage.morphology import remove_small_holes, remove_small_objects
 
-from src.common import ROOT, Grid
+from src.common import ROOT, Grid, SITE_DATA, SITE_GPKG
 
-INV = ROOT / "data" / "inventories"
+INV = SITE_DATA / "inventories"
 
 
 def reference_masks(grid: Grid, core_erosion_m=300.0):
-    gpkg = INV / "chhota_shigri.gpkg"
+    gpkg = SITE_GPKG
     dom = gpd.read_file(gpkg, layer="domain").geometry
     rgi = gpd.read_file(gpkg, layer="rgi7").geometry
     shp = (grid.height, grid.width)

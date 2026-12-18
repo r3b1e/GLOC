@@ -36,11 +36,11 @@ from rasterio.enums import Resampling
 from rasterio.warp import reproject, transform as warp_transform
 from scipy.interpolate import griddata
 
-from src.common import ROOT, Grid, get_logger, load_config, write_raster
+from src.common import ROOT, Grid, get_logger, load_config, write_raster, SITE_DATA, SITE_GPKG
 
 log = get_logger("sentinel1")
-OUT = ROOT / "data" / "sentinel1"
-INV = ROOT / "data" / "inventories"
+OUT = SITE_DATA / "sentinel1"
+INV = SITE_DATA / "inventories"
 
 
 def incidence_on_grid(cat, rtc_item, grid):
@@ -76,7 +76,7 @@ def read_rtc(href, grid):
 
 def composite_year(cfg, cat, year, grid):
     win = cfg["ensemble"].get("window_core", cfg["ensemble"]["window"])
-    roi = gpd.read_file(INV / "chhota_shigri.gpkg", layer="roi").to_crs(4326).geometry.iloc[0]
+    roi = gpd.read_file(SITE_GPKG, layer="roi").to_crs(4326).geometry.iloc[0]
     items = list(cat.search(collections=["sentinel-1-rtc"], intersects=roi,
                             datetime=f"{year}-{win[0]}/{year}-{win[1]}").items())
     stacks = {"ascending": [], "descending": []}

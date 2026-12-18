@@ -20,7 +20,7 @@ from pathlib import Path
 import geopandas as gpd
 import numpy as np
 
-from src.common import ROOT, Grid, get_logger, load_config, read_raster, write_raster
+from src.common import ROOT, Grid, get_logger, load_config, read_raster, write_raster, SITE_DATA, SITE_EXP, SITE_OUT
 from src.inference import glavitu
 from src.postprocessing.mask import clean_mask, polygonise, reference_masks
 from src.validation.metrics import binary_metrics
@@ -29,12 +29,12 @@ log = get_logger("run")
 
 
 def load_inputs(year):
-    s2 = ROOT / "data" / "sentinel2" / str(year)
+    s2 = SITE_DATA / "sentinel2" / str(year)
     # co-registered stack if src.preprocessing.coregister applied a correction
     opt_file = s2 / "optical_toa_coreg.tif" if (s2 / "optical_toa_coreg.tif").exists() else s2 / "optical_toa.tif"
     optical = np.moveaxis(read_raster(opt_file), 0, -1)
-    elev = read_raster(ROOT / "data" / "dem" / "elevation.tif")
-    slope = read_raster(ROOT / "data" / "dem" / "slope.tif")
+    elev = read_raster(SITE_DATA / "dem" / "elevation.tif")
+    slope = read_raster(SITE_DATA / "dem" / "slope.tif")
     scene = json.loads((s2 / "scene.json").read_text())
     return optical, elev, slope, scene
 
@@ -47,16 +47,19 @@ def ndsi_baseline(optical, thr=0.4):
 def resolve_weights(cfg, model_key):
     w = cfg["model"]["weights"].get(model_key)
     if w is None:  # locally trained checkpoints
-        cand = sorted((ROOT / "models").glob(f"**/{model_key}*.h5"))
+        # exact best-epoch checkpoint first; the prefix glob alone could match another model whose name
+        # extends this one (e.g. M2_x and M2_x_odd)
+        cand = sorted((ROOT / "models").glob(f"**/{model_key}_weights.h5")) or \
+            sorted((ROOT / "models").glob(f"**/{model_key}*.h5"))
         if not cand:
             raise FileNotFoundError(model_key)
         w = cand[-1]
     return ROOT / w
 
 
-def run(model_key, years, out_root=ROOT / "experiments"):
+def run(model_key, years, out_root=SITE_EXP):
     cfg = load_config()
-    grid = Grid.load(ROOT / "data" / "inventories" / "grid.json")
+    grid = Grid.load(SITE_DATA / "inventories" / "grid.json")
     domain, rgi_mask, core = reference_masks(grid)
     weights = resolve_weights(cfg, model_key)
     model = glavitu.build_model(weights, cfg["model"]["patch_size"])
@@ -91,7 +94,7 @@ def run(model_key, years, out_root=ROOT / "experiments"):
         )
         (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
         for sub, f in (("masks", "mask.tif"), ("polygons", "outline.gpkg"), ("confidence", "confidence.tif")):
-            dst = ROOT / "outputs" / sub / f"{model_key}_{year}_{f}"
+            dst = SITE_OUT / sub / f"{model_key}_{year}_{f}"
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(out / f, dst)
         log.info("%s %d (%s): area %.3f km2, IoU vs RGI7-2002 %.3f, %.1fs", model_key, year, scene["date"],

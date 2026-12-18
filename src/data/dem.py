@@ -16,11 +16,11 @@ from rasterio.enums import Resampling
 from rasterio.merge import merge
 from rasterio.warp import reproject
 
-from src.common import ROOT, Grid, get_logger, load_config, write_raster
+from src.common import ROOT, Grid, get_logger, load_config, write_raster, SITE_DATA, SITE_GPKG
 
 log = get_logger("dem")
-OUT = ROOT / "data" / "dem"
-INV = ROOT / "data" / "inventories"
+OUT = SITE_DATA / "dem"
+INV = SITE_DATA / "inventories"
 
 
 def horn(z, res):
@@ -49,7 +49,7 @@ def main():
     grid = Grid.load(INV / "grid.json")
     OUT.mkdir(parents=True, exist_ok=True)
     cat = pystac_client.Client.open(cfg["sentinel2"]["stac"], modifier=pc.sign_inplace)
-    roi = gpd.read_file(INV / "chhota_shigri.gpkg", layer="roi").to_crs(4326).geometry.iloc[0].buffer(0.02)
+    roi = gpd.read_file(SITE_GPKG, layer="roi").to_crs(4326).geometry.iloc[0].buffer(0.02)
     items = list(cat.search(collections=[cfg["dem"]["collection"]], intersects=roi).items())
     log.info("DEM tiles: %s", [i.id for i in items])
     srcs = [rasterio.open(i.assets["data"].href) for i in items]

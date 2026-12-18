@@ -25,26 +25,27 @@ import numpy as np
 import pandas as pd
 import scipy.ndimage as ndi
 
-from src.common import ROOT, Grid, get_logger, read_raster, write_raster
+from src.common import ROOT, Grid, analysis_years, get_logger, load_config, read_raster, write_raster, SITE_DATA, SITE_EXP, SITE_OUT
 
 log = get_logger("patterns")
-STATS = ROOT / "outputs" / "statistics"
-CM = ROOT / "outputs" / "change_maps"
+STATS = SITE_OUT / "statistics"
+CM = SITE_OUT / "change_maps"
 ASPECT_LABELS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 
 
 def layers(model, grid):
     yol = read_raster(CM / f"{model}_year_of_loss.tif")
-    exp = ROOT / "experiments" / model
-    years = sorted(int(p.name) for p in exp.iterdir() if p.name.isdigit())
+    exp = SITE_EXP / model
+    analysis = set(analysis_years(model))   # analysis epochs only (not demo-only years)
+    years = sorted(int(p.name) for p in exp.iterdir() if p.name.isdigit() and int(p.name) in analysis)
     base_mask = read_raster(exp / str(years[0]) / "mask.tif").astype(bool)
-    elev = read_raster(ROOT / "data" / "dem" / "elevation.tif")
-    slope = read_raster(ROOT / "data" / "dem" / "slope.tif")
-    aspect = read_raster(ROOT / "data" / "dem" / "aspect.tif")
+    elev = read_raster(SITE_DATA / "dem" / "elevation.tif")
+    slope = read_raster(SITE_DATA / "dem" / "slope.tif")
+    aspect = read_raster(SITE_DATA / "dem" / "aspect.tif")
     conf = np.mean([read_raster(exp / str(y) / "confidence.tif") for y in years], 0)
     # distance to the baseline terminus point and to the baseline glacier margin
     import geopandas as gpd
-    tp = gpd.read_file(ROOT / "outputs" / "polygons" / f"{model}_terminus_points.gpkg").sort_values("year").iloc[0].geometry
+    tp = gpd.read_file(SITE_OUT / "polygons" / f"{model}_terminus_points.gpkg").sort_values("year").iloc[0].geometry
     rr, cc = np.mgrid[0:grid.height, 0:grid.width]
     xs = grid.xmin + (cc + 0.5) * grid.res
     ys = grid.ymax - (rr + 0.5) * grid.res
@@ -132,7 +133,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     a = ap.parse_args()
-    grid = Grid.load(ROOT / "data" / "inventories" / "grid.json")
+    grid = Grid.load(SITE_DATA / "inventories" / "grid.json")
     L = layers(a.model, grid)
     yol = L["yol"]
     lost = L["base"] & (yol >= L["years"][1])
