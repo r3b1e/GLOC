@@ -242,5 +242,40 @@ def fig_map():
     print("wrote map.jpg")
 
 
+# 8. second glacier: Bara Shigri debris tongue, M0 vs M2 (replaces the loss-by-distance chart) ------------
+def fig_bara():
+    import os
+    import sys
+    import numpy as np
+    os.environ["GEOAI_SITE"] = "bara_shigri"
+    sys.path.insert(0, str(ROOT))
+    from src.common import SITE_DATA, SITE_EXP, Grid, read_raster
+    from src.postprocessing.mask import reference_masks
+    g = Grid.load(SITE_DATA / "inventories" / "grid.json")
+    _, rgi, _ = reference_masks(g)
+    elev = read_raster(SITE_DATA / "dem" / "elevation.tif")
+    hs = read_raster(SITE_DATA / "dem" / "hillshade.tif")
+    low = rgi & (elev < 4800)                       # lower glacier in the 2002 outline
+    rr, cc = np.where(low)
+    r0, r1, c0, c1 = rr.min() - 40, rr.max() + 40, cc.min() - 40, cc.max() + 40
+    fig, axes = plt.subplots(1, 2, figsize=(W, H), constrained_layout=True)
+    for ax, (mod, name) in zip(axes, (("M0_global", "Global model"), ("M2_bs_selftrain", "Adapted model"))):
+        m = read_raster(SITE_EXP / mod / "2017" / "mask.tif").astype(bool)
+        missed = (low & ~m).sum() * g.res ** 2 / 1e6
+        rgba = np.zeros(m.shape + (4,))
+        rgba[m & rgi] = (0.04, 0.58, 0.59, 0.70)    # TEAL: mapped
+        rgba[rgi & ~m] = (0.89, 0.34, 0.18, 0.85)   # coral: 2002 glacier not mapped
+        ax.imshow(hs[r0:r1, c0:c1], cmap="gray", interpolation="bilinear")
+        ax.imshow(rgba[r0:r1, c0:c1], interpolation="nearest")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ax.set_title(f"{name}\n{missed:.1f} km² missed", fontsize=FS - 2, fontweight="bold", linespacing=1.0,
+                     color=RED if mod == "M0_global" else TEAL, pad=4)
+    fig.supxlabel("teal = mapped    coral = 2002 glacier missed", fontsize=FS - 5, color=INK)
+    save(fig, "bara_shigri.png")
+
+
 if __name__ == "__main__":
-    fig_benchmark(); fig_ablation(); fig_terminus(); fig_area(); fig_loss(); fig_snout(); fig_map()
+    fig_benchmark(); fig_ablation(); fig_terminus(); fig_area(); fig_loss(); fig_snout(); fig_map(); fig_bara()

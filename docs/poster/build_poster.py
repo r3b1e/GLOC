@@ -135,7 +135,8 @@ text(2.5, 1.7, 74, 1.4, ["AAVISHKAR 2026–27   •   CATEGORY 5: ENGINEERING & 
 text(2.5, 3.3, 76, 6.6, ["Tracking a Shrinking Himalayan Glacier", "from Space using AI"],
      size=82, color=WHITE, bold=True, space=0, line=0.98, name="Title")
 text(2.5, 10.25, 76, 2.6,
-     [[B("Label-free deep learning tracks Chhota Shigri Glacier from open satellite data, 2017–2025.", WHITE)],
+     [[B("Label-free deep learning tracks Chhota Shigri Glacier from open satellite data, 2017–2025; "
+         "the same code then maps a second glacier, Bara Shigri.", WHITE)],
       "Reliable glacier monitoring is the first step towards glacial-lake flood (GLOF) early warning."],
      size=27, color="C9E4E1", line=1.05, space=2, name="Subtitle")
 box(80.5, 2.6, 17, 8.4, fill=AMBER, radius=0.9, name="Slot box")
@@ -260,7 +261,7 @@ charts = [
     ("Terrain data matters most", "ablation.png"),
     ("Every model sees the snout retreat", "terminus.png"),
     ("Snout close-up, 2021 vs 2025", "snout.png"),
-    ("Loss concentrates at the terminus", "loss_distance.png"),
+    ("Second glacier: Bara Shigri tongue, 2017", "bara_shigri.png"),
     ("Area change stays within uncertainty", "area.png"),
 ]
 gx0 = cx + MW + 1.3
@@ -279,14 +280,18 @@ cx, cy, cw = card(RX, 81.1, HW, 12.3, "5", "CONCLUSION")
 text(cx, cy, cw, 7.8, [
     [B("Works without labels: "), N("a published AI model adapts to one Himalayan glacier using open data only.")],
     [B("Retreat is real: "), N("70–160 m in four years, matching the long-term 22–23 m/yr.")],
-    [B("Honest limit: "), N("eight-year area change stays below detection.")],
-], size=24, bullet="•", space=7, name="Conclusion bullets")
+    [B("Second glacier: "), N("unchanged code maps debris-covered Bara Shigri; adaptation recovers 9.8 km² "
+                               "of tongue the global model missed.")],
+    [B("Honest limit: "), N("eight-year area change stays below detection on both glaciers; Bara Shigri's "
+                             "debris-covered snout cannot yet be measured.")],
+], size=22, bullet="•", space=5, name="Conclusion bullets")
 
 cx, cy, cw = card(RX + HW + 1.1, 81.1, HW, 12.3, "6", "IMPACT & FUTURE SCOPE")
 text(cx, cy, cw, 7.8, [
     [B("Who benefits: "), N("disaster agencies, hydropower planners and downstream communities.")],
     [B("Low cost: "), N("free satellite data and open-source code replace costly field surveys.")],
-    [B("Next: "), N("glacial-lake mapping, GLOF risk scoring and a live monitoring dashboard.")],
+    [B("Next: "), N("glacial-lake mapping, GLOF risk scoring, a debris-aware snout method and a live "
+                     "monitoring dashboard.")],
 ], size=24, bullet="•", space=7, name="Impact bullets")
 
 # ---------------------------------------------------------------------------------------------
