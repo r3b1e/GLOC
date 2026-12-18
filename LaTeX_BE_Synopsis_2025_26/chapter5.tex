@@ -74,3 +74,58 @@ The second group of test cases checks the training and adaptation of the model (
 The third group of test cases checks the change analysis (Table~\ref{tab:test-cases}). In TC\_15, all five models detected a terminus retreat of 70--160\,m between 2021 and 2025, which is larger than the measurement error of about 14\,m. TC\_16 failed, because the area trend of M2 ($-0.159$\,km$^2$ per year) has a confidence interval that includes zero, so the area loss over 2017--2025 is not statistically significant. TC\_17 produced the year-of-loss map, with 0.94\,km$^2$ of persistent loss and 1.74\,km$^2$ of unstable margin pixels. Finally, TC\_18 detected a clear spatial pattern of loss: 42\% of the ice within 250\,m of the snout was lost, and the logistic model reached a cross-validated AUC of 0.94.
 
 The four failed test cases do not stop the workflow. TC\_05 was solved by running inference on the CPU, and TC\_10 was solved by probability calibration (TC\_11). TC\_14 and TC\_16 are findings of the study rather than software errors: SAR data did not improve the model under the short training budget, and the area change of the glacier is smaller than its measurement uncertainty.
+
+\section*{Test Cases for the Second Glacier (Bara Shigri)}
+
+The same pipeline was run on Bara Shigri Glacier (Section~\ref{sec:res-bs}). Table~\ref{tab:test-cases-bs} lists the test cases for this second glacier. They are numbered TC\_21--TC\_32, as in the separate test-case document, in which TC\_19 and TC\_20 check the notebooks and the offline demo.
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.06\linewidth}|>{\raggedright\arraybackslash}p{0.13\linewidth}|>{\raggedright\arraybackslash}p{0.12\linewidth}|>{\raggedright\arraybackslash}p{0.20\linewidth}|>{\raggedright\arraybackslash}p{0.10\linewidth}|>{\raggedright\arraybackslash}p{0.11\linewidth}|>{\raggedright\arraybackslash}p{0.17\linewidth}|>{\raggedright\arraybackslash}p{0.06\linewidth}|}
+\caption{Test Cases TC\_21--TC\_32 (Bara Shigri)}\label{tab:test-cases-bs}\\
+\hline
+\textbf{Test Case ID} & \textbf{Test Case Objective} & \textbf{Pre requisite} & \textbf{Steps} & \textbf{Input Data} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Test Case ID} & \textbf{Test Case Objective} & \textbf{Pre requisite} & \textbf{Steps} & \textbf{Input Data} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+TC\_21 & Bara Shigri: locate glacier and build grid from a new config only & \texttt{configs/\allowbreak{}bara\_shigri.yaml} & 1. Set \texttt{GEOAI\_SITE=bara\_shigri}\newline 2. Run \texttt{src.data.inventory}\newline 3. Build ROI, domain and grid & RGI60-14.15447; bbox lon 77.45--77.95, lat 32.00--32.37 & Glacier found, area $\approx 112$ km$^2$; no code change & RGI7 112.36 km$^2$ (2002); domain 237.48 km$^2$; grid 3036 $\times$ 2472 px; 75 neighbours & PASS \\
+\hline
+TC\_22 & Bara Shigri: inventory union handles invalid outlines & GLIMS download done & 1. Union neighbour outlines\newline 2. Build counting domain & 75 neighbour polygons (RGI6/RGI7) & Domain built without error & GEOSException on first run; fixed with \texttt{make\_valid}, re-run passed; Chhota Shigri domain unchanged (47.914 km$^2$) & FAIL \\
+\hline
+TC\_23 & Bara Shigri: empty scene is dropped & Sentinel-2 extraction done & 1. Check each scene has valid pixels\newline 2. Build yearly ensemble & 2024-08-31 scene (all NaN) & Empty scene skipped; year still mapped & 2024-08-31 dropped; 2024 mapped from 3 scenes (M2\_bs 99.0 km$^2$) & PASS \\
+\hline
+TC\_24 & Bara Shigri: co-register images to $<0.5$ pixel & Scenes downloaded & 1. Phase correlation on stable rock\newline 2. Shift if $>0.25$ px\newline 3. Re-measure & 12 analysis-year scenes vs 2023-09-11 & All residual shifts $<0.5$ px ($<5$ m) & 2017-08-23 (0.71 px) and 2019-09-07 (0.35 px) corrected; all residuals $\leq 1.41$ m & PASS \\
+\hline
+TC\_25 & Bara Shigri self-training (M2\_bs) does not forget HMA & M2\_bs trained & 1. Predict 57 HMA test tiles\newline 2. Bootstrap vs M0 & HMA test split & M2\_bs IoU $\geq$ M1 IoU (0.748) & IoU 0.780 (+0.102 vs M0, CI 0.066--0.149) & PASS \\
+\hline
+TC\_26 & Bara Shigri: adapted model recovers debris-covered tongue & M0 and M2\_bs masks 2017 & 1. Compare with 2002 outline\newline 2. Area missed below 4800 m & 2017 ensembles, Copernicus DEM & M2\_bs misses less debris ice than M0 & Missed below 4800 m: M0 14.8 of 16.8 km$^2$; M2\_bs 5.0 of 16.8 km$^2$ & PASS \\
+\hline
+TC\_27 & Bara Shigri: DEM input maps debris-covered ice & Equal-budget ablation models & 1. Map 5 epochs with and without DEM\newline 2. Compare area and IoU vs 2002 outline & 2017--2025 odd-year ensembles & Optical + DEM maps more glacier and agrees better & +20.6 to +26.1 km$^2$ per epoch; IoU 0.66--0.71 $\rightarrow$ 0.86--0.90 & PASS \\
+\hline
+TC\_28 & Bara Shigri: agreement with 2002 inventory & Site validation run & 1. IoU, precision, recall vs RGI7\newline 2. Mean boundary distance & M2\_bs masks, 5 epochs & IoU $\geq 0.80$ and better than M0 & M2\_bs IoU 0.83--0.87, precision 0.97--0.98, 68--76 m (M0 IoU 0.71--0.80) & PASS \\
+\hline
+TC\_29 & Bara Shigri: detect significant area loss 2017--2025 & Areas and uncertainties computed & 1. Weighted trend over 5 epochs\newline 2. Check 95\% CI & M2\_bs areas 98.8 $\rightarrow$ 97.3 km$^2$ & Trend CI excludes 0 & $-0.68$ km$^2$/yr, CI $-2.02$ to +0.67 (includes 0); model range 14--21 km$^2$ & FAIL \\
+\hline
+TC\_30 & Bara Shigri: detect terminus retreat automatically & Ensemble masks for all years & 1. Auto centerline\newline 2. Find terminus each year\newline 3. Check gaps along centerline & M2\_bs masks 2017--2025 & Stable terminus; change $>$ error in all models & Detector jumps $\approx 5$ km (stops at 24.3 km in 2017/2025); main tongue ends at 29.2--29.4 km in all 9 years; not reported & FAIL \\
+\hline
+TC\_31 & Bara Shigri: SAR model (M3) for 2022 & Sentinel-1 composites & 1. Search ascending and descending passes\newline 2. Build 2022 composite & Sentinel-1, Aug--Sep 2022 & Composite built; M3 2022 mapped & No descending pass in 2022 (Sentinel-1B failure); M3 2022 not run & NOT RUN \\
+\hline
+TC\_32 & Demo switches between glaciers & \texttt{demo/} with \texttt{bara\_shigri/} & 1. Open \texttt{index.html}\newline 2. Select Bara Shigri (\texttt{\#bara-shigri})\newline 3. Check terminus texts & Local file and Claude artifact & Bara Shigri maps load; no unreliable terminus numbers shown & Both glaciers render; Bara Shigri shows areas and a note instead of terminus distances & PASS \\
+\hline
+\end{longtable}
+\par
+\endgroup
+\normalsize
+
+Table~\ref{tab:test-cases-bs} contains 12 test cases: 8 passed, 3 failed and 1 was not run. TC\_21 shows that a new glacier needs only a configuration file: the inventory, grid, data and models were prepared without any change of code. TC\_22 failed on the first run because one neighbouring outline in the inventory was invalid; the geometry is now repaired automatically, and the Chhota Shigri results did not change. TC\_25 to TC\_28 show that the adapted model keeps its regional accuracy, recovers most of the debris-covered tongue, and agrees with the 2002 outline, and that the DEM adds 20.6--26.1\,km$^2$ of debris-covered ice. TC\_29 and TC\_30 are findings rather than software errors: the area change of Bara Shigri is not significant, and the centerline terminus method is not reliable on its long debris-covered tongue, so its retreat is not reported. TC\_31 could not be run, because no Sentinel-1 descending pass exists for 2022.

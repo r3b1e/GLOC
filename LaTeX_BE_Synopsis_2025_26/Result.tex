@@ -1,6 +1,6 @@
 \chapter{Result and Discussions}
 
-This chapter presents the results of the automated glacier monitoring framework for Chhota Shigri Glacier. It covers the training behaviour of the models, their accuracy on the held-out benchmark, the calibration and pseudo-labels, the glacier outlines and area from 2017 to 2025, the terminus retreat, the spatial pattern of loss, and the agreement with inventory and published values.
+This chapter presents the results of the automated glacier monitoring framework for Chhota Shigri Glacier. It covers the training behaviour of the models, their accuracy on the held-out benchmark, the calibration and pseudo-labels, the glacier outlines and area from 2017 to 2025, the terminus retreat, the spatial pattern of loss, and the agreement with inventory and published values. Finally, it presents the results of the same framework applied, without any change of code or parameters, to a second and much larger debris-covered glacier, Bara Shigri.
 
 %==================================================
 \section{Training Behaviour}
@@ -298,6 +298,104 @@ M3 HMA + SAR     & --           & 0.838 & -- \\
 \end{table}
 
 %==================================================
+\section{Second Glacier: Bara Shigri}\label{sec:res-bs}
+%==================================================
+
+To test whether the framework transfers to another glacier, the complete pipeline was run on Bara Shigri Glacier, the large neighbour of Chhota Shigri in the Chandra basin. The code, the parameters and the models M0, M1, M1-local and M3 were the same; only the site-adapted model was retrained on Bara Shigri's own even-year pseudo-labels (M2\_bs). Bara Shigri covers 112.36\,km$^2$ in the 2002 RGI~7.0 outline, about seven times the area of Chhota Shigri, and its trunk of approximately 30\,km is largely covered by rock debris. The study grid has 3036 $\times$ 2472 pixels at 10\,m. Forty-four Sentinel-2 scenes passed the screening for 2017--2025, and 41 of them were listed for the yearly ensembles; one empty scene (2024-08-31) was detected and removed automatically. Sentinel-1 composites were available for every year except 2022, for which no descending pass exists, so M3 was not run for 2022.
+
+\noindent\textbf{Benchmark.} M2\_bs kept a pooled IoU of 0.780 on the 57 HMA test tiles (+0.102 [0.066, 0.149] over M0), the same as the Chhota Shigri model. Hence, adaptation to Bara Shigri also did not reduce the regional accuracy.
+
+\noindent\textbf{Debris-covered tongue.} The largest difference between the models is on the debris-covered tongue (Figure~\ref{fig:bs-debris}). In 2017, M0 did not map 14.8 of the 16.8\,km$^2$ of the 2002 outline below 4800\,m, which is almost the entire tongue. M2\_bs did not map only 5.0\,km$^2$ of it. The remaining unmapped parts are the lowest end of the tongue and narrow strips along the trunk. Part of this area may have been lost since 2002, but optical images cannot separate it from debris-covered ice, so it is not counted as loss.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_bs_debris.png}
+    \caption{Bara Shigri, 2017: global model M0 (left) and site-adapted model M2\_bs (right) compared with the 2002 RGI~7.0 outline. Blue: mapped inside the outline; red: outline not mapped; yellow: mapped outside the outline.}
+    \label{fig:bs-debris}
+\end{figure}
+
+\noindent\textbf{Effect of the DEM on a real debris-covered glacier.} The two ablation networks of Table~\ref{tab:ablation}, which differ only in the DEM input, were also applied to Bara Shigri (Table~\ref{tab:bs-ablation}). With the DEM, the mapped area was 20.6--26.1\,km$^2$ larger in every epoch, and the agreement with the 2002 outline increased from an IoU of 0.66--0.71 to 0.86--0.90. This confirms the benchmark result: elevation and slope are the most important inputs for debris-covered ice.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+ & \textbf{2017} & \textbf{2019} & \textbf{2021} & \textbf{2023} & \textbf{2025} \\
+\hline
+Optical only (km$^2$) & 80.1 & 83.5 & 80.3 & 78.6 & 75.2 \\
+Optical + DEM (km$^2$) & 100.8 & 109.6 & 106.0 & 103.8 & 100.0 \\
+\textbf{Difference (km$^2$)} & \textbf{+20.6} & \textbf{+26.1} & \textbf{+25.7} & \textbf{+25.2} & \textbf{+24.8} \\
+\hline
+\end{tabular}
+\caption{Bara Shigri area mapped by the equal-budget ablation networks with and without the DEM.}
+\label{tab:bs-ablation}
+\end{table}
+
+\noindent\textbf{Glacier area.} Table~\ref{tab:bs-area} gives the area of all models for the analysis epochs, and Figure~\ref{fig:bs-outlines} shows the M2\_bs outlines. The range between models is 14--21\,km$^2$ in every epoch, compared with 0.9--1.8\,km$^2$ for Chhota Shigri, and it comes almost entirely from the amount of debris-covered ice that each model maps. The weighted trend of M2\_bs is $-$0.68\,km$^2$\,a$^{-1}$ [$-$2.02, 0.67] and is not significant (Figure~\ref{fig:bs-area}). M1-local and M3 are also not significant. Only M0 ($-$1.96 [$-$3.18, $-$0.74]) and M1 ($-$1.32 [$-$2.24, $-$0.40]) give significant declines; these are the models that miss the most debris ice, so their trend combines real change with year-to-year differences in debris detection. Therefore, no significant area change is claimed for Bara Shigri. As for Chhota Shigri, the full window up to 15 October reduced the area (for example M0 in 2021: 76.0 instead of 87.9\,km$^2$), which supports the choice of the core window.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+ & \textbf{2017} & \textbf{2019} & \textbf{2021} & \textbf{2023} & \textbf{2025} \\
+\hline
+Scenes used (M2\_bs) & 2 & 1 & 3 & 4 & 2 \\
+\hline
+\textbf{M2\_bs area} & \textbf{98.8} & \textbf{104.5} & \textbf{101.6} & \textbf{100.0} & \textbf{97.3} \\
+$\sigma_A$ & 5.1 & 4.5 & 7.1 & 4.2 & 4.2 \\
+\hline
+M0 global & 81.3 & 95.8 & 87.9 & 86.8 & 83.4 \\
+M1 HMA official & 92.5 & 100.3 & 96.2 & 95.2 & 91.6 \\
+M1-local & 97.1 & 106.1 & 102.5 & 101.1 & 96.4 \\
+M3 HMA + SAR & 102.0 & 109.8 & 106.8 & 104.9 & 98.2 \\
+Range between models & 20.6 & 14.0 & 18.9 & 18.1 & 14.8 \\
+\hline
+\end{tabular}
+\caption{Bara Shigri area of each analysis epoch (km$^2$). RGI~7.0 (2002): 112.36\,km$^2$. Even years (M2\_bs training years, not independent): 98.4, 103.6, 100.8 and 99.0\,km$^2$ for 2018, 2020, 2022 and 2024.}
+\label{tab:bs-area}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{fig_bs_outlines.png}
+    \caption{Automatically generated M2\_bs outlines of Bara Shigri for the analysis epochs 2017--2025 (background: Sentinel-2, 2025).}
+    \label{fig:bs-outlines}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{fig_bs_area.png}
+    \caption{Bara Shigri, M2\_bs: (a) area with $\pm 1\sigma$, (b) annualised change between epochs, (c) cumulative change since 2017.}
+    \label{fig:bs-area}
+\end{figure}
+
+\noindent\textbf{Agreement with the inventory.} Over the analysis epochs, M2\_bs had an IoU of 0.83--0.87 with the 2002 outline, a precision of 0.97--0.98 and a mean boundary distance of 68--76\,m (M0: IoU 0.71--0.80, 87--167\,m). The precision of all models was high, so they rarely map ice outside the outline; the differences between models are in recall, that is, on the debris-covered tongue.
+
+\noindent\textbf{Terminus.} The terminus method that works on Chhota Shigri (the first gap of more than 100\,m in the mask along the centerline) is not reliable on Bara Shigri. In 2017 and 2025, the mask has a break of about 310--320\,m at 24.3\,km along the centerline, at a tributary junction where the centerline runs close to the margin of the trunk, and the detected terminus stops there; this produces false changes of about 5\,km. With a larger gap tolerance, the method instead jumps to small detached patches 300--840\,m beyond the end of the tongue. When the gaps are examined along the centerline, the main tongue ends at 29.2--29.4\,km in all nine years. Therefore, no terminus change larger than about 100\,m can be measured with this method on Bara Shigri, and terminus retreat is not reported for this glacier. This is a limitation of the method on long debris-covered tongues, not a measurement of zero retreat.
+
+\noindent\textbf{Pattern of loss.} Persistent loss of M2\_bs is concentrated on steep slopes (above 40\textdegree: 6.1 times the glacier average), between 4300 and 4600\,m on the lower tongue (3.0--6.6 times) and 1--2\,km behind the terminus (5.9 times). However, 8.1\,km$^2$ of pixels were unstable (lost and then mapped again), which is large compared with the persistent loss of 4.3\,km$^2$, so most differences between years are caused by debris and snow rather than by glacier change.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|p{0.33\linewidth}|p{0.33\linewidth}|}
+\hline
+\textbf{Question} & \textbf{Chhota Shigri} & \textbf{Bara Shigri} \\
+\hline
+Automatic delineation & Yes (inventory IoU 0.838) & Yes (inventory IoU 0.83--0.87) \\
+Site adaptation helps & Partly (no forgetting, better inventory agreement than M1) & Yes, on debris (16.8\,km$^2$ more of the 2002 outline mapped than M0 in 2017) \\
+DEM helps & +0.149 IoU on the benchmark & +20.6 to +26.1\,km$^2$ of debris-covered ice \\
+Significant area change 2017--2025 & No & No \\
+Terminus retreat 2021--2025 & 70--160\,m in all five models & Not measurable with this method \\
+\hline
+\end{tabular}
+\caption{Results of the framework on the two glaciers.}
+\label{tab:bs-compare}
+\end{table}
+
+%==================================================
 \section{Discussion}
 %==================================================
 
@@ -320,6 +418,7 @@ The terminus is a narrow feature measured along a fixed line. Its shift of 70--1
     \item The absolute terminus position on the debris-covered tongue is uncertain by up to approximately 800\,m between models.
     \item There is no separate mask for cloud shadow, terrain shadow or proglacial water.
     \item The even-year scenes were not co-registered, and the even-year results of M2 are not independent because M2 was trained on them.
+    \item On Bara Shigri, the debris-covered tongue makes the area depend strongly on the model (range 14--21\,km$^2$), and the centerline terminus method is not reliable, so terminus retreat is not reported for that glacier. The cross-fitted series was not run for Bara Shigri, and M3 was not run for 2022 (no Sentinel-1 descending pass).
     \item No independent outline exists for the same years. Therefore, the site accuracy is inferred from the benchmark accuracy, the agreement with an older inventory and the consistency through time.
 \end{itemize}
 
@@ -327,4 +426,4 @@ The terminus is a narrow feature measured along a fixed line. Its shift of 70--1
 \section{Summary}
 %==================================================
 
-This chapter presented the results of the automated glacier monitoring framework for Chhota Shigri Glacier. Regional fine-tuning and site self-training increased the held-out IoU from 0.678 to 0.779, and the DEM was the most important input. Isotonic calibration made confidence-based pseudo-labels possible. With multi-date ensembles, the outlines are stable enough to measure terminus retreat of 70--160\,m in 2021--2025 in all five models, while the area change over 2017--2025 is not measurable because of thin snow on the debris-covered margins. Glacier loss is concentrated near the terminus, below 4500\,m and on steep margins.
+This chapter presented the results of the automated glacier monitoring framework for Chhota Shigri Glacier. Regional fine-tuning and site self-training increased the held-out IoU from 0.678 to 0.779, and the DEM was the most important input. Isotonic calibration made confidence-based pseudo-labels possible. With multi-date ensembles, the outlines are stable enough to measure terminus retreat of 70--160\,m in 2021--2025 in all five models, while the area change over 2017--2025 is not measurable because of thin snow on the debris-covered margins. Glacier loss is concentrated near the terminus, below 4500\,m and on steep margins. On the second glacier, Bara Shigri, the same framework mapped the glacier without manual outlines, the site-adapted model recovered most of the debris-covered tongue that the global model missed, and the DEM added 20.6--26.1\,km$^2$ of debris-covered ice; the area change was again not significant, and the terminus could not be measured reliably on its long debris-covered tongue.
